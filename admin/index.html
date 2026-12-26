@@ -116,8 +116,9 @@
         </div>
     </main>
 
-    <!-- Hidden file input for drag-drop images -->
+    <!-- Hidden file input for drag-drop images & demo videos -->
     <input id="globalImgInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+    <input id="globalVidInput" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
     <input id="jsonImportInput" type="file" accept="application/json" class="hidden" />
 
     <script src="../site-data.js"></script>
@@ -220,6 +221,35 @@
                 cb(safeName);
                 markDirty(`ছবি যোগ হয়েছে: ${safeName}`);
                 TSA.toast(`✓ ছবি প্রস্তুত: ${safeName}`);
+                renderTab();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function pickVideo(cb) {
+            pendingImgTarget = cb;
+            const inp = document.getElementById('globalVidInput');
+            inp.value = '';
+            inp.click();
+        }
+        document.getElementById('globalVidInput').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            const cb = pendingImgTarget;
+            pendingImgTarget = null;
+            if (!file || !cb) return;
+            if (file.size > 15 * 1024 * 1024) {
+                TSA.toast('⚠️ ফাইল ১৫ MB-এর বড়! বড় ভিডিও YouTube/Drive লিংক দিন।');
+                return;
+            }
+            const safeName = 'samples/' + file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = String(reader.result || '');
+                const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
+                pendingImages[safeName] = { base64, dataUrl, mime: file.type || 'video/mp4' };
+                cb(safeName);
+                markDirty(`ডেমো ভিডিও প্রস্তুত: ${safeName}`);
+                TSA.toast(`✓ ভিডিও প্রস্তুত (Publish করুন): ${safeName}`);
                 renderTab();
             };
             reader.readAsDataURL(file);
@@ -917,6 +947,14 @@
                                 <div><label>ক্যাটাগরি</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.category" value="${esc(it.category)}"></div>
                                 <div class="sm:col-span-2"><label>সংক্ষিপ্ত বিবরণ</label><textarea class="admin-input" rows="2" data-bind="skillsAndPrompts.${i}.description">${esc(it.description)}</textarea></div>
                                 <div class="sm:col-span-2"><label>প্রম্পট টেক্সট (ফ্রি প্রম্পট হলে — ইউজার ১-ক্লিকে কপি করবে)</label><textarea class="admin-input font-mono" rows="4" data-bind="skillsAndPrompts.${i}.promptText">${esc(it.promptText || '')}</textarea></div>
+                                <div class="sm:col-span-2 p-3 rounded-xl t-subbox border border-cyan-400/35 space-y-2">
+                                    <label class="!mb-0 text-xs font-extrabold brand-cyan">🎬 ডেমো ভিডিও (এই স্কিল দিয়ে কী ধরনের ভিডিও হয়)</label>
+                                    <div class="flex gap-2">
+                                        <input class="admin-input" placeholder="YouTube / Shorts / Drive / .mp4 লিংক পেস্ট করুন অথবা আপলোড করুন" data-bind="skillsAndPrompts.${i}.sampleVideoUrl" value="${esc(it.sampleVideoUrl || '')}">
+                                        <button type="button" class="mini-btn shrink-0" data-pick-vid="skillsAndPrompts.${i}.sampleVideoUrl">🎥 MP4 আপলোড</button>
+                                    </div>
+                                    <p class="text-[10.5px] t-muted">YouTube/Shorts লিংক দিলে কার্ডেই থাম্বনেইলসহ প্লে হবে। ছোট MP4 (১৫ MB এর নিচে) সরাসরি আপলোড করতে পারবেন।</p>
+                                </div>
                                 <div><label>ফ্রি ফাইল ডাউনলোড URL (Drive/Mega, ঐচ্ছিক)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.downloadUrl" value="${esc(it.downloadUrl || '')}"></div>
                                 <div><label>আলাদা Buy URL (ফাঁকা = Auto Checkout Modal)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.buyUrl" value="${esc(it.buyUrl || '')}"></div>
                                 <div class="sm:col-span-2 p-3 rounded-xl maint-notice-box flex flex-col gap-2">
@@ -936,7 +974,7 @@
                     id: 'sp-' + Date.now(), title: 'নতুন AI Prompt / Skill',
                     type: 'Prompt', tier: 'free', price: 'ফ্রি', priceNumber: 0,
                     category: 'AI Automation', description: 'এই প্রম্পট দিয়ে কী তৈরি করা যাবে লিখুন।',
-                    promptText: 'এখানে আপনার রেডি প্রম্পট লিখুন...', downloadUrl: '', buyUrl: ''
+                    promptText: 'এখানে আপনার রেডি প্রম্পট লিখুন...', sampleVideoUrl: '', downloadUrl: '', buyUrl: ''
                 });
                 markDirty(); renderTab();
             };
@@ -1248,6 +1286,12 @@
                 btn.addEventListener('click', () => {
                     const bindPath = btn.getAttribute('data-pick');
                     pickImage((fname) => setPath(bindPath, fname));
+                });
+            });
+            host.querySelectorAll('[data-pick-vid]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const bindPath = btn.getAttribute('data-pick-vid');
+                    pickVideo((fname) => setPath(bindPath, fname));
                 });
             });
         }

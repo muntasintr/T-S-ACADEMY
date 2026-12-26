@@ -203,6 +203,35 @@ window.TSA_DATA = {
   ],
   "freeCourses": [
     {
+      "id": "fc-usa-faceless",
+      "title": "USA ফেসলেস চ্যানেল ফুল কোর্স (A–Z)",
+      "category": "USA Niche",
+      "level": "Beginner–Pro",
+      "duration": "৪টি ক্লাস",
+      "description": "USA মার্কেট টার্গেটেড ফেসলেস চ্যানেল শুরু, গ্রোথ, বাল্ক শর্টস ও ফুল AI অটোমেশন কোর্স—সম্পূর্ণ ফ্রি।",
+      "lessons": [
+        { "title": "How To Start A USA Based YouTube Channel (Full Course)", "youtubeId": "0HGgh99JMac", "duration": "1:37:27" },
+        { "title": "USA Based Channel & Full AI YouTube Automation (2026)", "youtubeId": "pbNPEoe1k5U", "duration": "1:01:49" },
+        { "title": "How to Make USA Faceless Channel for Automation", "youtubeId": "U06Penit9Ck", "duration": "18:07" },
+        { "title": "Create 365 Bulk Shorts (Canva & ChatGPT)", "youtubeId": "4PQcdv1PsNI", "duration": "7:21" }
+      ]
+    },
+    {
+      "id": "fc-ai-voice-dubbing",
+      "title": "ফ্রি AI ভয়েসওভার ও ডাবিং মাস্টারক্লাস",
+      "category": "Voice & Audio",
+      "level": "All Levels",
+      "duration": "৫টি ক্লাস",
+      "description": "বাংলা ও ইংলিশ ফ্রি AI ভয়েস, ElevenLabs বিকল্প, ১-ক্লিক ডাবিং ও YouTube মনিটাইজেশন পলিসি গাইড।",
+      "lessons": [
+        { "title": "STOP Paying ElevenLabs — 100% Free Bangla AI Voice", "youtubeId": "4GneTnvOwtE", "duration": "13:23" },
+        { "title": "Realistic AI Voice — ElevenLabs Best Settings", "youtubeId": "oBzMPTvZcWA", "duration": "7:29" },
+        { "title": "One Click AI Dubbing (Translate Any Video Free)", "youtubeId": "gk_iWlMN8Es", "duration": "8:21" },
+        { "title": "Monetizable Bangla AI Voice Generator Free", "youtubeId": "xNfmONygf2Q", "duration": "14:44" },
+        { "title": "YouTube Monetization Policy: AI Video & AI Voice", "youtubeId": "UdQH_BhG06s", "duration": "15:23" }
+      ]
+    },
+    {
       "id": "fc-voice-studio-guide",
       "title": "Shobdo AI Voice Studio সম্পূর্ণ টিউটোরিয়াল",
       "category": "Voice & Audio",
@@ -214,38 +243,48 @@ window.TSA_DATA = {
       ]
     },
     {
-      "id": "fc-automation-starter",
-      "title": "AI YouTube Automation ওয়ার্কফ্লো সিরিজ",
+      "id": "fc-ai-video-automation",
+      "title": "ফ্রি AI ভিডিও, শর্টস ও ডকুমেন্টারি",
       "category": "AI Automation",
       "level": "All Levels",
+      "duration": "৬টি ক্লাস",
+      "description": "Veo 3, Muse AI, Gemini VOX ডকুমেন্টারি ও টেক্সট-টু-ভিডিও অটোমেশন দিয়ে পুরো ভিডিও তৈরির ফ্রি ক্লাস।",
+      "lessons": [
+        { "title": "Best Free AI Video Generator (Image & Text to Video)", "youtubeId": "KmPLeBjXmqs", "duration": "15:13" },
+        { "title": "One Click AI Text to Video (Complete YouTube Video)", "youtubeId": "o7C5HHpxYlA", "duration": "10:09" },
+        { "title": "Google Veo 3 — Best AI Video Generator", "youtubeId": "AAntVz723u0", "duration": "12:17" },
+        { "title": "Create Mysterious Documentary Video with AI", "youtubeId": "bihcOfzJP_Q", "duration": "11:43" },
+        { "title": "Muse AI Unlimited 2D Animation Story + Skill File", "youtubeId": "E713VCnOHK4", "duration": "8:02" },
+        { "title": "Gemini VOX Style Documentary AI Automation", "youtubeId": "_nkRtq4TmoM", "duration": "21:20" }
+      ]
+    },
+    {
+      "id": "fc-captions-editing",
+      "title": "বাংলা অটো-সাবটাইটেল ও AI এডিটিং",
+      "category": "Editing & Captions",
+      "level": "Beginner",
       "duration": "৩টি ক্লাস",
-      "description": "ফ্রি ইউটিউব ভিডিওগুলো দিয়ে সাজানো অটোমেশন প্লেলিস্ট—দেখুন কীভাবে AI দিয়ে কাজ দ্রুত করা যায়।",
+      "description": "নিখুঁত বাংলা অটো-ক্যাপশন/সাবটাইটেল তৈরি এবং Claude + Remotion দিয়ে ফ্রি ভিডিও এডিটিং শিখুন।",
       "lessons": [
-        { "title": "পার্ট ১: Ultimate AI Automationer ওভারভিউ", "youtubeId": "THZysAwWg3Y", "duration": "Demo" },
-        { "title": "পার্ট ২: পপুলার AI গাইড ১", "youtubeId": "0HGgh99JMac", "duration": "Video 1" },
-        { "title": "পার্ট ৩: পপুলার AI গাইড ২", "youtubeId": "97u8PgjXkdo", "duration": "Video 2" }
+        { "title": "Accurate Subtitle in Bangla (Free Auto Captions)", "youtubeId": "nyh6D6qxL7E", "duration": "7:42" },
+        { "title": "Best Caption App in Bangla (Auto Caption Generator)", "youtubeId": "_IK8CjPKrww", "duration": "7:28" },
+        { "title": "Claude + Remotion ভিডিও এডিটিং মাস্টারক্লাস (ফ্রি)", "youtubeId": "B9z3QdrDDTk", "duration": "17:34" }
       ]
     },
     {
-      "id": "fc-youtube-growth-1",
-      "title": "Tech Seeker ফ্রি মাস্টারক্লাস — এপিসোড ১",
+      "id": "fc-youtube-growth-seo",
+      "title": "YouTube গ্রোথ ও SEO ফুল কোর্স",
       "category": "YouTube Growth",
-      "level": "Free",
-      "duration": "১টি ক্লাস",
-      "description": "কনটেন্ট ক্রিয়েশন, AI টুলস ও ইউটিউব গ্রোথের বাস্তব টিপস। সরাসরি এখানেই দেখুন।",
+      "level": "Free Course",
+      "duration": "৬টি ক্লাস",
+      "description": "চ্যানেল সেটআপ, SEO, স্ক্রিপ্ট, হাই-CTR টাইটেল, থাম্বনেইল ও Zero Views সমাধান—সব এক প্লেলিস্টে।",
       "lessons": [
-        { "title": "জনপ্রিয় ভিডিও লেসন ১", "youtubeId": "0HGgh99JMac", "duration": "Watch" }
-      ]
-    },
-    {
-      "id": "fc-youtube-growth-2",
-      "title": "Tech Seeker ফ্রি মাস্টারক্লাস — এপিসোড ২",
-      "category": "YouTube Growth",
-      "level": "Free",
-      "duration": "১টি ক্লাস",
-      "description": "স্মার্ট অটোমেশন ও ক্রিয়েটর সিস্টেম নিয়ে আরও একটি জনপ্রিয় ফ্রি গাইড।",
-      "lessons": [
-        { "title": "জনপ্রিয় ভিডিও লেসন ২", "youtubeId": "97u8PgjXkdo", "duration": "Watch" }
+        { "title": "ইউটিউব চ্যানেল খুলুন ও মনিটাইজ করুন", "youtubeId": "vRyoIl5Uy9I", "duration": "10:20" },
+        { "title": "সঠিক নিয়মে YouTube ভিডিও SEO ক্লাস", "youtubeId": "A5dLlkOD6_I", "duration": "11:46" },
+        { "title": "৪০০০ ঘন্টা ওয়াচটাইম — Engaging Script Writing", "youtubeId": "8DpEkr5ypzs", "duration": "11:17" },
+        { "title": "টাইটেল মাস্টারক্লাস (Best Title for More Views)", "youtubeId": "Meo_6ZyNPLI", "duration": "14:44" },
+        { "title": "থাম্বনেইল মাস্টারক্লাস (Eye-Catching Thumbnail)", "youtubeId": "U3Q4v5wxQTU", "duration": "11:34" },
+        { "title": "Why Your Channel Gets Zero Views (2026 Fix)", "youtubeId": "aAVLqiwpaMw", "duration": "10:44" }
       ]
     }
   ],
@@ -260,6 +299,7 @@ window.TSA_DATA = {
       "category": "YouTube Shorts",
       "description": "USA মার্কেটের জন্য প্রথম ৩ সেকেন্ডে দর্শক আটকে রাখার মতো ১০টি হাই-রিটেনশন 3D শর্টস হুক তৈরি করুন।",
       "promptText": "Act as a viral USA YouTube Shorts strategist specializing in 3D Pixar-style storytelling.\n\nTopic: [আপনার টপিক লিখুন]\n\nGenerate 10 curiosity-driven opening hooks (under 12 words each) designed to stop scrolling in the first 2 seconds. For each hook, provide:\n1. Spoken Hook Line (simple Grade-5 English)\n2. First-Frame 3D Visual Scene Idea\n3. Why It Triggers Curiosity\n\nAvoid cliché intros like 'Have you ever wondered' or 'Did you know'.",
+      "sampleVideoUrl": "",
       "downloadUrl": "",
       "buyUrl": ""
     },
@@ -273,6 +313,7 @@ window.TSA_DATA = {
       "category": "Bangla Voice",
       "description": "প্রাকৃতিক বাংলা উচ্চারণ, বিরতি ও ইমোশনাল রিদমসহ ভয়েসওভার স্ক্রিপ্ট লেখার রেডি প্রম্পট।",
       "promptText": "তুমি একজন অভিজ্ঞ বাংলা ইউটিউব স্ক্রিপ্ট রাইটার।\n\nবিষয়: [আপনার বিষয় লিখুন]\nভিডিওর দৈর্ঘ্য: [যেমন: ৫ মিনিট]\nটোন: [গল্পের মতো / তথ্যবহুল / ডকুমেন্টারি]\n\nনিয়ম:\n- একদম স্বাভাবিক কথ্য বাংলায় লেখো, কঠিন বইয়ের ভাষা ব্যবহার করো না।\n- প্রতিটি বাক্য ছোট ও শ্রুতিমধুর রাখো যেন ভয়েসওভার আর্টিস্ট সহজে পড়তে পারে।\n- শুরুতে ১৫ সেকেন্ডের একটি শক্তিশালী হুক রাখো যা দর্শককে শেষ পর্যন্ত আটকে রাখে।\n- ইংরেজি টেকনিক্যাল শব্দগুলো স্বাভাবিক বাংলা উচ্চারণেই লেখো।",
+      "sampleVideoUrl": "",
       "downloadUrl": "",
       "buyUrl": ""
     },
@@ -286,6 +327,7 @@ window.TSA_DATA = {
       "category": "SEO & CTR",
       "description": "কম্পিটিটর বিশ্লেষণ ছাড়াই ক্লিকেবল টাইটেল ও সার্চ-ফ্রেন্ডলি ট্যাগ তৈরির সহজ ফর্মুলা।",
       "promptText": "Act as a YouTube Packaging & CTR Expert.\n\nVideo Idea: [আপনার ভিডিওর আইডিয়া]\nTarget Audience: [বাংলাদেশ / USA]\n\nGive me:\n1. 7 clickable video titles under 55 characters (no clickbait lies)\n2. 3 short thumbnail text ideas (2–4 words max each)\n3. 15 high-intent SEO tags separated by commas\n4. A 2-line opening description packed with the main keyword.",
+      "sampleVideoUrl": "",
       "downloadUrl": "",
       "buyUrl": ""
     },
@@ -299,6 +341,7 @@ window.TSA_DATA = {
       "category": "3D Animation",
       "description": "প্রতিটি দৃশ্যে একই 3D ক্যারেক্টার, লাইটিং ও ক্যামেরা অ্যাঙ্গেল ধরে রাখার ৫০+ পরীক্ষিত প্রম্পট টেমপ্লেট।",
       "promptText": "",
+      "sampleVideoUrl": "",
       "downloadUrl": "",
       "buyUrl": "",
       "underMaintenance": false,
@@ -314,6 +357,7 @@ window.TSA_DATA = {
       "category": "AI Agent Skill",
       "description": "রেডি SKILL.md ফাইল—টপিক রিসার্চ, ভাইরাল স্ক্রিপ্ট, SEO ও থাম্বনেইল প্রম্পট অটোমেটিক তৈরি করবে।",
       "promptText": "",
+      "sampleVideoUrl": "",
       "downloadUrl": "",
       "buyUrl": "",
       "underMaintenance": false,
@@ -329,6 +373,7 @@ window.TSA_DATA = {
       "category": "Full Workflow",
       "description": "USA ফেসলেস ডকুমেন্টারি চ্যানেলের জন্য স্ক্রিপ্ট থেকে ভিজ্যুয়াল প্রম্পট ও এডিটিং নোট—সম্পূর্ণ স্কিল প্যাক।",
       "promptText": "",
+      "sampleVideoUrl": "",
       "downloadUrl": "",
       "buyUrl": "",
       "underMaintenance": false,
@@ -336,8 +381,8 @@ window.TSA_DATA = {
     }
   ],
   "popularVideos": [
-    { "id": "0HGgh99JMac", "title": "Tech Seeker Popular Video 1" },
-    { "id": "97u8PgjXkdo", "title": "Tech Seeker Popular Video 2" }
+    { "id": "4GneTnvOwtE", "title": "100% Free Bangla AI Voice Generator (ElevenLabs Alternative)" },
+    { "id": "0HGgh99JMac", "title": "How To Start A USA Based YouTube Channel — Full Course" }
   ],
   "appLinks": {
     "mainAutomationer": "https://ai.studio/apps/drive/1AgdYFaIn2ool83yQF4R_mhcndZDx3opB?fullscreenApplet=true",

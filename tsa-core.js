@@ -92,15 +92,23 @@
         );
     };
 
+    // Auto Day/Night theme helper (6:00 AM–5:59 PM = Day/Light, 6:00 PM–5:59 AM = Night/Dark)
+    TSA.getAutoTheme = function () {
+        const h = new Date().getHours();
+        return (h >= 6 && h < 18) ? 'light' : 'dark';
+    };
+
     // Theme helper
-    TSA.applyTheme = function (id) {
+    TSA.applyTheme = function (id, persist) {
         const mode = id === 'light' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', mode);
         const icon = document.getElementById('themeIcon');
         const label = document.getElementById('themeLabel');
         if (icon) icon.textContent = mode === 'light' ? '☀️' : '🌙';
-        if (label) label.textContent = mode === 'light' ? 'Light' : 'Dark';
-        try { localStorage.setItem('tsa_theme', mode); } catch (e) {}
+        if (label) label.textContent = mode === 'light' ? 'Day' : 'Night';
+        if (persist) {
+            try { localStorage.setItem('tsa_theme', mode); } catch (e) {}
+        }
     };
 
     // Compute relative prefix to site root from tsa-core.js script src (works on file:// & GitHub Pages)
@@ -126,7 +134,8 @@
                             <button type="button" data-close-modal="tsaVideoModal" class="btn-outline-adapt w-8 h-8 rounded-full font-bold text-lg leading-none shrink-0">&times;</button>
                         </div>
                         <div class="aspect-w-16 rounded-xl overflow-hidden bg-black border border-white/15">
-                            <iframe id="tsaVideoIframe" src="" title="Course Video Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe id="tsaVideoIframe" src="" title="Course Video Player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                            <video id="tsaVideoPlayer" controls playsinline class="hidden w-full h-full object-contain bg-black"></video>
                         </div>
                         <div id="tsaLessonList" class="mt-4 grid gap-2"></div>
                     </div>
@@ -222,27 +231,75 @@
         if (id === 'tsaVideoModal') {
             const ifr = document.getElementById('tsaVideoIframe');
             if (ifr) ifr.src = '';
+            const vid = document.getElementById('tsaVideoPlayer');
+            if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
         }
     }
 
-    // Universal Video Modal (supports single video or multi-lesson Free Course playlist)
-    TSA.openVideo = function (videoId, title, lessons) {
+    // Universal Video Modal (supports YouTube, Shorts, direct .mp4/.webm, Google Drive preview, or multi-lesson playlist)
+    TSA.openVideo = function (videoUrlOrId, title, lessons) {
         ensureModals();
         const modal = document.getElementById('tsaVideoModal');
         const iframe = document.getElementById('tsaVideoIframe');
+        const videoEl = document.getElementById('tsaVideoPlayer');
         const titleEl = document.getElementById('tsaVideoTitle');
         const listEl = document.getElementById('tsaLessonList');
 
-        const safeId = TSA.extractYouTubeId(videoId) || (lessons && lessons[0] && TSA.extractYouTubeId(lessons[0].youtubeId)) || '';
-        titleEl.textContent = title || 'Video Lesson';
-        iframe.src = safeId ? `https://www.youtube.com/embed/${safeId}?autoplay=1&rel=0&modestbranding=1` : '';
+        function setMediaSource(src) {
+            const s = String(src || '').trim();
+            const ytId = TSA.extractYouTubeId(s);
+            if (ytId) {
+                if (videoEl) { videoEl.pause(); videoEl.classList.add('hidden'); videoEl.removeAttribute('src'); }
+                iframe.classList.remove('hidden');
+                iframe.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`;
+                return;
+            }
+            // Google Drive share link -> embed preview
+            const gd = s.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+            if (gd) {
+                if (videoEl) { videoEl.pause(); videoEl.classList.add('hidden'); videoEl.removeAttribute('src'); }
+                iframe.classList.remove('hidden');
+                iframe.src = `https://drive.google.com/file/d/${gd[1]}/preview`;
+                return;
+            }
+            // Direct uploaded video (.mp4 / .webm / .mov / relative path)
+            if (videoEl && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(s)) {
+                iframe.src = '';
+                iframe.classList.add('hidden');
+                const safeSrc = TSA.safeUrl(s, '');
+                const finalSrc = /^(?:https?:|\/|\.\.\/)/.test(safeSrc) ? safeSrc : (TSA.getRootPrefix() + safeSrc);
+                videoEl.src = finalSrc;
+                videoEl.classList.remove('hidden');
+                videoEl.play().catch(() => {});
+                return;
+            }
+            // Fallback: open external link in new tab
+            iframe.src = '';
+            iframe.classList.remove('hidden');
+            if (videoEl) { videoEl.pause(); videoEl.classList.add('hidden'); }
+            if (s && /^https?:\/\//i.test(s)) {
+                window.open(s, '_blank', 'noopener,noreferrer');
+            }
+        }
 
+        const firstSrc = (videoUrlOrId && String(videoUrlOrId).trim()) || (lessons && lessons[0] && lessons[0].youtubeId) || '';
+        // If fallback external link (not YT/Drive/mp4), open directly without blank modal
+        const isEmbeddable = !!TSA.extractYouTubeId(firstSrc) || /drive\.google\.com\/file\/d\//.test(firstSrc) || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(firstSrc);
+        if (!isEmbeddable && /^https?:\/\//i.test(firstSrc) && !(Array.isArray(lessons) && lessons.length > 1)) {
+            window.open(firstSrc, '_blank', 'noopener,noreferrer');
+            return;
+        }
+
+        titleEl.textContent = title || 'Video Lesson';
+        setMediaSource(firstSrc);
+
+        const activeYt = TSA.extractYouTubeId(firstSrc);
         if (Array.isArray(lessons) && lessons.length > 1) {
             listEl.innerHTML = `<p class="text-xs font-bold brand-cyan uppercase tracking-wider mb-1">কোর্স লেসন (${lessons.length}টি ক্লাস)</p>` +
                 lessons.map((l, idx) => {
                     const lid = TSA.extractYouTubeId(l.youtubeId);
-                    const active = lid === safeId ? 'border-cyan-400 bg-cyan-500/10' : '';
-                    return `<button type="button" data-play-id="${TSA.esc(lid)}" class="tsa-lesson-btn flex items-center justify-between gap-3 w-full text-left px-3.5 py-2.5 rounded-xl t-subbox hover:border-cyan-400/70 transition ${active}">
+                    const active = lid && lid === activeYt ? 'border-cyan-400 bg-cyan-500/10' : '';
+                    return `<button type="button" data-play-id="${TSA.esc(lid || l.youtubeId)}" class="tsa-lesson-btn flex items-center justify-between gap-3 w-full text-left px-3.5 py-2.5 rounded-xl t-subbox hover:border-cyan-400/70 transition ${active}">
                         <span class="text-xs sm:text-sm font-semibold t-text"><span class="brand-orange mr-1.5">${idx + 1}.</span>${TSA.esc(l.title)}</span>
                         <span class="text-[11px] font-bold t-muted shrink-0">▶ ${TSA.esc(l.duration || 'Play')}</span>
                     </button>`;
@@ -251,7 +308,7 @@
                 btn.addEventListener('click', () => {
                     const pid = btn.getAttribute('data-play-id');
                     if (pid) {
-                        iframe.src = `https://www.youtube.com/embed/${pid}?autoplay=1&rel=0&modestbranding=1`;
+                        setMediaSource(pid);
                         listEl.querySelectorAll('.tsa-lesson-btn').forEach(b => b.classList.remove('border-cyan-400', 'bg-cyan-500/10'));
                         btn.classList.add('border-cyan-400', 'bg-cyan-500/10');
                     }
@@ -538,18 +595,42 @@
         document.documentElement.classList.add('anim-ready');
         TSA.applyAppLinks();
 
-        // 1. Theme toggle binding
+        // 1. Theme toggle binding (Auto Day/Night if user hasn't picked manually)
         const savedTheme = (() => {
-            try { return localStorage.getItem('tsa_theme') === 'light' ? 'light' : 'dark'; } catch (e) { return 'dark'; }
+            try {
+                const v = localStorage.getItem('tsa_theme');
+                if (v === 'light' || v === 'dark') return v;
+            } catch (e) {}
+            return TSA.getAutoTheme();
         })();
-        TSA.applyTheme(savedTheme);
+        TSA.applyTheme(savedTheme, false);
         const themeBtn = document.getElementById('themeToggleBtn');
         if (themeBtn && !themeBtn._bound) {
             themeBtn._bound = true;
             themeBtn.addEventListener('click', () => {
                 const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-                TSA.applyTheme(cur === 'dark' ? 'light' : 'dark');
+                const next = cur === 'dark' ? 'light' : 'dark';
+                TSA.applyTheme(next, true);
+                if (TSA.toast) TSA.toast(next === 'light' ? '☀️ ডে মোড (সাদা) চালু হয়েছে' : '🌙 নাইট মোড (কালো) চালু হয়েছে');
             });
+        }
+
+        // Subtle side-rail active section tracker
+        const railLinks = Array.from(document.querySelectorAll('.side-rail a[href^="#"]'));
+        if (railLinks.length && !railLinks[0]._bound) {
+            railLinks[0]._bound = true;
+            const updateRail = () => {
+                const mid = window.scrollY + window.innerHeight * 0.35;
+                let activeId = '';
+                railLinks.forEach(a => {
+                    const id = a.getAttribute('href').slice(1);
+                    const sec = document.getElementById(id);
+                    if (sec && sec.offsetTop <= mid) activeId = id;
+                });
+                railLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+            };
+            window.addEventListener('scroll', updateRail, { passive: true });
+            updateRail();
         }
 
         // Mobile menu drawer toggle

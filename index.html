@@ -39,11 +39,15 @@
     src="https://www.facebook.com/tr?id=1128526625555144&ev=PageView&noscript=1"
     /></noscript>
 
-    <!-- Apply saved theme before paint -->
+    <!-- Auto Day/Night theme before paint (6 AM–6 PM = Day/Light, Night = Dark unless manually saved) -->
     <script>
     try {
         var _t = localStorage.getItem('tsa_theme');
-        document.documentElement.setAttribute('data-theme', _t === 'light' ? 'light' : 'dark');
+        if (_t !== 'light' && _t !== 'dark') {
+            var _h = new Date().getHours();
+            _t = (_h >= 6 && _h < 18) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', _t);
     } catch (e) {}
     </script>
 </head>
@@ -56,9 +60,11 @@
 
     <!-- Sticky Glass Header (100% Tech Seeker Academy Branding — ZERO Shobdo / Admin link) -->
     <header class="nav-bar sticky top-0 z-40">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2">
-            <a href="index.html" class="flex items-center gap-2 sm:gap-3 group min-w-0">
-                <img src="favicon.png" alt="Tech Seeker Academy" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-cyan-400/80 logo-icon-glow shrink-0" />
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-[76px] sm:h-[84px] flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
+                <span class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-cyan-400/80 logo-icon-glow shrink-0 bg-black flex items-center justify-center">
+                    <img src="favicon.png" alt="Tech Seeker Academy" class="w-full h-full object-cover scale-[1.18] transition-transform duration-300 group-hover:scale-[1.28]" />
+                </span>
                 <span class="brand-logo-text text-[13.5px] sm:text-xl lg:text-[1.45rem] header-title truncate">
                     <span class="letter brand-orange" style="--i:0">T</span><span class="letter brand-orange" style="--i:1">E</span><span class="letter brand-orange" style="--i:2">C</span><span class="letter brand-orange" style="--i:3">H</span>
                     <span class="mx-0.5 sm:mx-1"></span>
@@ -103,9 +109,19 @@
         👁️ লাইভ প্রিভিউ মোড — আপনি Admin Dashboard-এর ড্রাফট দেখছেন। পাবলিশ করতে Admin-এ ফিরে "1-Click Publish" চাপুন।
     </div>
 
+    <!-- Subtle Quick-Jump Side Rail (ultra-wide monitors only) -->
+    <nav class="side-rail font-bangla" aria-label="Quick Jump">
+        <a href="#published-courses"><span>🎓 মাস্টার কোর্স</span></a>
+        <a href="#ai-tools"><span>⚡ AI সফটওয়্যার</span></a>
+        <a href="#digital-tools"><span>💎 ডিজিটাল টুলস</span></a>
+        <a href="#free-courses"><span>🎬 ফ্রি কোর্স</span></a>
+        <a href="#skills-store"><span>🧠 স্কিল ও প্রম্পট</span></a>
+        <a href="#mentor"><span>👤 মেন্টর</span></a>
+    </nav>
+
     <main>
         <!-- Section 1: Founder-Led Academy Hero -->
-        <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-10 lg:pt-10 lg:pb-14">
+        <section class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-7 pb-10 lg:pt-10 lg:pb-14">
             <div class="grid lg:grid-cols-[1.06fr_0.94fr] gap-7 lg:gap-10 items-center">
                 <div class="reveal-left">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full t-subbox text-[11px] font-bold tracking-wide t-soft mb-3.5">
@@ -177,7 +193,7 @@
         </section>
 
         <!-- Section 2: Published Master Courses (Dynamic from site-data.js) -->
-        <section id="published-courses" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+        <section id="published-courses" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
             <div class="text-center max-w-xl mx-auto mb-6 reveal-3d">
                 <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-purple-400 text-purple-adapt mb-1">— PUBLISHED MASTER COURSES</p>
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text"><span class="brand-cyan">প্রকাশিত</span> কোর্স</h2>
@@ -196,7 +212,7 @@
         </section>
 
         <!-- Section 3: AI Software & Tools (Dynamic from site-data.js) -->
-        <section id="ai-tools" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+        <section id="ai-tools" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
             <div class="text-center max-w-xl mx-auto mb-6 reveal-3d">
                 <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400 text-green-glow mb-1">— DESKTOP AI SOFTWARE</p>
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text"><span class="text-emerald-400 text-green-glow">AI</span> সফটওয়্যার ও টুলস</h2>
@@ -207,7 +223,7 @@
         </section>
 
         <!-- Section 3.5: Digital Tools & Subscriptions Store (Dynamic + Auto USD->BDT Pricing) -->
-        <section id="digital-tools" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+        <section id="digital-tools" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— DIGITAL SUBSCRIPTIONS &amp; ACCOUNTS</p>
@@ -223,7 +239,7 @@
         </section>
 
         <!-- Section 4: NEW Free Courses Hub (Dynamic YouTube Library) -->
-        <section id="free-courses" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+        <section id="free-courses" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— 100% FREE LEARNING</p>
@@ -236,7 +252,7 @@
         </section>
 
         <!-- Section 5: NEW Free & Paid Skills + Prompts Store -->
-        <section id="skills-store" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+        <section id="skills-store" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
                 <div>
                     <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— PROMPTS &amp; SKILL VAULT</p>
@@ -255,7 +271,7 @@
         </section>
 
         <!-- Section 6: Mentor Showcase (YouTube Button ONLY — ZERO Shobdo) -->
-        <section id="mentor" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+        <section id="mentor" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
             <div class="studio-card portrait-card-glow tilt-card rounded-2xl p-5 sm:p-7 reveal-3d">
                 <div class="grid md:grid-cols-[0.75fr_1.25fr] gap-6 items-center">
                     <div class="aspect-[3/2] rounded-xl overflow-hidden border border-cyan-400/35 bg-[#06070B] shadow-xl">
@@ -277,7 +293,7 @@
         </section>
 
         <!-- Section 7: Popular Videos -->
-        <section id="youtube-channel" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14 border-t t-divider">
+        <section id="youtube-channel" class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-10 pb-14 border-t t-divider">
             <div class="text-center mb-6 reveal-3d">
                 <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— WATCH &amp; LEARN</p>
                 <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">আমাদের <span class="brand-cyan">জনপ্রিয়</span> ভিডিও</h2>
@@ -300,7 +316,7 @@
 
     <!-- Footer -->
     <footer class="border-t t-divider py-8" style="background: var(--footer-bg);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 text-center">
             <p class="font-bangla text-sm t-soft font-semibold mb-3">আমাদের সাথে যুক্ত হন</p>
             <div id="footerSocials" class="flex justify-center space-x-4 mb-4">
                 <a href="https://www.whatsapp.com/channel/0029VbB1wvIB4hdaHwPZg224" target="_blank" rel="noopener" class="transition-transform hover:scale-110" aria-label="WhatsApp"><img src="whatsapp.png" alt="WhatsApp" class="w-8 h-8"></a>
@@ -757,6 +773,19 @@
                         <h3 class="font-display text-base font-bold t-text leading-snug mb-1.5">${esc(it.title)}</h3>
                         <p class="text-[11px] t-muted font-semibold mb-1.5">ক্যাটাগরি: ${esc(it.category || 'General')}</p>
                         <p class="text-xs t-soft leading-relaxed line-clamp-3 mb-3">${esc(it.description)}</p>
+                        ${(() => {
+                            const sv = String(it.sampleVideoUrl || '').trim();
+                            if (!sv) return '';
+                            const syt = TSA.extractYouTubeId(sv);
+                            if (syt) {
+                                return `<button type="button" data-sample-vid="${idx}" class="group relative w-full h-28 rounded-xl overflow-hidden bg-black border border-white/15 mb-3 text-left">
+                                    <img src="https://img.youtube.com/vi/${esc(syt)}/hqdefault.jpg" alt="${esc(it.title)} Demo" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                                    <div class="absolute inset-0 bg-black/35 flex items-center justify-center"><span class="w-10 h-10 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-lg pl-0.5">▶</span></div>
+                                    <span class="absolute bottom-1.5 left-2 px-2 py-0.5 rounded bg-black/75 text-[10px] font-bold text-white border border-white/15">▶ এই স্কিলের ডেমো ভিডিও</span>
+                                </button>`;
+                            }
+                            return `<button type="button" data-sample-vid="${idx}" class="btn-outline-adapt w-full py-1.5 rounded-lg text-[11px] font-bold mb-3 font-bangla">🎬 ডেমো ভিডিও দেখুন (কী ধরনের ভিডিও হয়)</button>`;
+                        })()}
                         ${isMaint ? `<div class="maint-notice-box rounded-lg px-2.5 py-1.5 mb-3 text-[11px] font-bold">${esc(maintMsg)}</div>` : ''}
                         <div class="mt-auto">
                             ${isFree
@@ -769,6 +798,12 @@
                     </article>`;
                 }).join('');
 
+                grid.querySelectorAll('[data-sample-vid]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const it = spList[parseInt(btn.getAttribute('data-sample-vid'), 10)];
+                        if (it && it.sampleVideoUrl) TSA.openVideo(it.sampleVideoUrl, `${it.title} — ডেমো ভিডিও`);
+                    });
+                });
                 grid.querySelectorAll('[data-open-prompt]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const it = spList[parseInt(btn.getAttribute('data-open-prompt'), 10)];
