@@ -723,6 +723,57 @@
             });
         }
 
+        // 1.5 Clean 1-Click বাংলা / English Language Switcher (Google Translate hidden toolbar)
+        const langBtn = document.getElementById('langToggleBtn');
+        const isEnActive = () => /(?:^|;\s*)googtrans=\/bn\/en(?:;|$)/.test(document.cookie);
+        const setLangCookie = (lang) => {
+            const val = lang === 'en' ? '/bn/en' : '/bn/bn';
+            const host = location.hostname;
+            document.cookie = `googtrans=${val}; path=/`;
+            if (host && host.includes('.')) {
+                document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
+                document.cookie = `googtrans=${val}; path=/; domain=${host}`;
+            }
+        };
+        const loadGoogleTranslate = () => {
+            if (document.getElementById('tsa-gt-script')) return;
+            if (!document.getElementById('google_translate_element')) {
+                const holder = document.createElement('div');
+                holder.id = 'google_translate_element';
+                holder.style.display = 'none';
+                document.body.appendChild(holder);
+            }
+            window.googleTranslateElementInit = function () {
+                if (window.google && window.google.translate) {
+                    new window.google.translate.TranslateElement({
+                        pageLanguage: 'bn',
+                        includedLanguages: 'en,bn',
+                        autoDisplay: false
+                    }, 'google_translate_element');
+                }
+            };
+            const sc = document.createElement('script');
+            sc.id = 'tsa-gt-script';
+            sc.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            sc.async = true;
+            document.body.appendChild(sc);
+        };
+        if (isEnActive()) loadGoogleTranslate();
+        if (langBtn && !langBtn._bound) {
+            langBtn._bound = true;
+            langBtn.textContent = isEnActive() ? 'বাং' : 'EN';
+            langBtn.addEventListener('click', () => {
+                if (isEnActive()) {
+                    setLangCookie('bn');
+                    try { localStorage.setItem('tsa_lang', 'bn'); } catch (e) {}
+                } else {
+                    setLangCookie('en');
+                    try { localStorage.setItem('tsa_lang', 'en'); } catch (e) {}
+                }
+                location.reload();
+            });
+        }
+
         // Subtle side-rail + top pill-nav active section tracker
         const railLinks = Array.from(document.querySelectorAll('.side-rail a[href^="#"], .nav-pill-group a[href^="#"]'));
         if (railLinks.length && !railLinks[0]._bound) {

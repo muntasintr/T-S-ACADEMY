@@ -74,24 +74,25 @@
                 </span>
             </a>
 
-            <nav class="hidden lg:flex items-center gap-0.5 nav-pill-group font-bangla">
+            <nav class="hidden lg:flex items-center nav-pill-group font-bangla">
                 <a href="#published-courses" class="nav-link">কোর্স</a>
                 <a href="#ai-tools" class="nav-link">AI সফটওয়্যার</a>
                 <a href="#digital-tools" class="nav-link">ডিজিটাল টুলস</a>
-                <a href="#free-courses" class="nav-link">ফ্রি কোর্স</a>
                 <a href="#skills-store" class="nav-link">স্কিল ও প্রম্পট</a>
+                <a href="#free-courses" class="nav-link">ফ্রি কোর্স</a>
                 <a href="#mentor" class="nav-link">মেন্টর</a>
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
-                <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
+                <button id="langToggleBtn" type="button" title="Switch Language (বাংলা / English)" class="lang-toggle-btn">EN</button>
+                <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-2.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1">
                     <span id="themeIcon">🌙</span>
                     <span id="themeLabel" class="hidden sm:inline">Night</span>
                 </button>
                 <a href="#published-courses" class="hidden sm:inline-flex items-center gap-1 header-cta-pill font-bangla">
                     <span>কোর্স দেখুন</span><span>→</span>
                 </a>
-                <button id="mobileMenuBtn" type="button" aria-label="Menu" class="lg:hidden theme-btn w-9 h-9 rounded-full flex items-center justify-center text-base font-bold">☰</button>
+                <button id="mobileMenuBtn" type="button" aria-label="Menu" class="lg:hidden theme-btn w-9 h-9 rounded-lg flex items-center justify-center text-base font-bold">☰</button>
             </div>
         </div>
 
@@ -100,8 +101,8 @@
             <a href="#published-courses" class="nav-link py-2">🎓 মাস্টার কোর্স</a>
             <a href="#ai-tools" class="nav-link py-2">⚡ AI সফটওয়্যার</a>
             <a href="#digital-tools" class="nav-link py-2">💎 ডিজিটাল টুলস ও সাবস্ক্রিপশন</a>
-            <a href="#free-courses" class="nav-link py-2">🎬 ফ্রি কোর্স হাব</a>
             <a href="#skills-store" class="nav-link py-2">🧠 স্কিল ও প্রম্পট স্টোর</a>
+            <a href="#free-courses" class="nav-link py-2">🎬 ফ্রি কোর্স হাব</a>
             <a href="#mentor" class="nav-link py-2">👤 মেন্টর</a>
             <a href="#youtube-channel" class="nav-link py-2">▶ জনপ্রিয় ভিডিও</a>
         </nav>
@@ -112,13 +113,13 @@
         👁️ লাইভ প্রিভিউ মোড — আপনি Admin Dashboard-এর ড্রাফট দেখছেন। পাবলিশ করতে Admin-এ ফিরে "1-Click Publish" চাপুন।
     </div>
 
-    <!-- Subtle Quick-Jump Side Rail (ultra-wide monitors only) -->
+    <!-- Subtle Quick-Jump Side Rail (always visible at 100% zoom on laptops/desktops) -->
     <nav class="side-rail font-bangla" aria-label="Quick Jump">
         <a href="#published-courses"><span>🎓 মাস্টার কোর্স</span></a>
         <a href="#ai-tools"><span>⚡ AI সফটওয়্যার</span></a>
         <a href="#digital-tools"><span>💎 ডিজিটাল টুলস</span></a>
-        <a href="#free-courses"><span>🎬 ফ্রি কোর্স</span></a>
         <a href="#skills-store"><span>🧠 স্কিল ও প্রম্পট</span></a>
+        <a href="#free-courses"><span>🎬 ফ্রি কোর্স</span></a>
         <a href="#mentor"><span>👤 মেন্টর</span></a>
     </nav>
 
@@ -144,14 +145,17 @@
                         USA মার্কেট টার্গেটেড <strong class="t-text">AI Automation মাস্টার কোর্স</strong>, নিজস্ব ডেস্কটপ AI সফটওয়্যার, ফ্রি কোর্স ও রেডিমেড প্রম্পট-স্কিল লাইব্রেরি—সবকিছু সহজভাবে এক জায়গায়।
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-2.5 mb-6">
-                        <a href="#published-courses" class="glowing-green-btn inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-[15px] font-bangla">
-                            <span>🎓</span><span>মাস্টার কোর্স দেখুন</span>
+                    <div class="flex flex-wrap items-center gap-2 mb-5">
+                        <a href="#published-courses" class="glowing-green-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
+                            <span>🎓</span><span>মাস্টার কোর্স</span>
                         </a>
-                        <a href="#ai-tools" class="glowing-orange-btn inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-[15px] font-bangla">
-                            <span>⚡</span><span>AI সফটওয়্যার দেখুন</span>
+                        <a href="#ai-tools" class="glowing-orange-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
+                            <span>⚡</span><span>AI সফটওয়্যার</span>
                         </a>
-                        <a href="#free-courses" class="btn-outline-adapt inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm font-bangla">
+                        <a href="#skills-store" class="btn-outline-adapt inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
+                            <span>🧠</span><span>স্কিল ও প্রম্পট</span>
+                        </a>
+                        <a href="#free-courses" class="btn-outline-adapt inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
                             <span>🎬</span><span>ফ্রি কোর্স</span>
                         </a>
                     </div>
@@ -241,20 +245,7 @@
             </p>
         </section>
 
-        <!-- Section 4: NEW Free Courses Hub (Dynamic YouTube Library) -->
-        <section id="free-courses" class="max-w-[1220px] mx-auto px-4 sm:px-6 pt-8 pb-9 border-t t-divider">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— 100% FREE LEARNING</p>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">ফ্রি <span class="brand-orange">কোর্স</span> ও টিউটোরিয়াল হাব</h2>
-                    <p class="text-xs sm:text-sm t-muted mt-0.5">কোনো টাকা লাগবে না—ক্লিক করলেই এখানেই প্লে হবে</p>
-                </div>
-                <div id="freeCourseFilters" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div id="freeCoursesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-        </section>
-
-        <!-- Section 5: NEW Free & Paid Skills + Prompts Store -->
+        <!-- Section 4: Free & Paid Skills + Prompts Store (placed right after Digital Tools) -->
         <section id="skills-store" class="max-w-[1220px] mx-auto px-4 sm:px-6 pt-8 pb-9 border-t t-divider">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
                 <div>
@@ -271,6 +262,19 @@
                 </div>
             </div>
             <div id="skillsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- Section 5: Free Courses Hub (Real @techseeker-tasin YouTube Library) -->
+        <section id="free-courses" class="max-w-[1220px] mx-auto px-4 sm:px-6 pt-8 pb-9 border-t t-divider">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— 100% FREE LEARNING</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">ফ্রি <span class="brand-orange">কোর্স</span> ও টিউটোরিয়াল হাব</h2>
+                    <p class="text-xs sm:text-sm t-muted mt-0.5">কোনো টাকা লাগবে না—ক্লিক করলেই এখানেই প্লে হবে</p>
+                </div>
+                <div id="freeCourseFilters" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="freeCoursesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </section>
 
         <!-- Section 6: Mentor Showcase (YouTube Button ONLY — ZERO Shobdo) -->
