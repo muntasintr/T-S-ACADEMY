@@ -189,7 +189,7 @@ window.TSA_DATA = {
       "secondaryPriceBadge": "",
       "priceNumber": 999,
       "buyUrl": "software/voice-script-studio/",
-      "ctaText": "এখনই কিনুন",
+      "ctaText": "বিস্তারিত দেখুন ও কিনুন →",
       "ctaStyle": "orange",
       "tutorialUrl": "",
       "tutorialText": "",
