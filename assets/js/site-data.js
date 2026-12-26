@@ -392,6 +392,20 @@ window.TSA_DATA = {
     "voiceScriptStudio": "https://ai.studio/apps/drive/10TVK5uB-V3-wJVT6KPn3gCD9LXjYVEuj?fullscreenApplet=true",
     "unlimitedImage": "https://ai.studio/apps/drive/1_2WmcnZ1wDbIOxJUdeZ-kvJcPgD2ANa7?fullscreenApplet=true"
   },
+  "voiceSamples": [
+    {
+      "title": "বাংলা ভয়েস স্যাম্পল ১",
+      "lang": "বাংলা",
+      "tone": "ডকুমেন্টারি / গল্পের কণ্ঠ",
+      "audioUrl": ""
+    },
+    {
+      "title": "English Voice Sample 1",
+      "lang": "English",
+      "tone": "Narration / Documentary",
+      "audioUrl": ""
+    }
+  ],
   "digitalToolSettings": {
     "usdToBdtRate": 122,
     "defaultProfitType": "fixed",

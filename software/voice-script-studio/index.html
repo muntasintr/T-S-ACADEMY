@@ -126,6 +126,18 @@
                     </article>
                 </div>
 
+                <!-- Bangla & English Voice Samples Player (Managed from /admin/ -> AI Software) -->
+                <div class="mt-5 studio-card voice-card-glow rounded-2xl p-5 font-bangla">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <div>
+                            <p class="text-[10.5px] font-bold uppercase tracking-[0.2em] brand-cyan">LIVE AUDIO PREVIEW</p>
+                            <h3 class="text-base sm:text-lg font-extrabold t-text">🎧 ভয়েস স্যাম্পল শুনুন (বাংলা ও ইংলিশ)</h3>
+                        </div>
+                        <span class="text-[10.5px] font-bold px-2.5 py-0.5 rounded-full t-subbox brand-orange">Google AI Studio Output</span>
+                    </div>
+                    <div id="voiceSamplesList" class="grid sm:grid-cols-2 gap-3"></div>
+                </div>
+
                 <!-- Essential Technical & Legal Terms Notice (Protects Buyer Clarity & Seller) -->
                 <div class="mt-5 studio-card rounded-2xl p-5 border border-amber-500/45 font-bangla space-y-2.5">
                     <h3 class="text-base sm:text-lg font-extrabold text-amber-400 text-amber-adapt flex items-center gap-2">
@@ -272,6 +284,38 @@
             const text = `TOOL: Voice & Script Studio (999tk)\nName: ${name}\nEmail: ${email}\nMobile: ${mobile}`;
             secureCopy(text, document.getElementById('copyMsgBtn'), "কপি হয়েছে!", "তথ্য কপি করুন");
         }
+        // Render Bangla & English Voice Samples from site-data.js
+        (function renderVoiceSamples() {
+            const box = document.getElementById('voiceSamplesList');
+            if (!box) return;
+            const data = (window.TSA && TSA.getActiveData) ? (TSA.getActiveData() || {}) : (window.TSA_DATA || {});
+            const samples = Array.isArray(data.voiceSamples) ? data.voiceSamples : [];
+            if (!samples.length) {
+                box.innerHTML = '<p class="text-xs t-muted sm:col-span-2">স্যাম্পল অডিও শীঘ্রই যুক্ত হচ্ছে।</p>';
+                return;
+            }
+            const esc = TSA.esc;
+            box.innerHTML = samples.map(sp => {
+                const rawUrl = String(sp.audioUrl || '').trim();
+                const isBn = String(sp.lang || '').toLowerCase().includes('বাংলা') || String(sp.lang || '').toLowerCase() === 'bn';
+                const badgeCls = isBn ? 'bg-orange-500/15 border border-orange-400/50 brand-orange' : 'bg-cyan-500/15 border border-cyan-400/50 brand-cyan';
+                let srcUrl = '';
+                if (rawUrl) {
+                    const safe = TSA.safeUrl(rawUrl, '');
+                    srcUrl = /^(?:https?:|data:|\/|\.\.\/)/.test(safe) ? safe : ('../../' + safe);
+                }
+                return `<div class="t-subbox rounded-xl p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="text-xs sm:text-sm font-bold t-text truncate">${esc(sp.title || 'Voice Sample')}</p>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${badgeCls}">${esc(sp.lang || 'Audio')}</span>
+                    </div>
+                    ${sp.tone ? `<p class="text-[11px] t-muted">${esc(sp.tone)}</p>` : ''}
+                    ${srcUrl
+                        ? `<audio controls preload="metadata" class="w-full h-9 mt-1" src="${esc(srcUrl)}"></audio>`
+                        : `<div class="rounded-lg border border-dashed t-divider py-2 px-3 text-[11px] t-muted text-center">🎵 অডিও স্যাম্পল শীঘ্রই যোগ হচ্ছে</div>`}
+                </div>`;
+            }).join('');
+        })();
         if (TSA.applyPageMaintenanceLock) TSA.applyPageMaintenanceLock('software', 'voice-script-studio', '#paymentPanel');
         TSA.initEffects();
     </script>

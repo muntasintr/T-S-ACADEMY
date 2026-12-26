@@ -120,6 +120,7 @@
     <!-- Hidden file input for drag-drop images & demo videos -->
     <input id="globalImgInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
     <input id="globalVidInput" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
+    <input id="globalAudInput" type="file" accept="audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/x-m4a,.mp3,.wav,.m4a,.ogg" class="hidden" />
     <input id="jsonImportInput" type="file" accept="application/json" class="hidden" />
 
     <script src="../assets/js/site-data.js"></script>
@@ -154,6 +155,7 @@
             s.digitalTools = Array.isArray(s.digitalTools) ? s.digitalTools : [];
             s.priceHistory = Array.isArray(s.priceHistory) ? s.priceHistory : [];
             s.nicheItems = Array.isArray(s.nicheItems) ? s.nicheItems : [];
+            s.voiceSamples = Array.isArray(s.voiceSamples) ? s.voiceSamples : [];
             s.appLinks = (s.appLinks && typeof s.appLinks === 'object') ? s.appLinks : {
                 mainAutomationer: 'https://ai.studio/apps/drive/1AgdYFaIn2ool83yQF4R_mhcndZDx3opB?fullscreenApplet=true',
                 voiceScriptStudio: 'https://ai.studio/apps/drive/10TVK5uB-V3-wJVT6KPn3gCD9LXjYVEuj?fullscreenApplet=true',
@@ -252,6 +254,35 @@
                 cb(safeName);
                 markDirty(`ডেমো ভিডিও প্রস্তুত: ${safeName}`);
                 TSA.toast(`✓ ভিডিও প্রস্তুত (Publish করুন): ${safeName}`);
+                renderTab();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function pickAudio(cb) {
+            pendingImgTarget = cb;
+            const inp = document.getElementById('globalAudInput');
+            inp.value = '';
+            inp.click();
+        }
+        document.getElementById('globalAudInput').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            const cb = pendingImgTarget;
+            pendingImgTarget = null;
+            if (!file || !cb) return;
+            if (file.size > 10 * 1024 * 1024) {
+                TSA.toast('⚠️ অডিও ফাইল ১০ MB-এর বড়! ছোট MP3 আপলোড করুন।');
+                return;
+            }
+            const safeName = 'assets/audio/' + file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = String(reader.result || '');
+                const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
+                pendingImages[safeName] = { base64, dataUrl, mime: file.type || 'audio/mpeg' };
+                cb(safeName);
+                markDirty(`অডিও স্যাম্পল প্রস্তুত: ${safeName}`);
+                TSA.toast(`✓ অডিও প্রস্তুত (Publish করুন): ${safeName}`);
                 renderTab();
             };
             reader.readAsDataURL(file);
@@ -406,6 +437,39 @@
                     </div>
                     <p class="text-[11px] t-muted mt-2">💡 প্রতিটি সফটওয়্যারের নিচে <strong>🔧 Maintenance লক</strong> চেক/আনচেক করে যেকোনো সময় কেনা বন্ধ বা চালু করতে পারবেন।</p>
                 </div>
+
+                <!-- Voice & Script Studio — Bangla & English Sample Audio Manager -->
+                <div class="t-subbox rounded-2xl p-4 mb-5 border border-orange-400/35 admin-field">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-sm font-extrabold brand-orange">🎧 Voice &amp; Script Studio — বাংলা ও ইংলিশ ভয়েস স্যাম্পল</h3>
+                            <p class="text-[11px] t-muted">ছোট MP3/WAV (≤10 MB) আপলোড করুন বা সরাসরি লিংক দিন—পেমেন্ট পেজে প্লেয়ারসহ দেখাবে।</p>
+                        </div>
+                        <button type="button" id="addVoiceSampleBtn" class="mini-btn">+ স্যাম্পল যোগ</button>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${(state.voiceSamples || []).map((vs, vi) => `
+                            <div class="rounded-xl p-3 border t-divider grid sm:grid-cols-2 gap-2.5">
+                                <div><label>স্যাম্পলের নাম</label><input class="admin-input" data-bind="voiceSamples.${vi}.title" value="${esc(vs.title || '')}" placeholder="বাংলা ভয়েস স্যাম্পল"></div>
+                                <div class="flex gap-2">
+                                    <div class="flex-1"><label>ভাষা</label><select class="admin-input" data-bind="voiceSamples.${vi}.lang">
+                                        <option value="বাংলা" ${vs.lang==='বাংলা'?'selected':''}>বাংলা</option>
+                                        <option value="English" ${vs.lang==='English'?'selected':''}>English</option>
+                                    </select></div>
+                                    <div class="flex items-end"><button type="button" class="mini-btn danger h-[34px]" data-del="voiceSamples:${vi}">ডিলিট</button></div>
+                                </div>
+                                <div><label>টোন / ধরন (ঐচ্ছিক)</label><input class="admin-input" data-bind="voiceSamples.${vi}.tone" value="${esc(vs.tone || '')}" placeholder="ডকুমেন্টারি / গল্প"></div>
+                                <div>
+                                    <label>অডিও ফাইল (MP3/WAV/M4A)</label>
+                                    <div class="flex gap-2">
+                                        <input class="admin-input" data-bind="voiceSamples.${vi}.audioUrl" value="${esc(vs.audioUrl || '')}" placeholder="assets/audio/...">
+                                        <button type="button" class="mini-btn shrink-0" data-pick-aud="voiceSamples.${vi}.audioUrl">🎧 আপলোড</button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
                 <div class="space-y-4">
                     ${state.software.map((s, i) => `
                         <details ${i === 0 ? 'open' : ''} class="studio-details t-subbox rounded-2xl overflow-hidden">
@@ -457,6 +521,11 @@
                     `).join('')}
                 </div>
             `;
+            document.getElementById('addVoiceSampleBtn').onclick = () => {
+                state.voiceSamples.push({ title: 'নতুন ভয়েস স্যাম্পল', lang: 'বাংলা', tone: 'ডকুমেন্টারি', audioUrl: '' });
+                markDirty('নতুন অডিও স্যাম্পল যোগ হয়েছে');
+                renderTab();
+            };
             document.getElementById('addSwBtn').onclick = () => {
                 state.software.push({
                     id: 'sw-' + Date.now(), title: 'NEW AI TOOL', tagline: '',
@@ -1360,6 +1429,12 @@
                 btn.addEventListener('click', () => {
                     const bindPath = btn.getAttribute('data-pick-vid');
                     pickVideo((fname) => setPath(bindPath, fname));
+                });
+            });
+            host.querySelectorAll('[data-pick-aud]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const bindPath = btn.getAttribute('data-pick-aud');
+                    pickAudio((fname) => setPath(bindPath, fname));
                 });
             });
         }
