@@ -779,24 +779,26 @@ window.TSA_DATA = {
   ],
   "priceHistory": [],
   "nicheItems": [],
-  "voiceSamples": [
+  "shobdoVoiceSamples": [
     {
-      "title": "নতুন ভয়েস স্যাম্পল  VOICE & SCRIPT STUDIO",
-      "lang": "বাংলা",
-      "tone": "স্টোরি টেলিং",
-      "audioUrl": "assets/audio/gemini_20261129_225045.mp3"
-    },
-    {
-      "title": "নতুন ভয়েস স্যাম্পল Shobdo AI",
+      "title": "Shobdo AI — ইংলিশ ডকুমেন্টারি",
       "lang": "English",
       "tone": "ডকুমেন্টারি",
       "audioUrl": "assets/audio/s4_shobdo_en.wav"
     },
     {
-      "title": "নতুন ভয়েস স্যাম্পল Shobdo AI",
+      "title": "Shobdo AI — বাংলা হরর স্টোরি",
       "lang": "বাংলা",
       "tone": "হরর স্টোরি",
       "audioUrl": "assets/audio/s3_shobdo_bn.wav"
+    }
+  ],
+  "voiceSamples": [
+    {
+      "title": "Voice & Script Studio — বাংলা স্টোরি টেলিং",
+      "lang": "বাংলা",
+      "tone": "স্টোরি টেলিং",
+      "audioUrl": "assets/audio/gemini_20261129_225045.mp3"
     }
   ]
 };

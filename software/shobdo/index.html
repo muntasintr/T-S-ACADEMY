@@ -169,6 +169,20 @@
     </div>
   </section>
 
+  <!-- Shobdo AI Voice Samples (Bangla & English) -->
+  <section id="voice-samples" class="max-w-4xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="studio-card shobdo-card-glow rounded-2xl p-4 sm:p-6 reveal-3d font-bangla">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-orange-500/15 border border-orange-400/50 brand-orange mb-1">🎧 REAL OUTPUT SAMPLES</span>
+          <h2 class="font-display text-lg sm:text-2xl font-extrabold t-text">Shobdo <span class="brand-orange">AI</span> ভয়েস স্যাম্পল শুনুন</h2>
+          <p class="text-xs t-muted mt-0.5">নিজে শুনে যাচাই করুন — বাংলা ও ইংলিশ দুটোতেই তৈরি আসল আউটপুট।</p>
+        </div>
+      </div>
+      <div id="shobdoSamplesList" class="grid sm:grid-cols-2 gap-3"></div>
+    </div>
+  </section>
+
   <!-- 6 Feature Cards -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-10 border-t t-divider">
     <div class="text-center mb-6 reveal-3d">
@@ -408,6 +422,38 @@
       TSA.copyText(buildOrderText(), "✓ WhatsApp ওপেন হচ্ছে...");
       if (ch === "whatsapp") window.open("https://wa.me/8801774108214?text=" + encodeURIComponent(buildOrderText()), "_blank", "noopener,noreferrer");
     };
+    // Render Shobdo AI Voice Samples from site-data.js (separate from Voice & Script Studio)
+    (function renderShobdoSamples() {
+      const box = document.getElementById('shobdoSamplesList');
+      if (!box) return;
+      const data = (window.TSA && TSA.getActiveData) ? (TSA.getActiveData() || {}) : (window.TSA_DATA || {});
+      const samples = Array.isArray(data.shobdoVoiceSamples) ? data.shobdoVoiceSamples : [];
+      if (!samples.length) {
+        box.innerHTML = '<p class="text-xs t-muted sm:col-span-2">Shobdo AI স্যাম্পল অডিও শীঘ্রই যুক্ত হচ্ছে।</p>';
+        return;
+      }
+      const esc = TSA.esc;
+      box.innerHTML = samples.map(sp => {
+        const rawUrl = String(sp.audioUrl || '').trim();
+        const isBn = String(sp.lang || '').toLowerCase().includes('বাংলা') || String(sp.lang || '').toLowerCase() === 'bn';
+        const badgeCls = isBn ? 'bg-orange-500/15 border border-orange-400/50 brand-orange' : 'bg-cyan-500/15 border border-cyan-400/50 brand-cyan';
+        let srcUrl = '';
+        if (rawUrl) {
+          const safe = TSA.safeUrl(rawUrl, '');
+          srcUrl = /^(?:https?:|data:|\/|\.\.\/)/.test(safe) ? safe : ('../../' + safe);
+        }
+        return `<div class="t-subbox rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs sm:text-sm font-bold t-text truncate">${esc(sp.title || 'Shobdo AI Sample')}</p>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${badgeCls}">${esc(sp.lang || 'Audio')}</span>
+          </div>
+          ${sp.tone ? `<p class="text-[11px] t-muted">${esc(sp.tone)}</p>` : ''}
+          ${srcUrl
+            ? `<audio controls preload="metadata" class="w-full h-9 mt-1" src="${esc(srcUrl)}"></audio>`
+            : `<div class="rounded-lg border border-dashed t-divider py-2 px-3 text-[11px] t-muted text-center">🎵 অডিও স্যাম্পল শীঘ্রই যোগ হচ্ছে</div>`}
+        </div>`;
+      }).join('');
+    })();
     if (TSA.applyPageMaintenanceLock) TSA.applyPageMaintenanceLock('software', 'shobdo-ai', '#paymentPanel');
     TSA.initEffects();
   </script>

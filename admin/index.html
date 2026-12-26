@@ -198,6 +198,7 @@
             s.digitalTools = Array.isArray(s.digitalTools) ? s.digitalTools : [];
             s.priceHistory = Array.isArray(s.priceHistory) ? s.priceHistory : [];
             s.nicheItems = Array.isArray(s.nicheItems) ? s.nicheItems : [];
+            s.shobdoVoiceSamples = Array.isArray(s.shobdoVoiceSamples) ? s.shobdoVoiceSamples : [];
             s.voiceSamples = Array.isArray(s.voiceSamples) ? s.voiceSamples : [];
             s.appLinks = (s.appLinks && typeof s.appLinks === 'object') ? s.appLinks : {
                 mainAutomationer: 'https://ai.studio/apps/drive/1AgdYFaIn2ool83yQF4R_mhcndZDx3opB?fullscreenApplet=true',
@@ -347,7 +348,7 @@
 
         const TAB_GUIDES = {
             courses: 'এখানে পেইড কোর্সের <strong>নাম, দাম, ছাড়, ছবি ও বিবরণ</strong> বদলালে হোমপেজের "প্রকাশিত কোর্স" সেকশনে আপডেট হবে। ডিলিট মানে শুধু ওই ১টি কার্ড সরবে — পুরো সাইট নয়।',
-            software: 'এখানে <strong>Shobdo, UAA ও Voice & Script Studio</strong>-এর সবকিছু কন্ট্রোল হয়: দাম, <strong>Maintenance লক</strong>, <strong>AI Studio অ্যাপ লিংক</strong> (Access পেজে অটো যায়) এবং <strong>বাংলা-ইংলিশ ভয়েস স্যাম্পল অডিও</strong>।',
+            software: 'এখানে <strong>Shobdo, UAA ও Voice & Script Studio</strong>-এর সবকিছু কন্ট্রোল হয়। <strong>যার ভয়েস স্যাম্পল তার কার্ডের ভেতরেই</strong> আলাদাভাবে রাখা আছে — Shobdo খুললে Shobdo-র অডিও, Voice Studio খুললে Voice Studio-র অডিও পাবেন!',
             digitalTools: 'এখানে <strong>Gemini Pro, ChatGPT, Canva, VPN</strong> ইত্যাদি সাবস্ক্রিপশনের <strong>USD→৳ দাম, লাভ ও বট সিঙ্ক</strong> হিসাব হয়। প্রতিদিন রেট বদলে Save & Publish দিলেই লাইভ হবে।',
             freeCourses: 'এখানে হোমপেজের <strong>ফ্রি কোর্স টিউটোরিয়াল</strong> YouTube ভিডিও ও প্লেলিস্টের লেসনগুলো যোগ, এডিট বা সিরিয়াল সাজাতে পারবেন।',
             skills: 'এখানে <strong>স্কিল ও প্রম্পট স্টোর</strong>-এর কার্ড, দাম (ফ্রি/পেইড), <strong>MP4/YouTube ডেমো ভিডিও</strong> এবং বিস্তারিত নির্দেশনা দিতে পারবেন।',
@@ -409,7 +410,7 @@
             host.querySelectorAll('[data-bind^="appLinks."]').forEach(inp => {
                 inp.setAttribute('data-tip', 'Google AI Studio অ্যাপের লিংক বদলে Publish করলে ক্রেতাদের Access পেজের বাটন অটো নতুন লিংকে যাবে।');
             });
-            host.querySelectorAll('#addCourseBtn,#addSwBtn,#addToolBtn,#addFreeCourseBtn,#addSkillBtn,#addNicheBtn,#addVoiceSampleBtn').forEach(b => {
+            host.querySelectorAll('#addCourseBtn,#addSwBtn,#addToolBtn,#addFreeCourseBtn,#addSkillBtn,#addNicheBtn,[data-add-sample]').forEach(b => {
                 if (!b.getAttribute('data-tip')) b.setAttribute('data-tip', 'একদম নতুন একটি আইটেম যোগ করবে — পূরণ করে প্রিভিউ দেখে Publish করবেন।');
             });
             const pubBtn = host.querySelector('#publishGhBtn');
@@ -595,45 +596,50 @@
                     <p class="text-[11px] t-muted mt-2">💡 প্রতিটি সফটওয়্যারের নিচে <strong>🔧 Maintenance লক</strong> চেক/আনচেক করে যেকোনো সময় কেনা বন্ধ বা চালু করতে পারবেন।</p>
                 </div>
 
-                <!-- Voice & Script Studio — Bangla & English Sample Audio Manager -->
-                <div class="t-subbox rounded-2xl p-4 mb-5 border border-orange-400/35 admin-field">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <div>
-                            <h3 class="text-sm font-extrabold brand-orange">🎧 Voice &amp; Script Studio — বাংলা ও ইংলিশ ভয়েস স্যাম্পল</h3>
-                            <p class="text-[11px] t-muted">ছোট MP3/WAV (≤10 MB) আপলোড করুন বা সরাসরি লিংক দিন—পেমেন্ট পেজে প্লেয়ারসহ দেখাবে।</p>
-                        </div>
-                        <button type="button" id="addVoiceSampleBtn" class="mini-btn">+ স্যাম্পল যোগ</button>
-                    </div>
-                    <div class="space-y-2.5">
-                        ${(state.voiceSamples || []).map((vs, vi) => `
-                            <div class="rounded-xl p-3 border t-divider grid sm:grid-cols-2 gap-2.5">
-                                <div><label>স্যাম্পলের নাম</label><input class="admin-input" data-bind="voiceSamples.${vi}.title" value="${esc(vs.title || '')}" placeholder="বাংলা ভয়েস স্যাম্পল"></div>
-                                <div class="flex gap-2">
-                                    <div class="flex-1"><label>ভাষা</label><select class="admin-input" data-bind="voiceSamples.${vi}.lang">
-                                        <option value="বাংলা" ${vs.lang==='বাংলা'?'selected':''}>বাংলা</option>
-                                        <option value="English" ${vs.lang==='English'?'selected':''}>English</option>
-                                    </select></div>
-                                    <div class="flex items-end"><button type="button" class="mini-btn danger h-[34px]" data-del="voiceSamples:${vi}">ডিলিট</button></div>
-                                </div>
-                                <div><label>টোন / ধরন (ঐচ্ছিক)</label><input class="admin-input" data-bind="voiceSamples.${vi}.tone" value="${esc(vs.tone || '')}" placeholder="ডকুমেন্টারি / গল্প"></div>
-                                <div>
-                                    <label>অডিও ফাইল (MP3/WAV/M4A)</label>
-                                    <div class="flex gap-2">
-                                        <input class="admin-input" data-bind="voiceSamples.${vi}.audioUrl" value="${esc(vs.audioUrl || '')}" placeholder="assets/audio/...">
-                                        <button type="button" class="mini-btn shrink-0" data-pick-aud="voiceSamples.${vi}.audioUrl">🎧 আপলোড</button>
-                                    </div>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
                 <div class="space-y-4">
-                    ${state.software.map((s, i) => `
+                    ${state.software.map((s, i) => {
+                        const sampleKey = s.id === 'shobdo-ai' ? 'shobdoVoiceSamples' : (s.id === 'voice-script-studio' ? 'voiceSamples' : '');
+                        const sampleLabel = s.id === 'shobdo-ai' ? 'Shobdo AI — ভয়েস স্যাম্পল (শুধু Shobdo পেজে দেখাবে)' : 'Voice & Script Studio — ভয়েস স্যাম্পল (শুধু ৳৯৯৯ পেজে দেখাবে)';
+                        const sampleBorder = s.id === 'shobdo-ai' ? 'border-cyan-400/45' : 'border-orange-400/45';
+                        const sampleTitleCls = s.id === 'shobdo-ai' ? 'brand-cyan' : 'brand-orange';
+                        const sampleArr = sampleKey ? (state[sampleKey] || []) : [];
+                        const sampleBoxHtml = sampleKey ? `
+                            <div class="sm:col-span-2 rounded-2xl p-3.5 border ${sampleBorder} bg-black/15 space-y-2.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h4 class="text-xs sm:text-sm font-extrabold ${sampleTitleCls}">🎧 ${sampleLabel}</h4>
+                                        <p class="text-[10.5px] t-muted">MP3/WAV/M4A (≤10 MB) আপলোড করুন — Publish করলে এই সফটওয়্যারের নিজস্ব পেজে প্লেয়ারসহ দেখাবে।</p>
+                                    </div>
+                                    <button type="button" class="mini-btn" data-add-sample="${sampleKey}">+ স্যাম্পল যোগ</button>
+                                </div>
+                                ${sampleArr.length ? sampleArr.map((vs, vi) => `
+                                    <div class="rounded-xl p-3 border t-divider t-subbox grid sm:grid-cols-2 gap-2.5">
+                                        <div><label>স্যাম্পলের নাম</label><input class="admin-input" data-bind="${sampleKey}.${vi}.title" value="${esc(vs.title || '')}" placeholder="যেমন: বাংলা ডকুমেন্টারি"></div>
+                                        <div class="flex gap-2">
+                                            <div class="flex-1"><label>ভাষা</label><select class="admin-input" data-bind="${sampleKey}.${vi}.lang">
+                                                <option value="বাংলা" ${vs.lang==='বাংলা'?'selected':''}>বাংলা</option>
+                                                <option value="English" ${vs.lang==='English'?'selected':''}>English</option>
+                                            </select></div>
+                                            <div class="flex items-end"><button type="button" class="mini-btn danger h-[34px]" data-del="${sampleKey}:${vi}">ডিলিট</button></div>
+                                        </div>
+                                        <div><label>টোন / ধরন (ঐচ্ছিক)</label><input class="admin-input" data-bind="${sampleKey}.${vi}.tone" value="${esc(vs.tone || '')}" placeholder="ডকুমেন্টারি / গল্প"></div>
+                                        <div>
+                                            <label>অডিও ফাইল (MP3/WAV/M4A)</label>
+                                            <div class="flex gap-2">
+                                                <input class="admin-input" data-bind="${sampleKey}.${vi}.audioUrl" value="${esc(vs.audioUrl || '')}" placeholder="assets/audio/...">
+                                                <button type="button" class="mini-btn shrink-0" data-pick-aud="${sampleKey}.${vi}.audioUrl">🎧 আপলোড</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('') : `<p class="text-[11px] t-muted">এখনো কোনো অডিও স্যাম্পল যোগ করা হয়নি — উপরের <strong>+ স্যাম্পল যোগ</strong> বাটনে ক্লিক করুন।</p>`}
+                            </div>
+                        ` : '';
+                        return `
                         <details ${i === 0 ? 'open' : ''} class="studio-details t-subbox rounded-2xl overflow-hidden">
                             <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
                                 <div class="min-w-0">
                                     <p class="text-sm font-bold t-text truncate flex items-center gap-2">${esc(s.title)} ${s.underMaintenance ? '<span class="maint-badge">🔧 MAINTENANCE</span>' : ''}</p>
-                                    <p class="text-[11px] t-muted">${esc(s.price)} ${esc(s.priceSuffix || '')} • ${esc(s.accent || 'voice')}</p>
+                                    <p class="text-[11px] t-muted">${esc(s.price)} ${esc(s.priceSuffix || '')} • ${esc(s.accent || 'voice')}${sampleKey ? ` • 🎧 ${sampleArr.length}টি অডিও স্যাম্পল` : ''}</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" class="mini-btn" data-mv="software:${i}:-1">↑</button>
@@ -642,6 +648,7 @@
                                 </div>
                             </summary>
                             <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
+                                ${sampleBoxHtml}
                                 <div><label>সফটওয়্যারের নাম</label><input class="admin-input" data-bind="software.${i}.title" value="${esc(s.title)}"></div>
                                 <div><label>কার্ড গ্লো থিম</label><select class="admin-input" data-bind="software.${i}.accent"><option value="shobdo" ${s.accent==='shobdo'?'selected':''}>Shobdo (Orange+Cyan)</option><option value="uaa" ${s.accent==='uaa'?'selected':''}>Cyan Glow</option><option value="voice" ${s.accent==='voice'?'selected':''}>Orange Glow</option></select></div>
                                 <div class="sm:col-span-2"><label>ট্যাগলাইন (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.tagline" value="${esc(s.tagline)}"></div>
@@ -675,14 +682,19 @@
                                 </div>
                             </div>
                         </details>
-                    `).join('')}
+                    `; }).join('')}
                 </div>
             `;
-            document.getElementById('addVoiceSampleBtn').onclick = () => {
-                state.voiceSamples.push({ title: 'নতুন ভয়েস স্যাম্পল', lang: 'বাংলা', tone: 'ডকুমেন্টারি', audioUrl: '' });
-                markDirty('নতুন অডিও স্যাম্পল যোগ হয়েছে');
-                renderTab();
-            };
+            host.querySelectorAll('[data-add-sample]').forEach(btn => {
+                btn.onclick = () => {
+                    const key = btn.getAttribute('data-add-sample');
+                    if (!Array.isArray(state[key])) state[key] = [];
+                    const defaultTitle = key === 'shobdoVoiceSamples' ? 'Shobdo AI — নতুন স্যাম্পল' : 'Voice & Script Studio — নতুন স্যাম্পল';
+                    state[key].push({ title: defaultTitle, lang: 'বাংলা', tone: 'ডকুমেন্টারি', audioUrl: '' });
+                    markDirty('নতুন অডিও স্যাম্পল যোগ হয়েছে');
+                    renderTab();
+                };
+            });
             document.getElementById('addSwBtn').onclick = () => {
                 state.software.push({
                     id: 'sw-' + Date.now(), title: 'NEW AI TOOL', tagline: '',
@@ -1469,8 +1481,8 @@
                 try {
                     const entries = Object.entries(pendingImages);
                     for (const [fname, info] of entries) {
-                        log.textContent += `\n• ছবি আপলোড হচ্ছে: ${fname}...`;
-                        await putFile(fname, info.base64, `CMS upload image: ${fname}`);
+                        log.textContent += `\n• ফাইল আপলোড হচ্ছে: ${fname}...`;
+                        await putFile(fname, info.base64, `CMS upload media: ${fname}`);
                     }
                     log.textContent += `\n• site-data.js আপডেট হচ্ছে...`;
                     await putFile('assets/js/site-data.js', utf8ToB64(generateSiteDataJs()), 'CMS update site-data.js via admin panel');
