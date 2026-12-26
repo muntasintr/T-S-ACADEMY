@@ -843,32 +843,64 @@
             upd();
         }
 
-        // 3. GSAP + ScrollTrigger (with clean IntersectionObserver fallback)
+        // 3. GSAP + ScrollTrigger — Cinematic Split-Wing Magnetic Snap Reveal
+        const applySplitWings = () => {
+            ['#softwareGrid', '#digitalToolsGrid', '#skillsGrid', '#freeCoursesGrid', '#popularVideosGrid'].forEach(sel => {
+                const kids = Array.from(document.querySelectorAll(`${sel} > article, ${sel} > div`));
+                kids.forEach((el, idx) => {
+                    el.classList.remove('reveal-3d', 'reveal-left', 'reveal-right');
+                    if (sel === '#popularVideosGrid') {
+                        el.classList.add(idx % 2 === 0 ? 'reveal-left' : 'reveal-right');
+                    } else if (kids.length === 3) {
+                        el.classList.add(idx === 0 ? 'reveal-left' : idx === 2 ? 'reveal-right' : 'reveal-3d');
+                    } else {
+                        const col = idx % 4;
+                        el.classList.add(col < 2 ? 'reveal-left' : 'reveal-right');
+                    }
+                });
+            });
+            // Mentor card internal split-join (photo left, bio right)
+            const mentorParts = document.querySelectorAll('#mentor .grid > div');
+            if (mentorParts.length === 2) {
+                mentorParts[0].classList.add('reveal-left');
+                mentorParts[1].classList.add('reveal-right');
+            }
+        };
+        applySplitWings();
+
         const revealEls = document.querySelectorAll('.reveal-3d, .reveal-left, .reveal-right');
         if (window.gsap && window.ScrollTrigger) {
             try {
                 gsap.registerPlugin(ScrollTrigger);
                 document.documentElement.classList.add('gsap-active');
                 revealEls.forEach((el) => {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top < window.innerHeight * 0.92) {
-                        // Already visible above the fold — gentle lift without hiding
-                        gsap.fromTo(el, { y: 12, opacity: 0.92 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out', clearProps: 'transform,opacity' });
-                        return;
-                    }
                     const isLeft = el.classList.contains('reveal-left');
                     const isRight = el.classList.contains('reveal-right');
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.92) {
+                        if (isLeft || isRight) {
+                            gsap.fromTo(el,
+                                { opacity: 0.25, x: isLeft ? -115 : 115, rotateY: isLeft ? 10 : -10, scale: 0.95 },
+                                { opacity: 1, x: 0, rotateY: 0, scale: 1, duration: 0.95, ease: 'power3.out', clearProps: 'transform,opacity' }
+                            );
+                        } else {
+                            gsap.fromTo(el, { y: 14, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power2.out', clearProps: 'transform,opacity' });
+                        }
+                        return;
+                    }
                     gsap.from(el, {
                         opacity: 0,
-                        y: isLeft || isRight ? 10 : 26,
-                        x: isLeft ? -26 : isRight ? 26 : 0,
-                        scale: 0.985,
-                        duration: 0.68,
+                        y: isLeft || isRight ? 16 : 28,
+                        x: isLeft ? -135 : isRight ? 135 : 0,
+                        rotateY: isLeft ? 12 : isRight ? -12 : 0,
+                        rotateX: isLeft || isRight ? 0 : 8,
+                        scale: 0.94,
+                        duration: 0.88,
                         ease: 'power3.out',
                         clearProps: 'transform,opacity',
                         scrollTrigger: {
                             trigger: el,
-                            start: 'top 92%',
+                            start: 'top 90%',
                             once: true
                         }
                     });
