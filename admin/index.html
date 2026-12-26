@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — Tech Seeker Academy CMS (1-Click Free Publish)</title>
     <meta name="robots" content="noindex, nofollow">
-    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="icon" type="image/png" href="../assets/images/logo-tsa.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../tsa-theme.css">
+    <link rel="stylesheet" href="../assets/css/tsa-theme.css">
     <script>
     try { document.documentElement.setAttribute('data-theme', localStorage.getItem('tsa_theme') === 'light' ? 'light' : 'dark'); } catch (e) {}
     </script>
@@ -59,7 +59,7 @@
     <header class="nav-bar sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-                <img src="../favicon.png" alt="TSA" class="w-9 h-9 rounded-full border border-cyan-400/70 shrink-0" />
+                <img src="../assets/images/logo-tsa.png" alt="TSA" class="w-9 h-9 rounded-full border border-cyan-400/70 shrink-0" />
                 <div class="min-w-0">
                     <p class="font-display font-extrabold text-sm sm:text-base leading-tight truncate">
                         <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ADMIN</span>
@@ -121,8 +121,8 @@
     <input id="globalVidInput" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" />
     <input id="jsonImportInput" type="file" accept="application/json" class="hidden" />
 
-    <script src="../site-data.js"></script>
-    <script src="../tsa-core.js"></script>
+    <script src="../assets/js/site-data.js"></script>
+    <script src="../assets/js/tsa-core.js"></script>
     <script>
     (function () {
         'use strict';
@@ -212,7 +212,7 @@
             const cb = pendingImgTarget;
             pendingImgTarget = null;
             if (!file || !cb) return;
-            const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+            const safeName = 'assets/images/' + file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
             const reader = new FileReader();
             reader.onload = () => {
                 const dataUrl = String(reader.result || '');
@@ -258,7 +258,8 @@
         function resolvePreviewSrc(path) {
             if (!path) return '';
             if (pendingImages[path]) return pendingImages[path].dataUrl;
-            return path;
+            if (/^(?:https?:|data:|\/)/.test(path)) return path;
+            return '../' + path;
         }
 
         function moveItem(arr, i, dir) {
@@ -1179,7 +1180,7 @@
                         await putFile(fname, info.base64, `CMS upload image: ${fname}`);
                     }
                     log.textContent += `\n• site-data.js আপডেট হচ্ছে...`;
-                    await putFile('site-data.js', utf8ToB64(generateSiteDataJs()), 'CMS update site-data.js via admin.html');
+                    await putFile('assets/js/site-data.js', utf8ToB64(generateSiteDataJs()), 'CMS update site-data.js via admin.html');
                     for (const [fname] of entries) delete pendingImages[fname];
                     setSavedStatus('লাইভ পাবলিশ সফল হয়েছে!');
                     log.textContent += `\n✅ সফল! ১–২ মিনিটে techseekeracademy.com আপডেট হয়ে যাবে।`;
