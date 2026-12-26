@@ -147,12 +147,13 @@ window.TSA_DATA = {
       "topBadge": "BEST VALUE",
       "trialNote": "",
       "trialCounterBase": 0,
-      "comboTitle": "🔥 স্পেশাল বান্ডেল অফার — সাথে ফ্রি:",
-      "comboItems": [
-        { "text": "🎙️ VOICE & SCRIPT STUDIO (৳৯৯৯ মূল্যের — একদম ফ্রি!)", "color": "orange" },
-        { "text": "📥 ANY SOCIAL MEDIA VIDEO DOWNLOADER APP (LIFETIME)", "color": "green" }
+      "comboTitle": "",
+      "comboItems": [],
+      "bullets": [
+        "✅ স্ক্রিপ্ট, প্রম্পট ও ভিডিও অটোমেশন ওয়ার্কফ্লো",
+        "✅ কন্টেন্ট তৈরির ৮০% কাজ অটোমেট করুন",
+        "✅ একবার পেমেন্টেই লাইফটাইম অ্যাক্সেস"
       ],
-      "bullets": [],
       "price": "৳৫,০০০ টাকা",
       "priceSuffix": "/ লাইফটাইম",
       "secondaryPriceBadge": "",
