@@ -234,7 +234,115 @@
             const vid = document.getElementById('tsaVideoPlayer');
             if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
         }
+        if (id === 'tsaSkillPreviewModal') {
+            const ifr = document.getElementById('tsaSpIframe');
+            if (ifr) ifr.src = '';
+            const vid = document.getElementById('tsaSpVideo');
+            if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+        }
     }
+
+    // Rich Skill / Prompt Preview Modal (Video Preview + Instructions + Buy/Copy Action)
+    TSA.openSkillPreview = function (item, onPrimaryAction) {
+        ensureModals();
+        let modal = document.getElementById('tsaSkillPreviewModal');
+        if (!modal) {
+            document.body.insertAdjacentHTML('beforeend', `
+                <div id="tsaSkillPreviewModal" class="tsa-modal-backdrop" role="dialog" aria-modal="true">
+                    <div class="tsa-modal-box max-w-2xl p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                    <span id="tsaSpBadge" class="inline-block text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/45 brand-cyan"></span>
+                                    <span id="tsaSpPrice" class="inline-block text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/50 brand-orange"></span>
+                                </div>
+                                <h3 id="tsaSpTitle" class="font-display text-lg sm:text-xl font-extrabold t-text leading-snug"></h3>
+                            </div>
+                            <button type="button" data-close-modal="tsaSkillPreviewModal" class="btn-outline-adapt w-8 h-8 rounded-full font-bold text-lg leading-none shrink-0">&times;</button>
+                        </div>
+                        <p id="tsaSpDesc" class="text-xs sm:text-sm t-soft leading-relaxed mb-4"></p>
+                        <div id="tsaSpMediaWrap" class="hidden mb-4">
+                            <p class="text-[11px] font-extrabold brand-orange uppercase tracking-wider mb-1.5">🎬 ডেমো ভিডিও (এই স্কিল দিয়ে কী ধরনের ভিডিও হয়)</p>
+                            <div class="aspect-w-16 rounded-xl overflow-hidden bg-black border border-white/15">
+                                <iframe id="tsaSpIframe" src="" title="Skill Demo Video" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                                <video id="tsaSpVideo" controls playsinline class="hidden w-full h-full object-contain bg-black"></video>
+                            </div>
+                        </div>
+                        <div id="tsaSpInstWrap" class="hidden rounded-xl t-subbox p-4 mb-4">
+                            <p class="text-xs font-extrabold brand-cyan mb-1.5">📋 বিস্তারিত নির্দেশনা ও কী কী থাকছে</p>
+                            <div id="tsaSpInst" class="text-xs sm:text-sm t-soft whitespace-pre-line leading-relaxed"></div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2 border-t t-divider">
+                            <button type="button" id="tsaSpActionBtn" class="glowing-orange-btn flex-1 py-2.5 px-5 rounded-xl font-extrabold text-sm font-bangla"></button>
+                            <button type="button" data-close-modal="tsaSkillPreviewModal" class="btn-outline-adapt px-4 py-2.5 rounded-xl font-bold text-sm">বন্ধ করুন</button>
+                        </div>
+                    </div>
+                </div>
+            `);
+            modal = document.getElementById('tsaSkillPreviewModal');
+        }
+        const isFree = item.tier === 'free';
+        document.getElementById('tsaSpBadge').textContent = `${item.type || 'Prompt'} • ${item.category || 'General'}`;
+        document.getElementById('tsaSpPrice').textContent = isFree ? 'FREE' : (item.price || '');
+        document.getElementById('tsaSpTitle').textContent = item.title || '';
+        document.getElementById('tsaSpDesc').textContent = item.description || '';
+
+        const mediaWrap = document.getElementById('tsaSpMediaWrap');
+        const ifr = document.getElementById('tsaSpIframe');
+        const vid = document.getElementById('tsaSpVideo');
+        const sv = String(item.sampleVideoUrl || '').trim();
+        const ytId = TSA.extractYouTubeId(sv);
+        const gd = sv.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+        if (ytId) {
+            vid.pause(); vid.classList.add('hidden'); vid.removeAttribute('src');
+            ifr.classList.remove('hidden');
+            ifr.src = `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1`;
+            mediaWrap.classList.remove('hidden');
+        } else if (gd) {
+            vid.pause(); vid.classList.add('hidden'); vid.removeAttribute('src');
+            ifr.classList.remove('hidden');
+            ifr.src = `https://drive.google.com/file/d/${gd[1]}/preview`;
+            mediaWrap.classList.remove('hidden');
+        } else if (/\.(mp4|webm|mov|m4v)(\?|$)/i.test(sv)) {
+            ifr.src = ''; ifr.classList.add('hidden');
+            const safeSrc = TSA.safeUrl(sv, '');
+            vid.src = /^(?:https?:|\/|\.\.\/)/.test(safeSrc) ? safeSrc : (TSA.getRootPrefix() + safeSrc);
+            vid.classList.remove('hidden');
+            mediaWrap.classList.remove('hidden');
+        } else {
+            ifr.src = ''; vid.pause(); vid.removeAttribute('src');
+            mediaWrap.classList.add('hidden');
+        }
+
+        const instWrap = document.getElementById('tsaSpInstWrap');
+        const instEl = document.getElementById('tsaSpInst');
+        const instTxt = String(item.instructions || '').trim();
+        if (instTxt) {
+            instEl.textContent = instTxt;
+            instWrap.classList.remove('hidden');
+        } else {
+            instEl.textContent = '';
+            instWrap.classList.add('hidden');
+        }
+
+        const actBtn = document.getElementById('tsaSpActionBtn');
+        if (!isFree && item.underMaintenance) {
+            actBtn.disabled = true;
+            actBtn.className = 'maint-locked-btn flex-1 py-2.5 px-5 rounded-xl font-extrabold text-sm font-bangla';
+            actBtn.textContent = '🔧 মেইনটেনেন্সে আছে (লক)';
+            actBtn.onclick = null;
+        } else {
+            actBtn.disabled = false;
+            actBtn.className = (isFree ? 'glowing-cyan-btn' : 'glowing-orange-btn') + ' flex-1 py-2.5 px-5 rounded-xl font-extrabold text-sm font-bangla';
+            actBtn.textContent = isFree ? '📋 প্রম্পট দেখুন ও কপি করুন' : `💳 এখনই কিনুন (${item.price || ''})`;
+            actBtn.onclick = () => {
+                closeModal('tsaSkillPreviewModal');
+                if (typeof onPrimaryAction === 'function') onPrimaryAction();
+            };
+        }
+
+        modal.classList.add('open');
+    };
 
     // Universal Video Modal (supports YouTube, Shorts, direct .mp4/.webm, Google Drive preview, or multi-lesson playlist)
     TSA.openVideo = function (videoUrlOrId, title, lessons) {

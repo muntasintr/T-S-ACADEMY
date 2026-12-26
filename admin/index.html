@@ -955,6 +955,7 @@
                                     </div>
                                     <p class="text-[10.5px] t-muted">YouTube/Shorts লিংক দিলে কার্ডেই থাম্বনেইলসহ প্লে হবে। ছোট MP4 (১৫ MB এর নিচে) সরাসরি আপলোড করতে পারবেন।</p>
                                 </div>
+                                <div class="sm:col-span-2"><label>📋 বিস্তারিত নির্দেশনা ও কী কী থাকছে (Preview Popup-এ দেখাবে)</label><textarea class="admin-input" rows="4" placeholder="• এই স্কিল দিয়ে কী ধরনের ভিডিও হবে&#10;• কীভাবে ব্যবহার করবেন&#10;• কেনার পর কী কী ফাইল পাবেন" data-bind="skillsAndPrompts.${i}.instructions">${esc(it.instructions || '')}</textarea></div>
                                 <div><label>ফ্রি ফাইল ডাউনলোড URL (Drive/Mega, ঐচ্ছিক)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.downloadUrl" value="${esc(it.downloadUrl || '')}"></div>
                                 <div><label>আলাদা Buy URL (ফাঁকা = Auto Checkout Modal)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.buyUrl" value="${esc(it.buyUrl || '')}"></div>
                                 <div class="sm:col-span-2 p-3 rounded-xl maint-notice-box flex flex-col gap-2">
@@ -974,7 +975,7 @@
                     id: 'sp-' + Date.now(), title: 'নতুন AI Prompt / Skill',
                     type: 'Prompt', tier: 'free', price: 'ফ্রি', priceNumber: 0,
                     category: 'AI Automation', description: 'এই প্রম্পট দিয়ে কী তৈরি করা যাবে লিখুন।',
-                    promptText: 'এখানে আপনার রেডি প্রম্পট লিখুন...', sampleVideoUrl: '', downloadUrl: '', buyUrl: ''
+                    promptText: 'এখানে আপনার রেডি প্রম্পট লিখুন...', instructions: '', sampleVideoUrl: '', downloadUrl: '', buyUrl: ''
                 });
                 markDirty(); renderTab();
             };

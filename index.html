@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Tech Seeker Academy | Viral 3D Shorts AI Automation Course</title>
-    <meta name="description" content="AI দিয়ে USA Market-এর জন্য Viral 3D অ্যানিমেশন শর্টস তৈরি করে মাসে $1000+ আয় করুন। Tech Seeker Academy-এর এই কোর্সের মাধ্যমে ইউটিউব অটোমেশনের সেরা স্ট্র্যাটেজি শিখুন।">
+    <meta name="description" content="AI দিয়ে USA Market-এর জন্য Viral 3D অ্যানিমেশন শর্টস তৈরি ও YouTube Automation-এর সম্পূর্ণ স্ট্র্যাটেজি শিখুন Tech Seeker Academy-র কোর্সের মাধ্যমে।">
     <meta name="keywords" content="AI Animation Course Bangladesh, YouTube Shorts Course Bangla, Make Money Online Bangladesh, AI Video Generation Course, Tech Seeker Academy, USA Market YouTube Strategy, 3D Animation Course in Bengali, Shobdo AI Voice Studio, AI Voiceover Bangla, Voice Cloning Software">
     <meta name="author" content="Tech Seeker Academy">
 
@@ -787,9 +787,10 @@
                             return `<button type="button" data-sample-vid="${idx}" class="btn-outline-adapt w-full py-1.5 rounded-lg text-[11px] font-bold mb-3 font-bangla">🎬 ডেমো ভিডিও দেখুন (কী ধরনের ভিডিও হয়)</button>`;
                         })()}
                         ${isMaint ? `<div class="maint-notice-box rounded-lg px-2.5 py-1.5 mb-3 text-[11px] font-bold">${esc(maintMsg)}</div>` : ''}
-                        <div class="mt-auto">
+                        <div class="mt-auto space-y-2">
+                            <button type="button" data-preview-sp="${idx}" class="btn-outline-adapt w-full py-2 rounded-xl text-xs font-bold font-bangla">👁️ বিস্তারিত ও ডেমো ভিডিও দেখুন</button>
                             ${isFree
-                                ? `<button type="button" data-open-prompt="${idx}" class="btn-outline-adapt w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold font-bangla">📋 প্রম্পট দেখুন ও কপি করুন</button>`
+                                ? `<button type="button" data-open-prompt="${idx}" class="glowing-cyan-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold font-bangla">📋 প্রম্পট দেখুন ও কপি করুন</button>`
                                 : (isMaint
                                     ? `<button type="button" disabled class="maint-locked-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-extrabold font-bangla">🔧 মেইনটেনেন্সে আছে (লক)</button>`
                                     : `<button type="button" data-buy-sp="${idx}" class="glowing-orange-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-extrabold font-bangla">💳 কিনুন (${esc(it.price)})</button>`)
@@ -798,6 +799,17 @@
                     </article>`;
                 }).join('');
 
+                grid.querySelectorAll('[data-preview-sp]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const it = spList[parseInt(btn.getAttribute('data-preview-sp'), 10)];
+                        if (!it) return;
+                        TSA.openSkillPreview(it, () => {
+                            if (it.tier === 'free') TSA.openPrompt(it);
+                            else if (it.buyUrl) window.open(TSA.safeUrl(it.buyUrl, '#'), '_blank', 'noopener,noreferrer');
+                            else TSA.openCheckout({ title: it.title, price: it.price, type: it.type || 'Skill/Prompt' });
+                        });
+                    });
+                });
                 grid.querySelectorAll('[data-sample-vid]').forEach(btn => {
                     btn.addEventListener('click', () => {
                         const it = spList[parseInt(btn.getAttribute('data-sample-vid'), 10)];
