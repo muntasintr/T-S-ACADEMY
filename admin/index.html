@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Tech Seeker Academy CMS (1-Click Free Publish)</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../tsa-theme.css">
+    <script>
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('tsa_theme') === 'light' ? 'light' : 'dark'); } catch (e) {}
+    </script>
+    <style>
+        .tab-btn {
+            display: flex; align-items: center; gap: 8px; width: 100%;
+            text-align: left; padding: 10px 12px; border-radius: 11px;
+            font-size: 0.84rem; font-weight: 700; color: var(--text-soft);
+            background: transparent; border: 1px solid transparent;
+            transition: all 0.18s ease; cursor: pointer; white-space: nowrap;
+        }
+        .tab-btn:hover { color: var(--text); background: var(--surface-subtle); }
+        .tab-btn.active {
+            color: #FFFFFF;
+            background: linear-gradient(135deg, rgba(255,106,0,0.92), rgba(8,145,178,0.92));
+            box-shadow: 0 0 18px rgba(0,210,255,0.28);
+        }
+        .admin-field label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+        .admin-input {
+            width: 100%; padding: 8px 11px; border-radius: 10px;
+            background: var(--input-bg); border: 1px solid var(--line-strong);
+            color: var(--text); font-size: 0.84rem;
+        }
+        .admin-input:focus { outline: none; border-color: #00D2FF; box-shadow: 0 0 0 2px rgba(0,210,255,0.2); }
+        .drop-zone {
+            border: 1.5px dashed var(--line-strong); border-radius: 12px;
+            padding: 12px; text-align: center; cursor: pointer;
+            background: var(--surface-subtle); transition: all 0.2s ease;
+        }
+        .drop-zone:hover { border-color: #00D2FF; }
+        .mini-btn {
+            padding: 5px 10px; border-radius: 8px; font-size: 0.74rem; font-weight: 700;
+            background: var(--surface-subtle); border: 1px solid var(--line-strong);
+            color: var(--text); cursor: pointer; transition: all 0.15s ease;
+        }
+        .mini-btn:hover { border-color: #00D2FF; }
+        .mini-btn.danger:hover { border-color: #EF4444; background: rgba(239,68,68,0.16); color: #FCA5A5; }
+        [data-theme="light"] .mini-btn.danger:hover { color: #B91C1C; }
+        .status-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <div class="studio-backdrop" aria-hidden="true"></div>
+    <div class="studio-wave-texture" aria-hidden="true"></div>
+
+    <!-- Top Admin Bar -->
+    <header class="nav-bar sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <img src="../favicon.png" alt="TSA" class="w-9 h-9 rounded-full border border-cyan-400/70 shrink-0" />
+                <div class="min-w-0">
+                    <p class="font-display font-extrabold text-sm sm:text-base leading-tight truncate">
+                        <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ADMIN</span>
+                    </p>
+                    <p id="saveStatus" class="text-[10px] t-muted flex items-center gap-1.5">
+                        <span class="status-dot bg-emerald-400"></span><span>রেডি — ১-ক্লিক ফ্রি CMS</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="previewBtn" type="button" class="btn-outline-adapt px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">
+                    👁️ <span class="hidden sm:inline">লাইভ প্রিভিউ</span>
+                </button>
+                <button id="quickPublishBtn" type="button" class="glowing-green-btn px-3 sm:px-4 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
+                    🚀 <span class="hidden sm:inline">Publish</span>
+                </button>
+                <button id="themeToggleBtn" type="button" title="থিম" class="theme-btn px-2.5 py-1.5 rounded-xl text-xs font-bold">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 py-6 flex-grow w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-5 items-start">
+
+            <!-- Sidebar Tabs -->
+            <aside class="studio-card rounded-2xl p-3 lg:sticky lg:top-20 min-w-0">
+                <div class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
+                    <button type="button" class="tab-btn active" data-tab="courses">🎓 Paid Courses</button>
+                    <button type="button" class="tab-btn" data-tab="software">⚡ AI Software</button>
+                    <button type="button" class="tab-btn" data-tab="digitalTools">💎 Digital Tools</button>
+                    <button type="button" class="tab-btn" data-tab="freeCourses">🎬 Free Courses</button>
+                    <button type="button" class="tab-btn" data-tab="skills">🧠 Skills &amp; Prompts</button>
+                    <button type="button" class="tab-btn" data-tab="roadmap">🚀 Roadmap</button>
+                    <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings &amp; Hero</button>
+                    <button type="button" class="tab-btn" data-tab="publish">🚀 Save &amp; Publish</button>
+                </div>
+
+                <div class="hidden lg:block mt-4 pt-4 border-t t-divider space-y-2">
+                    <div class="t-subbox rounded-xl p-2.5 text-[11px] t-muted">
+                        <p class="font-bold t-text mb-0.5">কিউ করা ছবি: <span id="pendingImgCount" class="brand-orange">0</span>টি</p>
+                        <p>Publish বা সেভ চাপলে ছবিগুলোও অটো আপলোড হবে।</p>
+                    </div>
+                    <button id="resetDraftBtn" type="button" class="mini-btn danger w-full py-2">🔄 আসল ডেটায় রিসেট</button>
+                </div>
+            </aside>
+
+            <!-- Tab Content Area -->
+            <section class="studio-card rounded-2xl p-4 sm:p-6 min-w-0">
+                <div id="tabContent"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Hidden file input for drag-drop images -->
+    <input id="globalImgInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+    <input id="jsonImportInput" type="file" accept="application/json" class="hidden" />
+
+    <script src="../site-data.js"></script>
+    <script src="../tsa-core.js"></script>
+    <script>
+    (function () {
+        'use strict';
+
+        const DRAFT_KEY = 'tsa_admin_draft_v2';
+        const PREVIEW_KEY = 'tsa_preview_draft';
+        const TOKEN_KEY = 'tsa_gh_token';
+        const esc = TSA.esc;
+
+        // Clone helper
+        const clone = (o) => JSON.parse(JSON.stringify(o));
+
+        // Normalize schema safely so partial/corrupted JSON never crashes UI
+        function normalizeState(obj) {
+            const s = (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+            s.meta = (s.meta && typeof s.meta === 'object') ? s.meta : {};
+            s.hero = (s.hero && typeof s.hero === 'object') ? s.hero : {};
+            s.courses = Array.isArray(s.courses) ? s.courses : [];
+            s.upcomingCourses = Array.isArray(s.upcomingCourses) ? s.upcomingCourses : [];
+            s.software = Array.isArray(s.software) ? s.software : [];
+            s.comingSoonTools = Array.isArray(s.comingSoonTools) ? s.comingSoonTools : [];
+            s.freeCourses = Array.isArray(s.freeCourses) ? s.freeCourses : [];
+            s.skillsAndPrompts = Array.isArray(s.skillsAndPrompts) ? s.skillsAndPrompts : [];
+            s.popularVideos = Array.isArray(s.popularVideos) ? s.popularVideos : [];
+            s.digitalToolSettings = (s.digitalToolSettings && typeof s.digitalToolSettings === 'object')
+                ? s.digitalToolSettings
+                : { usdToBdtRate: 122, defaultProfitType: 'fixed', defaultProfitValue: 150, roundTo: 10, botName: '', botSyncNote: '', lastSyncAt: '' };
+            s.digitalTools = Array.isArray(s.digitalTools) ? s.digitalTools : [];
+            s.priceHistory = Array.isArray(s.priceHistory) ? s.priceHistory : [];
+            s.appLinks = (s.appLinks && typeof s.appLinks === 'object') ? s.appLinks : {
+                mainAutomationer: 'https://ai.studio/apps/drive/1AgdYFaIn2ool83yQF4R_mhcndZDx3opB?fullscreenApplet=true',
+                voiceScriptStudio: 'https://ai.studio/apps/drive/10TVK5uB-V3-wJVT6KPn3gCD9LXjYVEuj?fullscreenApplet=true',
+                unlimitedImage: 'https://ai.studio/apps/drive/1_2WmcnZ1wDbIOxJUdeZ-kvJcPgD2ANa7?fullscreenApplet=true'
+            };
+            return s;
+        }
+        let state = normalizeState((() => {
+            try {
+                const saved = localStorage.getItem(DRAFT_KEY);
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return clone(window.TSA_DATA || {});
+        })());
+
+        // Queued uploaded images: { filename: { base64, dataUrl, mime } }
+        const pendingImages = {};
+        let currentTab = 'courses';
+        let pendingImgTarget = null; // callback(filename)
+
+        function markDirty(msg) {
+            try { localStorage.setItem(DRAFT_KEY, JSON.stringify(state)); } catch (e) {}
+            const el = document.getElementById('saveStatus');
+            if (el) el.innerHTML = `<span class="status-dot bg-amber-400"></span><span>${esc(msg || 'ড্রাফট সেভ আছে — Publish করুন')}</span>`;
+            const cnt = document.getElementById('pendingImgCount');
+            if (cnt) cnt.textContent = String(Object.keys(pendingImages).length);
+        }
+
+        function setSavedStatus(msg) {
+            const el = document.getElementById('saveStatus');
+            if (el) el.innerHTML = `<span class="status-dot bg-emerald-400"></span><span>${esc(msg)}</span>`;
+            const cnt = document.getElementById('pendingImgCount');
+            if (cnt) cnt.textContent = String(Object.keys(pendingImages).length);
+        }
+
+        function generateSiteDataJs() {
+            const clean = clone(state);
+            // Sync computed BDT display price & priceNumber for every Digital Tool
+            if (Array.isArray(clean.digitalTools) && TSA.calcDigitalToolPricing) {
+                clean.digitalTools.forEach(dt => {
+                    const p = TSA.calcDigitalToolPricing(dt, clean.digitalToolSettings);
+                    dt.price = p.hasPrice ? p.displayPrice : '';
+                    dt.priceNumber = p.hasPrice ? p.sellPrice : 0;
+                });
+            }
+            return `/**\n * Tech Seeker Academy V2 — Central Content & Store Database\n * Generated by admin.html (1-Click Free CMS)\n */\nwindow.TSA_DATA = ${JSON.stringify(clean, null, 2)};\n`;
+        }
+
+        // Image picker helper (captures callback locally to prevent stale overwrite)
+        function pickImage(cb) {
+            pendingImgTarget = cb;
+            const inp = document.getElementById('globalImgInput');
+            inp.value = '';
+            inp.click();
+        }
+        document.getElementById('globalImgInput').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            const cb = pendingImgTarget;
+            pendingImgTarget = null;
+            if (!file || !cb) return;
+            const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]/g, '-');
+            const reader = new FileReader();
+            reader.onload = () => {
+                const dataUrl = String(reader.result || '');
+                const base64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
+                pendingImages[safeName] = { base64, dataUrl, mime: file.type || 'image/png' };
+                cb(safeName);
+                markDirty(`ছবি যোগ হয়েছে: ${safeName}`);
+                TSA.toast(`✓ ছবি প্রস্তুত: ${safeName}`);
+                renderTab();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function resolvePreviewSrc(path) {
+            if (!path) return '';
+            if (pendingImages[path]) return pendingImages[path].dataUrl;
+            return path;
+        }
+
+        function moveItem(arr, i, dir) {
+            const j = i + dir;
+            if (j < 0 || j >= arr.length) return;
+            const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+            markDirty(); renderTab();
+        }
+
+        // --- TAB RENDERERS ---
+        function renderTab() {
+            const host = document.getElementById('tabContent');
+            if (currentTab === 'courses') renderCourses(host);
+            else if (currentTab === 'software') renderSoftware(host);
+            else if (currentTab === 'digitalTools') renderDigitalToolsTab(host);
+            else if (currentTab === 'freeCourses') renderFreeCourses(host);
+            else if (currentTab === 'skills') renderSkills(host);
+            else if (currentTab === 'roadmap') renderRoadmap(host);
+            else if (currentTab === 'settings') renderSettings(host);
+            else if (currentTab === 'publish') renderPublish(host);
+        }
+
+        // 1. COURSES
+        function renderCourses(host) {
+            host.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b t-divider">
+                    <div>
+                        <h2 class="font-display text-xl font-extrabold t-text">🎓 Paid Courses (${state.courses.length})</h2>
+                        <p class="text-xs t-muted">নতুন কোর্স যোগ করুন, দাম বদলান বা FAQ এডিট করুন।</p>
+                    </div>
+                    <button type="button" id="addCourseBtn" class="glowing-green-btn px-4 py-2 rounded-xl text-xs font-extrabold">+ নতুন কোর্স যোগ করুন</button>
+                </div>
+                <div class="space-y-4">
+                    ${state.courses.map((c, i) => `
+                        <details ${i === 0 ? 'open' : ''} class="studio-details t-subbox rounded-2xl overflow-hidden">
+                            <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold t-text truncate flex items-center gap-2">${esc(c.title || 'Untitled Course')} ${c.underMaintenance ? '<span class="maint-badge">🔧 MAINTENANCE</span>' : ''}</p>
+                                    <p class="text-[11px] t-muted">${esc(c.price || '')} • ${esc((c.faqs || []).length)}টি FAQ</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" class="mini-btn" data-mv="courses:${i}:-1">↑</button>
+                                    <button type="button" class="mini-btn" data-mv="courses:${i}:1">↓</button>
+                                    <button type="button" class="mini-btn danger" data-del="courses:${i}">ডিলিট</button>
+                                </div>
+                            </summary>
+                            <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
+                                <div class="sm:col-span-2"><label>কোর্সের নাম</label><input class="admin-input" data-bind="courses.${i}.title" value="${esc(c.title)}"></div>
+                                <div class="sm:col-span-2"><label>ছোট বিবরণ</label><textarea class="admin-input" rows="2" data-bind="courses.${i}.subtitle">${esc(c.subtitle)}</textarea></div>
+                                <div><label>বর্তমান দাম (যেমন: 3500৳)</label><input class="admin-input" data-bind="courses.${i}.price" value="${esc(c.price)}"></div>
+                                <div><label>আগের দাম (কাটা)</label><input class="admin-input" data-bind="courses.${i}.oldPrice" value="${esc(c.oldPrice)}"></div>
+                                <div><label>ছবির ওপরের ব্যাজ</label><input class="admin-input" data-bind="courses.${i}.badge" value="${esc(c.badge)}"></div>
+                                <div><label>অফার ট্যাগ</label><input class="admin-input" data-bind="courses.${i}.offerTag" value="${esc(c.offerTag)}"></div>
+                                <div><label>পেমেন্ট পেজ URL (ফাঁকা রাখলে Auto Checkout খুলবে)</label><input class="admin-input" data-bind="courses.${i}.buyUrl" value="${esc(c.buyUrl)}" placeholder="2payment.html বা ফাঁকা"></div>
+                                <div><label>বাটনের লেখা</label><input class="admin-input" data-bind="courses.${i}.ctaText" value="${esc(c.ctaText)}"></div>
+                                <div>
+                                    <label>কোর্স ব্যানার ছবি</label>
+                                    <div class="flex items-center gap-2">
+                                        <input class="admin-input" data-bind="courses.${i}.image" value="${esc(c.image)}">
+                                        <button type="button" class="mini-btn shrink-0" data-pick="courses.${i}.image">📁 আপলোড</button>
+                                    </div>
+                                </div>
+                                <div><label>প্রোমো YouTube Video ID</label><input class="admin-input" data-bind="courses.${i}.promoVideoId" value="${esc(c.promoVideoId)}"></div>
+                                <div class="sm:col-span-2 p-3 rounded-xl maint-notice-box flex flex-col gap-2">
+                                    <label class="!mb-0 flex items-center gap-2.5 cursor-pointer font-bold text-xs sm:text-sm !text-inherit">
+                                        <input type="checkbox" class="w-4 h-4 accent-amber-500" data-bind="courses.${i}.underMaintenance" data-rerender="1" ${c.underMaintenance ? 'checked' : ''}>
+                                        <span>🔧 Under Maintenance (কেনা ও ভর্তি লক করুন)</span>
+                                    </label>
+                                    <input class="admin-input" placeholder="মেইনটেনেন্স মেসেজ (যেমন: আপডেট চলছে — শীঘ্রই চালু হবে)" data-bind="courses.${i}.maintenanceMessage" value="${esc(c.maintenanceMessage || '')}">
+                                </div>
+                                <div class="sm:col-span-2 pt-2 border-t t-divider">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label class="!mb-0">প্রশ্ন-উত্তর (FAQ — ${(c.faqs || []).length}টি)</label>
+                                        <button type="button" class="mini-btn" data-add-faq="${i}">+ FAQ যোগ করুন</button>
+                                    </div>
+                                    <div class="space-y-2">
+                                        ${(c.faqs || []).map((fq, fi) => `
+                                            <div class="p-2.5 rounded-xl border t-divider t-subbox grid gap-1.5">
+                                                <div class="flex gap-2">
+                                                    <input class="admin-input" placeholder="প্রশ্ন" data-bind="courses.${i}.faqs.${fi}.q" value="${esc(fq.q)}">
+                                                    <button type="button" class="mini-btn danger shrink-0" data-del-faq="${i}:${fi}">×</button>
+                                                </div>
+                                                <textarea class="admin-input" rows="2" placeholder="উত্তর" data-bind="courses.${i}.faqs.${fi}.a">${esc(fq.a)}</textarea>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </details>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('addCourseBtn').onclick = () => {
+                state.courses.push({
+                    id: 'course-' + Date.now(),
+                    title: 'নতুন AI মাস্টার কোর্স',
+                    subtitle: 'কোর্সের সংক্ষিপ্ত বিবরণ এখানে লিখুন।',
+                    badge: '🔥 NEW', offerTag: 'অফার চলছে',
+                    price: '1500৳', oldPrice: '3000৳', priceNumber: 1500,
+                    image: '3d-animation-course.png', buyUrl: '',
+                    ctaText: 'এখনই ভর্তি হন →', promoVideoId: '',
+                    highlights: [{ value: 'লাইফটাইম', label: 'অ্যাক্সেস', color: 'cyan' }],
+                    faqs: []
+                });
+                markDirty(); renderTab();
+            };
+            host.querySelectorAll('[data-add-faq]').forEach(b => b.onclick = () => {
+                const ci = parseInt(b.getAttribute('data-add-faq'), 10);
+                state.courses[ci].faqs = state.courses[ci].faqs || [];
+                state.courses[ci].faqs.push({ q: 'নতুন প্রশ্ন?', a: 'উত্তর লিখুন...' });
+                markDirty(); renderTab();
+            });
+            host.querySelectorAll('[data-del-faq]').forEach(b => b.onclick = () => {
+                const [ci, fi] = b.getAttribute('data-del-faq').split(':').map(Number);
+                state.courses[ci].faqs.splice(fi, 1);
+                markDirty(); renderTab();
+            });
+            bindCommonControls(host);
+        }
+
+        // 2. AI SOFTWARE
+        function renderSoftware(host) {
+            host.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b t-divider">
+                    <div>
+                        <h2 class="font-display text-xl font-extrabold t-text">⚡ AI Software &amp; Tools (${state.software.length})</h2>
+                        <p class="text-xs t-muted">ছবি আপলোড করুন অথবা YouTube ভিডিও দিন—দুটোই সাপোর্ট করে।</p>
+                    </div>
+                    <button type="button" id="addSwBtn" class="glowing-orange-btn px-4 py-2 rounded-xl text-xs font-extrabold">+ নতুন সফটওয়্যার যোগ করুন</button>
+                </div>
+
+                <!-- Live Google AI Studio App Links Manager -->
+                <div class="t-subbox rounded-2xl p-4 mb-5 border border-cyan-400/35 admin-field">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <h3 class="text-sm font-extrabold brand-cyan">🔗 Google AI Studio অ্যাপের লাইভ লিংক (Access পেজ অটো আপডেট)</h3>
+                        <span class="text-[10.5px] t-muted">Publish করলেই সব Access পেজের লিংক বদলে যাবে</span>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div><label>🚀 Main Automationer App Link (Bundle Access)</label><input class="admin-input font-mono text-xs" data-bind="appLinks.mainAutomationer" value="${esc(state.appLinks.mainAutomationer || '')}" placeholder="https://ai.studio/apps/drive/..."></div>
+                        <div><label>🎙️ Voice &amp; Script Studio App Link (Voice Access + Bundle Access)</label><input class="admin-input font-mono text-xs" data-bind="appLinks.voiceScriptStudio" value="${esc(state.appLinks.voiceScriptStudio || '')}" placeholder="https://ai.studio/apps/drive/..."></div>
+                    </div>
+                    <p class="text-[11px] t-muted mt-2">💡 প্রতিটি সফটওয়্যারের নিচে <strong>🔧 Maintenance লক</strong> চেক/আনচেক করে যেকোনো সময় কেনা বন্ধ বা চালু করতে পারবেন।</p>
+                </div>
+                <div class="space-y-4">
+                    ${state.software.map((s, i) => `
+                        <details ${i === 0 ? 'open' : ''} class="studio-details t-subbox rounded-2xl overflow-hidden">
+                            <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold t-text truncate flex items-center gap-2">${esc(s.title)} ${s.underMaintenance ? '<span class="maint-badge">🔧 MAINTENANCE</span>' : ''}</p>
+                                    <p class="text-[11px] t-muted">${esc(s.price)} ${esc(s.priceSuffix || '')} • ${esc(s.accent || 'voice')}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" class="mini-btn" data-mv="software:${i}:-1">↑</button>
+                                    <button type="button" class="mini-btn" data-mv="software:${i}:1">↓</button>
+                                    <button type="button" class="mini-btn danger" data-del="software:${i}">ডিলিট</button>
+                                </div>
+                            </summary>
+                            <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
+                                <div><label>সফটওয়্যারের নাম</label><input class="admin-input" data-bind="software.${i}.title" value="${esc(s.title)}"></div>
+                                <div><label>কার্ড গ্লো থিম</label><select class="admin-input" data-bind="software.${i}.accent"><option value="shobdo" ${s.accent==='shobdo'?'selected':''}>Shobdo (Orange+Cyan)</option><option value="uaa" ${s.accent==='uaa'?'selected':''}>Cyan Glow</option><option value="voice" ${s.accent==='voice'?'selected':''}>Orange Glow</option></select></div>
+                                <div class="sm:col-span-2"><label>ট্যাগলাইন (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.tagline" value="${esc(s.tagline)}"></div>
+                                <div class="sm:col-span-2"><label>সংক্ষিপ্ত বিবরণ</label><textarea class="admin-input" rows="2" data-bind="software.${i}.description">${esc(s.description)}</textarea></div>
+                                <div><label>মিডিয়া টাইপ</label><select class="admin-input" data-bind="software.${i}.mediaType"><option value="image" ${s.mediaType==='image'?'selected':''}>ছবি (Banner)</option><option value="youtube" ${s.mediaType==='youtube'?'selected':''}>YouTube ভিডিও</option></select></div>
+                                <div>
+                                    <label>ছবি ফাইলনাম (অথবা আপলোড করুন)</label>
+                                    <div class="flex gap-2">
+                                        <input class="admin-input" data-bind="software.${i}.image" value="${esc(s.image)}">
+                                        <button type="button" class="mini-btn shrink-0" data-pick="software.${i}.image">📁 আপলোড</button>
+                                    </div>
+                                </div>
+                                <div><label>YouTube URL বা ID (ভিডিও হলে)</label><input class="admin-input" data-bind="software.${i}.youtubeId" value="${esc(s.youtubeId)}" placeholder="https://youtu.be/..."></div>
+                                <div><label>ওপরের ব্যাজ (যেমন: BEST VALUE)</label><input class="admin-input" data-bind="software.${i}.topBadge" value="${esc(s.topBadge)}"></div>
+                                <div><label>দাম</label><input class="admin-input" data-bind="software.${i}.price" value="${esc(s.price)}"></div>
+                                <div><label>দামের পাশে লেখা (/ লাইফটাইম)</label><input class="admin-input" data-bind="software.${i}.priceSuffix" value="${esc(s.priceSuffix)}"></div>
+                                <div><label>পেমেন্ট/প্রোডাক্ট URL (ফাঁকা = Auto Checkout)</label><input class="admin-input" data-bind="software.${i}.buyUrl" value="${esc(s.buyUrl)}"></div>
+                                <div><label>বাটনের লেখা</label><input class="admin-input" data-bind="software.${i}.ctaText" value="${esc(s.ctaText)}"></div>
+                                <div><label>বাটন কালার</label><select class="admin-input" data-bind="software.${i}.ctaStyle"><option value="orange" ${s.ctaStyle==='orange'?'selected':''}>Orange Glow</option><option value="cyan" ${s.ctaStyle==='cyan'?'selected':''}>Cyan Glow</option><option value="green" ${s.ctaStyle==='green'?'selected':''}>Green Glow</option></select></div>
+                                <div><label>টিউটোরিয়াল ভিডিও লিংক (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.tutorialUrl" value="${esc(s.tutorialUrl)}"></div>
+                                <div><label>সেকেন্ডারি প্রাইস ব্যাজ (যেমন: লাইফটাইম ৳৫,০০০)</label><input class="admin-input" data-bind="software.${i}.secondaryPriceBadge" value="${esc(s.secondaryPriceBadge || '')}"></div>
+                                <div><label>ফ্রি ট্রায়াল নোট (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.trialNote" value="${esc(s.trialNote || '')}"></div>
+                                <div class="sm:col-span-2"><label>ফিচার বুলেট লিস্ট (প্রতি লাইনে ১টি পয়েন্ট)</label><textarea class="admin-input" rows="3" data-bind-lines="software.${i}.bullets" placeholder="✅ ফিচার ১&#10;✅ ফিচার ২">${esc((s.bullets || []).join('\n'))}</textarea></div>
+                                <div class="sm:col-span-2"><label>কম্বো অফার আইটেম (প্রতি লাইনে ১টি — format: টেক্সট বা orange|টেক্সট)</label><textarea class="admin-input" rows="2" data-bind-combo="software.${i}.comboItems" placeholder="✨ ফ্রি টুল ১&#10;orange|🎙️ ফ্রি টুল ২">${esc((s.comboItems || []).map(ci => (ci.color === 'orange' ? 'orange|' : '') + (ci.text || '')).join('\n'))}</textarea></div>
+                                <div class="sm:col-span-2 p-3 rounded-xl maint-notice-box flex flex-col gap-2">
+                                    <label class="!mb-0 flex items-center gap-2.5 cursor-pointer font-bold text-xs sm:text-sm !text-inherit">
+                                        <input type="checkbox" class="w-4 h-4 accent-amber-500" data-bind="software.${i}.underMaintenance" data-rerender="1" ${s.underMaintenance ? 'checked' : ''}>
+                                        <span>🔧 Under Maintenance (কেনা ও পেমেন্ট পেজ লক করুন)</span>
+                                    </label>
+                                    <input class="admin-input" placeholder="মেইনটেনেন্স মেসেজ (যেমন: টুলটি বর্তমানে আপডেটে আছে...)" data-bind="software.${i}.maintenanceMessage" value="${esc(s.maintenanceMessage || '')}">
+                                </div>
+                            </div>
+                        </details>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('addSwBtn').onclick = () => {
+                state.software.push({
+                    id: 'sw-' + Date.now(), title: 'NEW AI TOOL', tagline: '',
+                    description: 'টুলের সংক্ষিপ্ত বিবরণ লিখুন।', accent: 'voice',
+                    mediaType: 'image', image: 'voice_tool.png', youtubeId: '',
+                    topBadge: 'NEW', trialNote: '', comboTitle: '', comboItems: [],
+                    bullets: ['✅ ফিচার ১', '✅ ফিচার ২'],
+                    price: '৳৯৯৯', priceSuffix: '/ লাইফটাইম', secondaryPriceBadge: '',
+                    priceNumber: 999, buyUrl: '', ctaText: 'এখনই কিনুন', ctaStyle: 'orange',
+                    tutorialUrl: '', tutorialText: ''
+                });
+                markDirty(); renderTab();
+            };
+            bindCommonControls(host);
+        }
+
+        // 2.5 DIGITAL TOOLS & SUBSCRIPTIONS (Auto USD->BDT + Profit Calculator + Price History + Bot Sync)
+        function appendPriceHistory(dt, sourceLabel) {
+            const p = TSA.calcDigitalToolPricing(dt, state.digitalToolSettings);
+            state.priceHistory = Array.isArray(state.priceHistory) ? state.priceHistory : [];
+            state.priceHistory.unshift({
+                at: new Date().toISOString(),
+                toolId: dt.id || '',
+                toolTitle: dt.title || 'Tool',
+                source: sourceLabel || 'Manual Update',
+                usdCost: p.costUsd,
+                rate: p.rate,
+                bdtCost: p.bdtCost,
+                sellPrice: p.sellPrice,
+                profit: p.netProfit
+            });
+            if (state.priceHistory.length > 500) state.priceHistory.length = 500;
+        }
+
+        function formatDtLocal(iso) {
+            try {
+                const d = new Date(iso);
+                return isNaN(d.getTime()) ? String(iso || '') : d.toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+            } catch (e) { return String(iso || ''); }
+        }
+
+        function renderDigitalToolsTab(host) {
+            const cfg = state.digitalToolSettings;
+            const list = state.digitalTools;
+            const hist = state.priceHistory || [];
+            const pricedStats = list.map(dt => TSA.calcDigitalToolPricing(dt, cfg)).filter(p => p.hasPrice);
+            const profitStats = pricedStats.filter(p => p.costUsd > 0);
+            const avgProfit = profitStats.length ? Math.round(profitStats.reduce((a, b) => a + b.netProfit, 0) / profitStats.length) : 0;
+
+            host.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b t-divider">
+                    <div>
+                        <h2 class="font-display text-xl font-extrabold t-text">💎 Digital Tools &amp; Subscriptions (${list.length})</h2>
+                        <p class="text-xs t-muted">USD → ৳ অটো কনভার্ট, প্রতি টুলের আলাদা ডেলিভারি নিয়ম, লাভ ক্যালকুলেটর ও প্রাইস হিস্ট্রি।</p>
+                    </div>
+                    <button type="button" id="addDtBtn" class="glowing-green-btn px-4 py-2 rounded-xl text-xs font-extrabold">+ নতুন টুল যোগ করুন</button>
+                </div>
+
+                <!-- Summary KPI Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div class="t-subbox rounded-xl p-3 text-center"><p class="text-[10px] t-muted font-bold uppercase">মোট টুলস</p><p class="font-display text-xl font-extrabold t-text">${list.length}</p></div>
+                    <div class="t-subbox rounded-xl p-3 text-center"><p class="text-[10px] t-muted font-bold uppercase">দাম সেট করা</p><p class="font-display text-xl font-extrabold brand-cyan">${pricedStats.length}</p></div>
+                    <div class="t-subbox rounded-xl p-3 text-center"><p class="text-[10px] t-muted font-bold uppercase">গড় লাভ / সেল</p><p class="font-display text-xl font-extrabold text-emerald-400">৳${avgProfit.toLocaleString('en-US')}</p></div>
+                    <div class="t-subbox rounded-xl p-3 text-center"><p class="text-[10px] t-muted font-bold uppercase">History রেকর্ড</p><p class="font-display text-xl font-extrabold brand-orange">${hist.length}</p></div>
+                </div>
+
+                <!-- Global Currency & Profit Settings -->
+                <div class="t-subbox rounded-2xl p-4 mb-4 admin-field">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <p class="text-xs font-extrabold brand-cyan">💱 গ্লোবাল ডলার রেট ও প্রফিট সেটিংস</p>
+                        <button type="button" id="snapshotAllBtn" class="mini-btn">📸 আজকের সব দাম History-তে সেভ করুন</button>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div><label>1 USD = কত টাকা (৳)?</label><input type="number" step="0.1" class="admin-input" data-bind="digitalToolSettings.usdToBdtRate" data-rerender="1" value="${esc(cfg.usdToBdtRate)}"></div>
+                        <div><label>দাম রাউন্ডিং (উপরে)</label><select class="admin-input" data-bind="digitalToolSettings.roundTo" data-rerender="1">
+                            ${[1, 5, 10, 50, 100].map(r => `<option value="${r}" ${Number(cfg.roundTo) === r ? 'selected' : ''}>৳${r} গুণিতকে</option>`).join('')}
+                        </select></div>
+                        <div><label>ডিফল্ট লাভের ধরন</label><select class="admin-input" data-bind="digitalToolSettings.defaultProfitType" data-rerender="1">
+                            <option value="fixed" ${cfg.defaultProfitType !== 'percent' ? 'selected' : ''}>Fixed টাকা (৳)</option>
+                            <option value="percent" ${cfg.defaultProfitType === 'percent' ? 'selected' : ''}>শতাংশ (%)</option>
+                        </select></div>
+                        <div><label>ডিফল্ট লাভ (${cfg.defaultProfitType === 'percent' ? '%' : '৳'})</label><input type="number" step="1" class="admin-input" data-bind="digitalToolSettings.defaultProfitValue" data-rerender="1" value="${esc(cfg.defaultProfitValue)}"></div>
+                    </div>
+                </div>
+
+                <!-- Telegram Bot Daily Price Bulk Import -->
+                <details class="studio-details t-subbox rounded-2xl mb-5 overflow-hidden">
+                    <summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-extrabold brand-orange">🤖 Telegram Bot প্রাইস সিঙ্ক (পেস্ট করে ১-ক্লিকে সব আপডেট)</span>
+                        <span class="text-[11px] t-muted">${cfg.lastSyncAt ? 'সর্বশেষ: ' + esc(formatDtLocal(cfg.lastSyncAt)) : 'এখনো সিঙ্ক হয়নি'}</span>
+                    </summary>
+                    <div class="p-4 border-t t-divider space-y-3 admin-field">
+                        <p class="text-[11.5px] t-soft leading-relaxed">
+                            সাপ্লায়ার টেলিগ্রাম বটের প্রতিদিনের প্রাইস লিস্ট নিচে পেস্ট করুন (যেমন: <code>Gemini Pro - $2.50</code>, <code>ChatGPT: 4.0$</code>, <code>Canva 1.2 USD</code>)। প্রতিটি টুলের <strong>Bot Keyword</strong> অনুযায়ী অটো ম্যাচ হয়ে ৳ দাম, লাভ ও History আপডেট হয়ে যাবে।
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-3">
+                            <div><label>সাপ্লায়ার বটের নাম / নোট (ঐচ্ছিক)</label><input class="admin-input" data-bind="digitalToolSettings.botName" value="${esc(cfg.botName || '')}" placeholder="যেমন: @supplier_reseller_bot"></div>
+                            <div class="flex items-end"><p class="text-[11px] t-muted">ভবিষ্যতে ফুল অটো বট সিঙ্কের জন্য বটে Reseller API থাকলে Python/Cloudflare ব্রিজ দিয়ে সরাসরি <code>site-data.js</code> আপডেট করা যাবে।</p></div>
+                        </div>
+                        <textarea id="botPasteArea" rows="5" class="admin-input font-mono text-xs" placeholder="Gemini Pro - $2.50&#10;ChatGPT - $4.00&#10;Canva - $1.00&#10;VPN - $1.50&#10;Veo 3 - $8.00"></textarea>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" id="botPreviewBtn" class="glowing-cyan-btn px-4 py-2 rounded-xl text-xs font-bold">🔍 মিলিয়ে দেখুন (Preview)</button>
+                            <button type="button" id="botApplyBtn" class="glowing-green-btn px-4 py-2 rounded-xl text-xs font-extrabold hidden">✅ সব দাম আপডেট ও History সেভ করুন</button>
+                        </div>
+                        <div id="botMatchOutput" class="hidden rounded-xl p-3 t-subbox text-xs space-y-1"></div>
+                    </div>
+                </details>
+
+                <!-- Individual Digital Tools List -->
+                <div class="space-y-4 mb-6">
+                    ${list.map((dt, i) => {
+                        const p = TSA.calcDigitalToolPricing(dt, cfg);
+                        const dLabel = dt.deliveryType === 'no_info' ? '✅ কিছু লাগবে না' : dt.deliveryType === 'custom_field' ? '📝 কাস্টম তথ্য' : '📧 Gmail লাগবে';
+                        return `
+                        <details class="studio-details t-subbox rounded-2xl overflow-hidden">
+                            <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold t-text truncate flex items-center gap-2">
+                                        <span>${esc(dt.icon || '💎')}</span>
+                                        <span>${esc(dt.title || 'Untitled Tool')}</span>
+                                        ${dt.underMaintenance ? '<span class="maint-badge">🔧 MAINT</span>' : ''}
+                                        ${dt.inStock === false ? '<span class="maint-badge">OUT OF STOCK</span>' : ''}
+                                    </p>
+                                    <p class="text-[11px] t-muted truncate">
+                                        ${esc(dt.category || '')} • ${esc(dt.duration || '')} • ${dLabel} •
+                                        <strong class="brand-cyan">Cost: ${p.costUsd > 0 ? '$' + p.costUsd + ' (৳' + p.bdtCost + ')' : '—'}</strong> •
+                                        <strong class="text-emerald-400">Sell: ${esc(p.displayPrice)}</strong>
+                                        ${p.costUsd > 0 && p.hasPrice ? ` • <strong class="brand-orange">Profit: +৳${p.netProfit}</strong>` : ''}
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" class="mini-btn" data-mv="digitalTools:${i}:-1">↑</button>
+                                    <button type="button" class="mini-btn" data-mv="digitalTools:${i}:1">↓</button>
+                                    <button type="button" class="mini-btn danger" data-del="digitalTools:${i}">ডিলিট</button>
+                                </div>
+                            </summary>
+                            <div class="p-4 border-t t-divider space-y-4 admin-field">
+                                <!-- Live Profit Readout -->
+                                <div class="rounded-xl p-3 border border-cyan-400/35 bg-cyan-500/10 flex flex-wrap items-center justify-between gap-3 text-xs">
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1">
+                                        <span>কেনা (Bot): <strong class="t-text">${p.costUsd > 0 ? '$' + p.costUsd + ' = ৳' + p.bdtCost : 'সেট করা হয়নি'}</strong></span>
+                                        <span>বিক্রি (ওয়েবসাইটে): <strong class="text-emerald-400">${esc(p.displayPrice)}</strong> (${esc(p.mode)})</span>
+                                        <span>নেট লাভ: <strong class="brand-orange">${p.costUsd > 0 && p.hasPrice ? '+৳' + p.netProfit : '—'}</strong></span>
+                                    </div>
+                                    <button type="button" class="mini-btn" data-log-dt="${i}">📌 History-তে লগ করুন</button>
+                                </div>
+
+                                <div class="grid sm:grid-cols-3 gap-3">
+                                    <div><label>টুলের নাম</label><input class="admin-input" data-bind="digitalTools.${i}.title" value="${esc(dt.title)}"></div>
+                                    <div><label>ক্যাটাগরি</label><input class="admin-input" data-bind="digitalTools.${i}.category" value="${esc(dt.category)}"></div>
+                                    <div><label>মেয়াদ (Duration)</label><input class="admin-input" data-bind="digitalTools.${i}.duration" value="${esc(dt.duration)}" placeholder="১ মাস / ১ বছর"></div>
+                                    <div><label>আইকন ইমোজি</label><input class="admin-input" data-bind="digitalTools.${i}.icon" value="${esc(dt.icon || '💎')}"></div>
+                                    <div><label>ব্যাজ (যেমন POPULAR / HOT)</label><input class="admin-input" data-bind="digitalTools.${i}.badge" value="${esc(dt.badge || '')}"></div>
+                                    <div><label>Bot Match Keyword</label><input class="admin-input" data-bind="digitalTools.${i}.botKeyword" value="${esc(dt.botKeyword || '')}" placeholder="gemini pro"></div>
+                                    <div class="sm:col-span-3"><label>সংক্ষিপ্ত বিবরণ</label><textarea class="admin-input" rows="2" data-bind="digitalTools.${i}.shortDesc">${esc(dt.shortDesc || '')}</textarea></div>
+                                </div>
+
+                                <!-- Pricing & Profit Calculator Fields -->
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t t-divider">
+                                    <div><label>Bot Cost (USD $)</label><input type="number" step="0.01" min="0" class="admin-input" data-bind="digitalTools.${i}.costUsd" value="${esc(dt.costUsd || 0)}"></div>
+                                    <div><label>লাভের ধরন</label><select class="admin-input" data-bind="digitalTools.${i}.profitType">
+                                        <option value="fixed" ${dt.profitType !== 'percent' ? 'selected' : ''}>Fixed ৳</option>
+                                        <option value="percent" ${dt.profitType === 'percent' ? 'selected' : ''}>Markup %</option>
+                                    </select></div>
+                                    <div><label>লাভের পরিমাণ</label><input type="number" step="1" class="admin-input" data-bind="digitalTools.${i}.profitValue" value="${esc(dt.profitValue != null ? dt.profitValue : cfg.defaultProfitValue)}"></div>
+                                    <div><label>ম্যানুয়াল দাম (৳) — ঐচ্ছিক</label><input type="number" step="1" min="0" class="admin-input" data-bind="digitalTools.${i}.manualPriceBdt" value="${esc(dt.manualPriceBdt || 0)}" placeholder="0 = অটো হিসাব"></div>
+                                </div>
+
+                                <!-- Delivery & User Input Customization -->
+                                <div class="grid sm:grid-cols-2 gap-3 pt-3 border-t t-divider">
+                                    <div><label>ডেলিভারি / ইউজার তথ্য রিকোয়ারমেন্ট</label><select class="admin-input" data-bind="digitalTools.${i}.deliveryType" data-rerender="1">
+                                        <option value="gmail_needed" ${dt.deliveryType === 'gmail_needed' ? 'selected' : ''}>📧 ইউজারকে নিজের Gmail দিতে হবে</option>
+                                        <option value="no_info" ${dt.deliveryType === 'no_info' ? 'selected' : ''}>✅ কিছু লাগবে না (রেডি অ্যাকাউন্ট)</option>
+                                        <option value="custom_field" ${dt.deliveryType === 'custom_field' ? 'selected' : ''}>📝 কাস্টম তথ্য ফিল্ড</option>
+                                    </select></div>
+                                    <div><label>ওয়ারেন্টি / সাপোর্ট লেখা</label><input class="admin-input" data-bind="digitalTools.${i}.warranty" value="${esc(dt.warranty || '')}" placeholder="মেয়াদকালীন সাপোর্ট"></div>
+                                    ${dt.deliveryType !== 'no_info' ? `
+                                        <div><label>চেকআউট ফিল্ডের নাম</label><input class="admin-input" data-bind="digitalTools.${i}.requiredLabel" value="${esc(dt.requiredLabel || '')}" placeholder="আপনার Gmail আইডি *"></div>
+                                        <div><label>প্লেসহোল্ডার</label><input class="admin-input" data-bind="digitalTools.${i}.requiredPlaceholder" value="${esc(dt.requiredPlaceholder || '')}" placeholder="example@gmail.com"></div>
+                                    ` : ''}
+                                    <div class="sm:col-span-2"><label>ইউজারের জন্য নোট (কার্ডের উপরে দেখাবে)</label><input class="admin-input" data-bind="digitalTools.${i}.requiredNote" value="${esc(dt.requiredNote || '')}"></div>
+                                    <div class="sm:col-span-2"><label>শর্ত ও নিয়মাবলী (প্রতি লাইনে ১টি)</label><textarea class="admin-input" rows="3" data-bind-lines="digitalTools.${i}.rules">${esc((dt.rules || []).join('\n'))}</textarea></div>
+                                </div>
+
+                                <!-- Image + Stock/Maintenance -->
+                                <div class="grid sm:grid-cols-2 gap-3 pt-3 border-t t-divider items-end">
+                                    <div>
+                                        <label>টুল ইমেজ (ঐচ্ছিক — না দিলে ইমোজি দেখাবে)</label>
+                                        <div class="flex gap-2 items-center">
+                                            ${dt.image ? `<img src="${esc(resolvePreviewSrc(dt.image))}" class="w-10 h-10 object-cover rounded-lg border border-white/15 shrink-0">` : ''}
+                                            <input class="admin-input" data-bind="digitalTools.${i}.image" value="${esc(dt.image || '')}" placeholder="খালি রাখা যাবে">
+                                            <button type="button" class="mini-btn shrink-0" data-pick="digitalTools.${i}.image">📁</button>
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap gap-3 items-center pb-1">
+                                        <label class="flex items-center gap-1.5 cursor-pointer !mb-0 text-xs font-bold text-emerald-400">
+                                            <input type="checkbox" class="accent-emerald-500 w-4 h-4" data-bind="digitalTools.${i}.inStock" data-rerender="1" ${dt.inStock !== false ? 'checked' : ''}>
+                                            <span>স্টকে আছে</span>
+                                        </label>
+                                        <label class="flex items-center gap-1.5 cursor-pointer !mb-0 text-xs font-bold text-amber-400">
+                                            <input type="checkbox" class="accent-amber-500 w-4 h-4" data-bind="digitalTools.${i}.underMaintenance" data-rerender="1" ${dt.underMaintenance ? 'checked' : ''}>
+                                            <span>🔧 Maintenance লক</span>
+                                        </label>
+                                    </div>
+                                    ${dt.underMaintenance ? `<div class="sm:col-span-2"><label>Maintenance মেসেজ</label><input class="admin-input" data-bind="digitalTools.${i}.maintenanceMessage" value="${esc(dt.maintenanceMessage || '')}"></div>` : ''}
+                                </div>
+                            </div>
+                        </details>`;
+                    }).join('')}
+                </div>
+
+                <!-- Price & Profit History Log -->
+                <div class="t-subbox rounded-2xl p-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="text-sm font-extrabold brand-orange">📊 প্রাইস ও প্রফিট হিস্ট্রি (${hist.length}টি রেকর্ড)</h3>
+                            <p class="text-[11px] t-muted">কখন বট থেকে কত ডলারে কেনা হয়েছে এবং কত টাকায় বিক্রি হয়েছে তার সব রেকর্ড।</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" id="exportHistCsvBtn" class="mini-btn">📥 CSV ডাউনলোড</button>
+                            <button type="button" id="clearHistBtn" class="mini-btn danger">🗑️ হিস্ট্রি ক্লিয়ার</button>
+                        </div>
+                    </div>
+                    ${hist.length ? `
+                        <div class="overflow-x-auto max-h-80 overflow-y-auto rounded-xl border t-divider">
+                            <table class="w-full text-left text-[11.5px] whitespace-nowrap">
+                                <thead class="t-subbox t-muted border-b t-divider">
+                                    <tr>
+                                        <th class="px-3 py-2">তারিখ ও সময়</th>
+                                        <th class="px-3 py-2">টুল</th>
+                                        <th class="px-3 py-2">সোর্স</th>
+                                        <th class="px-3 py-2">Cost ($)</th>
+                                        <th class="px-3 py-2">Rate</th>
+                                        <th class="px-3 py-2">কেনা (৳)</th>
+                                        <th class="px-3 py-2">বিক্রি (৳)</th>
+                                        <th class="px-3 py-2">লাভ (৳)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${hist.slice(0, 100).map(h => `
+                                        <tr class="border-b t-divider last:border-0">
+                                            <td class="px-3 py-2 t-muted">${esc(formatDtLocal(h.at))}</td>
+                                            <td class="px-3 py-2 font-bold t-text">${esc(h.toolTitle)}</td>
+                                            <td class="px-3 py-2 t-soft">${esc(h.source)}</td>
+                                            <td class="px-3 py-2 brand-cyan">$${esc(h.usdCost)}</td>
+                                            <td class="px-3 py-2 t-muted">${esc(h.rate)}</td>
+                                            <td class="px-3 py-2 t-text">৳${esc(h.bdtCost)}</td>
+                                            <td class="px-3 py-2 text-emerald-400 font-bold">৳${esc(h.sellPrice)}</td>
+                                            <td class="px-3 py-2 brand-orange font-bold">+৳${esc(h.profit)}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    ` : `<p class="text-xs t-muted text-center py-4">এখনো কোনো প্রাইস হিস্ট্রি নেই। দাম আপডেট করে “📌 History-তে লগ করুন” অথবা “Bot Sync” ব্যবহার করলেই এখানে সেভ হবে।</p>`}
+                </div>
+            `;
+
+            bindCommonControls(host);
+
+            document.getElementById('addDtBtn').onclick = () => {
+                state.digitalTools.push({
+                    id: 'dt-' + Date.now(),
+                    title: 'New Digital Tool',
+                    category: 'AI Subscription',
+                    icon: '💎',
+                    image: '',
+                    badge: 'NEW',
+                    duration: '১ মাস',
+                    shortDesc: 'টুলের সংক্ষিপ্ত বিবরণ লিখুন।',
+                    deliveryType: 'gmail_needed',
+                    requiredLabel: 'আপনার Gmail আইডি *',
+                    requiredPlaceholder: 'example@gmail.com',
+                    requiredNote: 'ডেলিভারির জন্য আপনার Gmail আইডি দিতে হবে।',
+                    rules: ['সঠিক তথ্য দিন।'],
+                    warranty: 'মেয়াদকালীন সাপোর্ট',
+                    costUsd: 0,
+                    profitType: cfg.defaultProfitType || 'fixed',
+                    profitValue: cfg.defaultProfitValue || 150,
+                    manualPriceBdt: 0,
+                    botKeyword: '',
+                    price: '',
+                    priceNumber: 0,
+                    inStock: true,
+                    underMaintenance: false,
+                    maintenanceMessage: ''
+                });
+                markDirty('নতুন ডিজিটাল টুল যোগ হয়েছে');
+                renderTab();
+            };
+
+            document.getElementById('snapshotAllBtn').onclick = () => {
+                let n = 0;
+                state.digitalTools.forEach(dt => {
+                    const p = TSA.calcDigitalToolPricing(dt, cfg);
+                    if (p.hasPrice) { appendPriceHistory(dt, 'Daily Snapshot'); n++; }
+                });
+                if (!n) { TSA.toast('⚠️ আগে অন্তত ১টি টুলের দাম সেট করুন!'); return; }
+                markDirty(`${n}টি টুলের দাম History-তে সেভ হয়েছে`);
+                TSA.toast(`✓ ${n}টি টুলের দাম History-তে সেভ হয়েছে!`);
+                renderTab();
+            };
+
+            host.querySelectorAll('[data-log-dt]').forEach(btn => {
+                btn.onclick = () => {
+                    const dt = state.digitalTools[Number(btn.getAttribute('data-log-dt'))];
+                    if (!dt) return;
+                    appendPriceHistory(dt, 'Manual Update');
+                    markDirty(`${dt.title} History-তে সেভ হয়েছে`);
+                    TSA.toast(`✓ ${dt.title} History-তে লগ হয়েছে!`);
+                    renderTab();
+                };
+            });
+
+            // Bot Bulk Parse & Match
+            let pendingBotMatches = [];
+            document.getElementById('botPreviewBtn').onclick = () => {
+                const raw = (document.getElementById('botPasteArea').value || '').trim();
+                const out = document.getElementById('botMatchOutput');
+                const applyBtn = document.getElementById('botApplyBtn');
+                pendingBotMatches = [];
+                if (!raw) { TSA.toast('⚠️ বটের প্রাইস লিস্ট পেস্ট করুন!'); return; }
+                const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+                lines.forEach(line => {
+                    const priceMatch = line.match(/(?:\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:\$|usd))/i);
+                    if (!priceMatch) return;
+                    const usd = parseFloat(priceMatch[1] || priceMatch[2]);
+                    if (!(usd > 0)) return;
+                    const low = line.toLowerCase();
+                    const hit = state.digitalTools.find(dt => {
+                        const kw = (dt.botKeyword || '').trim().toLowerCase();
+                        const title = (dt.title || '').trim().toLowerCase();
+                        return (kw && low.includes(kw)) || (title && low.includes(title));
+                    });
+                    if (hit && !pendingBotMatches.some(m => m.dt === hit)) {
+                        const previewTool = Object.assign({}, hit, { costUsd: usd, manualPriceBdt: 0 });
+                        const p = TSA.calcDigitalToolPricing(previewTool, cfg);
+                        pendingBotMatches.push({ dt: hit, usd, p, line });
+                    }
+                });
+                out.classList.remove('hidden');
+                if (!pendingBotMatches.length) {
+                    out.innerHTML = `<p class="text-amber-400 font-bold">⚠️ কোনো লাইনের সাথে টুল ম্যাচ হয়নি। প্রতিটি টুলের “Bot Match Keyword” ও লাইনে <code>$2.50</code> বা <code>2.5 USD</code> আছে কি না দেখুন।</p>`;
+                    applyBtn.classList.add('hidden');
+                    return;
+                }
+                out.innerHTML = `<p class="text-emerald-400 font-bold mb-1">✓ ${pendingBotMatches.length}টি টুল ম্যাচ হয়েছে:</p>` +
+                    pendingBotMatches.map(m => `<div>• <strong>${esc(m.dt.title)}</strong>: $${m.usd} → কেনা ৳${m.p.bdtCost} | বিক্রি <strong class="text-emerald-400">${esc(m.p.displayPrice)}</strong> | লাভ <strong class="brand-orange">+৳${m.p.netProfit}</strong></div>`).join('');
+                applyBtn.classList.remove('hidden');
+            };
+
+            document.getElementById('botApplyBtn').onclick = () => {
+                if (!pendingBotMatches.length) return;
+                pendingBotMatches.forEach(m => {
+                    m.dt.costUsd = m.usd;
+                    m.dt.manualPriceBdt = 0;
+                    m.dt.price = m.p.displayPrice;
+                    m.dt.priceNumber = m.p.sellPrice;
+                    appendPriceHistory(m.dt, 'Telegram Bot Sync');
+                });
+                cfg.lastSyncAt = new Date().toISOString();
+                markDirty(`বট সিঙ্ক সফল (${pendingBotMatches.length}টি টুল)`);
+                TSA.toast(`✓ ${pendingBotMatches.length}টি টুলের দাম আপডেট ও History সেভ হয়েছে!`);
+                renderTab();
+            };
+
+            document.getElementById('exportHistCsvBtn').onclick = () => {
+                if (!hist.length) { TSA.toast('⚠️ এখনো কোনো হিস্ট্রি নেই'); return; }
+                const rows = [['Date', 'Tool', 'Source', 'USD Cost', 'Rate', 'BDT Cost', 'Sell BDT', 'Profit BDT']];
+                hist.forEach(h => rows.push([h.at, h.toolTitle, h.source, h.usdCost, h.rate, h.bdtCost, h.sellPrice, h.profit]));
+                const csv = rows.map(r => r.map(v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`).join(',')).join('\n');
+                const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tsa-profit-history-${new Date().toISOString().slice(0,10)}.csv`; a.click();
+                TSA.toast('✓ CSV ডাউনলোড হয়েছে!');
+            };
+
+            document.getElementById('clearHistBtn').onclick = () => {
+                if (!hist.length) return;
+                if (!confirm('নিশ্চিতভাবে সব প্রাইস হিস্ট্রি ডিলিট করবেন?')) return;
+                state.priceHistory = [];
+                markDirty('হিস্ট্রি ক্লিয়ার হয়েছে');
+                renderTab();
+            };
+        }
+
+        // 3. FREE COURSES (YouTube)
+        function renderFreeCourses(host) {
+            host.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b t-divider">
+                    <div>
+                        <h2 class="font-display text-xl font-extrabold t-text">🎬 Free Courses Hub (${state.freeCourses.length})</h2>
+                        <p class="text-xs t-muted">যেকোনো YouTube লিংক পেস্ট করলেই থাম্বনেইল ও ভিডিও প্লেয়ার অটো তৈরি হবে!</p>
+                    </div>
+                    <button type="button" id="addFcBtn" class="glowing-cyan-btn px-4 py-2 rounded-xl text-xs font-extrabold">+ নতুন ফ্রি কোর্স যোগ করুন</button>
+                </div>
+                <div class="space-y-4">
+                    ${state.freeCourses.map((fc, i) => {
+                        const firstId = fc.lessons && fc.lessons[0] ? TSA.extractYouTubeId(fc.lessons[0].youtubeId) : '';
+                        return `
+                        <details ${i === 0 ? 'open' : ''} class="studio-details t-subbox rounded-2xl overflow-hidden">
+                            <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    ${firstId ? `<img src="https://img.youtube.com/vi/${esc(firstId)}/hqdefault.jpg" class="w-16 h-9 object-cover rounded-md shrink-0 border border-white/10" alt="">` : ''}
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold t-text truncate">${esc(fc.title)}</p>
+                                        <p class="text-[11px] t-muted">${esc(fc.category)} • ${(fc.lessons || []).length}টি লেসন</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" class="mini-btn" data-mv="freeCourses:${i}:-1">↑</button>
+                                    <button type="button" class="mini-btn" data-mv="freeCourses:${i}:1">↓</button>
+                                    <button type="button" class="mini-btn danger" data-del="freeCourses:${i}">ডিলিট</button>
+                                </div>
+                            </summary>
+                            <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
+                                <div><label>ফ্রি কোর্সের নাম</label><input class="admin-input" data-bind="freeCourses.${i}.title" value="${esc(fc.title)}"></div>
+                                <div><label>ক্যাটাগরি (যেমন: AI Automation)</label><input class="admin-input" data-bind="freeCourses.${i}.category" value="${esc(fc.category)}"></div>
+                                <div class="sm:col-span-2"><label>বিবরণ</label><textarea class="admin-input" rows="2" data-bind="freeCourses.${i}.description">${esc(fc.description)}</textarea></div>
+                                <div class="sm:col-span-2 pt-2 border-t t-divider">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label class="!mb-0">ভিডিও লেসনসমূহ (YouTube URL / ID)</label>
+                                        <button type="button" class="mini-btn" data-add-lesson="${i}">+ লেসন যোগ করুন</button>
+                                    </div>
+                                    <div class="space-y-2">
+                                        ${(fc.lessons || []).map((ls, li) => `
+                                            <div class="grid sm:grid-cols-[1.2fr_1fr_80px_auto] gap-2 items-center">
+                                                <input class="admin-input" placeholder="লেসন টাইটেল" data-bind="freeCourses.${i}.lessons.${li}.title" value="${esc(ls.title)}">
+                                                <input class="admin-input" placeholder="YouTube URL বা ID" data-bind="freeCourses.${i}.lessons.${li}.youtubeId" value="${esc(ls.youtubeId)}">
+                                                <input class="admin-input" placeholder="সময়" data-bind="freeCourses.${i}.lessons.${li}.duration" value="${esc(ls.duration || '')}">
+                                                <button type="button" class="mini-btn danger" data-del-lesson="${i}:${li}">×</button>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        </details>`;
+                    }).join('')}
+                </div>
+            `;
+            document.getElementById('addFcBtn').onclick = () => {
+                state.freeCourses.unshift({
+                    id: 'fc-' + Date.now(), title: 'নতুন ফ্রি YouTube কোর্স',
+                    category: 'AI Automation', level: 'Free', duration: '১টি ক্লাস',
+                    description: 'YouTube ভিডিওর সহজ টিউটোরিয়াল।',
+                    lessons: [{ title: 'পার্ট ১', youtubeId: '4xqmvMG3EGs', duration: 'Watch' }]
+                });
+                markDirty(); renderTab();
+            };
+            host.querySelectorAll('[data-add-lesson]').forEach(b => b.onclick = () => {
+                const ci = parseInt(b.getAttribute('data-add-lesson'), 10);
+                state.freeCourses[ci].lessons = state.freeCourses[ci].lessons || [];
+                state.freeCourses[ci].lessons.push({ title: 'নতুন লেসন', youtubeId: '', duration: 'Watch' });
+                markDirty(); renderTab();
+            });
+            host.querySelectorAll('[data-del-lesson]').forEach(b => b.onclick = () => {
+                const [ci, li] = b.getAttribute('data-del-lesson').split(':').map(Number);
+                state.freeCourses[ci].lessons.splice(li, 1);
+                markDirty(); renderTab();
+            });
+            bindCommonControls(host);
+        }
+
+        // 4. SKILLS & PROMPTS STORE
+        function renderSkills(host) {
+            host.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b t-divider">
+                    <div>
+                        <h2 class="font-display text-xl font-extrabold t-text">🧠 Skills &amp; Prompts Store (${state.skillsAndPrompts.length})</h2>
+                        <p class="text-xs t-muted">ফ্রি প্রম্পট বা পেইড স্কিল ফাইল যোগ করুন—পেইড আইটেমে অটো bKash/Nagad অর্ডার বক্স খুলবে।</p>
+                    </div>
+                    <button type="button" id="addSpBtn" class="glowing-orange-btn px-4 py-2 rounded-xl text-xs font-extrabold">+ নতুন স্কিল / প্রম্পট</button>
+                </div>
+                <div class="space-y-4">
+                    ${state.skillsAndPrompts.map((it, i) => `
+                        <details ${i === 0 ? 'open' : ''} class="studio-details t-subbox rounded-2xl overflow-hidden">
+                            <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold t-text truncate flex items-center gap-2">${esc(it.title)} ${it.tier === 'paid' && it.underMaintenance ? '<span class="maint-badge">🔧 LOCK</span>' : ''}</p>
+                                    <p class="text-[11px] t-muted">${esc(it.type)} • ${it.tier === 'free' ? 'FREE' : esc(it.price)} • ${esc(it.category)}</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" class="mini-btn" data-mv="skillsAndPrompts:${i}:-1">↑</button>
+                                    <button type="button" class="mini-btn" data-mv="skillsAndPrompts:${i}:1">↓</button>
+                                    <button type="button" class="mini-btn danger" data-del="skillsAndPrompts:${i}">ডিলিট</button>
+                                </div>
+                            </summary>
+                            <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
+                                <div class="sm:col-span-2"><label>শিরোনাম (Title)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.title" value="${esc(it.title)}"></div>
+                                <div><label>ধরন (Type)</label><select class="admin-input" data-bind="skillsAndPrompts.${i}.type"><option value="Prompt" ${it.type==='Prompt'?'selected':''}>Prompt</option><option value="Skill File" ${it.type==='Skill File'?'selected':''}>Skill File</option></select></div>
+                                <div><label>ফ্রি নাকি পেইড?</label><select class="admin-input" data-bind="skillsAndPrompts.${i}.tier"><option value="free" ${it.tier==='free'?'selected':''}>ফ্রি (১-ক্লিক কপি)</option><option value="paid" ${it.tier==='paid'?'selected':''}>পেইড (bKash/Nagad অর্ডার)</option></select></div>
+                                <div><label>দাম (পেইড হলে, যেমন: ৳১০০ / ৳১৫০ / ৳২০০)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.price" value="${esc(it.price)}" placeholder="৳১০০ / ৳১৫০ / ৳২০০"></div>
+                                <div><label>ক্যাটাগরি</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.category" value="${esc(it.category)}"></div>
+                                <div class="sm:col-span-2"><label>সংক্ষিপ্ত বিবরণ</label><textarea class="admin-input" rows="2" data-bind="skillsAndPrompts.${i}.description">${esc(it.description)}</textarea></div>
+                                <div class="sm:col-span-2"><label>প্রম্পট টেক্সট (ফ্রি প্রম্পট হলে — ইউজার ১-ক্লিকে কপি করবে)</label><textarea class="admin-input font-mono" rows="4" data-bind="skillsAndPrompts.${i}.promptText">${esc(it.promptText || '')}</textarea></div>
+                                <div><label>ফ্রি ফাইল ডাউনলোড URL (Drive/Mega, ঐচ্ছিক)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.downloadUrl" value="${esc(it.downloadUrl || '')}"></div>
+                                <div><label>আলাদা Buy URL (ফাঁকা = Auto Checkout Modal)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.buyUrl" value="${esc(it.buyUrl || '')}"></div>
+                                <div class="sm:col-span-2 p-3 rounded-xl maint-notice-box flex flex-col gap-2">
+                                    <label class="!mb-0 flex items-center gap-2.5 cursor-pointer font-bold text-xs sm:text-sm !text-inherit">
+                                        <input type="checkbox" class="w-4 h-4 accent-amber-500" data-bind="skillsAndPrompts.${i}.underMaintenance" data-rerender="1" ${it.underMaintenance ? 'checked' : ''}>
+                                        <span>🔧 Under Maintenance (পেইড কেনা লক করুন)</span>
+                                    </label>
+                                    <input class="admin-input" placeholder="মেইনটেনেন্স মেসেজ (যেমন: আপডেট চলছে — শীঘ্রই কেনা যাবে)" data-bind="skillsAndPrompts.${i}.maintenanceMessage" value="${esc(it.maintenanceMessage || '')}">
+                                </div>
+                            </div>
+                        </details>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('addSpBtn').onclick = () => {
+                state.skillsAndPrompts.unshift({
+                    id: 'sp-' + Date.now(), title: 'নতুন AI Prompt / Skill',
+                    type: 'Prompt', tier: 'free', price: 'ফ্রি', priceNumber: 0,
+                    category: 'AI Automation', description: 'এই প্রম্পট দিয়ে কী তৈরি করা যাবে লিখুন।',
+                    promptText: 'এখানে আপনার রেডি প্রম্পট লিখুন...', downloadUrl: '', buyUrl: ''
+                });
+                markDirty(); renderTab();
+            };
+            bindCommonControls(host);
+        }
+
+        // 5. ROADMAP
+        function renderRoadmap(host) {
+            host.innerHTML = `
+                <h2 class="font-display text-xl font-extrabold t-text mb-4 pb-3 border-b t-divider">🚀 Upcoming Roadmap</h2>
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-bold brand-cyan">আপকামিং কোর্সসমূহ (${state.upcomingCourses.length})</h3>
+                        <button type="button" id="addUpCourseBtn" class="mini-btn">+ কোর্স যোগ</button>
+                    </div>
+                    <div class="space-y-2">
+                        ${state.upcomingCourses.map((t, i) => `
+                            <div class="flex gap-2">
+                                <input class="admin-input" data-bind="upcomingCourses.${i}" value="${esc(t)}">
+                                <button type="button" class="mini-btn danger shrink-0" data-del="upcomingCourses:${i}">×</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-sm font-bold brand-orange">শীঘ্রই আসছে AI টুলস (${state.comingSoonTools.length})</h3>
+                        <button type="button" id="addSoonToolBtn" class="mini-btn">+ টুল যোগ</button>
+                    </div>
+                    <div class="space-y-2">
+                        ${state.comingSoonTools.map((t, i) => `
+                            <div class="grid sm:grid-cols-[1fr_1.4fr_auto] gap-2">
+                                <input class="admin-input" placeholder="নাম" data-bind="comingSoonTools.${i}.title" value="${esc(t.title)}">
+                                <input class="admin-input" placeholder="বিবরণ" data-bind="comingSoonTools.${i}.desc" value="${esc(t.desc)}">
+                                <button type="button" class="mini-btn danger shrink-0" data-del="comingSoonTools:${i}">×</button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            document.getElementById('addUpCourseBtn').onclick = () => { state.upcomingCourses.push('NEW UPCOMING COURSE'); markDirty(); renderTab(); };
+            document.getElementById('addSoonToolBtn').onclick = () => { state.comingSoonTools.push({ title: 'NEW AI TOOL', desc: 'শীঘ্রই আসছে।' }); markDirty(); renderTab(); };
+            bindCommonControls(host);
+        }
+
+        // 6. SETTINGS & HERO
+        function renderSettings(host) {
+            const m = state.meta, h = state.hero;
+            host.innerHTML = `
+                <h2 class="font-display text-xl font-extrabold t-text mb-4 pb-3 border-b t-divider">⚙️ Brand, Hero &amp; Payment Settings</h2>
+                <div class="grid sm:grid-cols-2 gap-4 admin-field">
+                    <div><label>পেমেন্ট নম্বর (bKash/Nagad/Rocket)</label><input class="admin-input" data-bind="meta.paymentPhone" value="${esc(m.paymentPhone)}"></div>
+                    <div><label>WhatsApp Intl নম্বর (880...)</label><input class="admin-input" data-bind="meta.whatsappNumberIntl" value="${esc(m.whatsappNumberIntl)}"></div>
+                    <div><label>YouTube চ্যানেল লিংক</label><input class="admin-input" data-bind="meta.youtubeChannel" value="${esc(m.youtubeChannel)}"></div>
+                    <div><label>Telegram সাপোর্ট লিংক</label><input class="admin-input" data-bind="meta.supportTelegram" value="${esc(m.supportTelegram)}"></div>
+                    <div><label>Messenger লিংক</label><input class="admin-input" data-bind="meta.supportMessenger" value="${esc(m.supportMessenger)}"></div>
+                    <div><label>WhatsApp সাপোর্ট লিংক</label><input class="admin-input" data-bind="meta.supportWhatsapp" value="${esc(m.supportWhatsapp)}"></div>
+                    <div class="sm:col-span-2 pt-3 border-t t-divider"><p class="text-xs font-bold brand-cyan">হিরো ও মেন্টর তথ্য</p></div>
+                    <div><label>মেন্টর নাম</label><input class="admin-input" data-bind="hero.mentorName" value="${esc(h.mentorName)}"></div>
+                    <div>
+                        <label>মেন্টর ছবি</label>
+                        <div class="flex gap-2">
+                            <input class="admin-input" data-bind="hero.mentorImage" value="${esc(h.mentorImage)}">
+                            <button type="button" class="mini-btn shrink-0" data-pick="hero.mentorImage">📁 আপলোড</button>
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2"><label>হিরো ইন্ট্রো টেক্সট</label><textarea class="admin-input" rows="2" data-bind="hero.intro">${esc(h.intro)}</textarea></div>
+                    <div class="sm:col-span-2"><label>মেন্টর বায়ো</label><textarea class="admin-input" rows="2" data-bind="hero.mentorBio">${esc(h.mentorBio)}</textarea></div>
+                    <div class="sm:col-span-2 pt-3 border-t t-divider"><p class="text-xs font-bold brand-orange">GitHub 1-Click Publish রিপো সেটিংস</p></div>
+                    <div><label>GitHub Username</label><input class="admin-input" data-bind="meta.githubOwner" value="${esc(m.githubOwner || 'muntasintr')}"></div>
+                    <div><label>Repository Name</label><input class="admin-input" data-bind="meta.githubRepo" value="${esc(m.githubRepo || 'T-S-ACADEMY')}"></div>
+                    <div><label>Branch</label><input class="admin-input" data-bind="meta.githubBranch" value="${esc(m.githubBranch || 'main')}"></div>
+                    <div class="sm:col-span-2 pt-3 border-t t-divider">
+                        <div class="flex items-center justify-between mb-2">
+                            <p class="text-xs font-bold brand-cyan">জনপ্রিয় YouTube ভিডিওসমূহ (${(state.popularVideos || []).length}টি)</p>
+                            <button type="button" id="addPopVidBtn" class="mini-btn">+ ভিডিও যোগ</button>
+                        </div>
+                        <div class="space-y-2">
+                            ${(state.popularVideos || []).map((v, vi) => `
+                                <div class="grid sm:grid-cols-[1fr_1fr_auto] gap-2">
+                                    <input class="admin-input" placeholder="YouTube URL বা ID" data-bind="popularVideos.${vi}.id" value="${esc(v.id || '')}">
+                                    <input class="admin-input" placeholder="ভিডিও টাইটেল" data-bind="popularVideos.${vi}.title" value="${esc(v.title || '')}">
+                                    <button type="button" class="mini-btn danger shrink-0" data-del="popularVideos:${vi}">×</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            const addPopBtn = document.getElementById('addPopVidBtn');
+            if (addPopBtn) addPopBtn.onclick = () => {
+                state.popularVideos = state.popularVideos || [];
+                state.popularVideos.push({ id: '', title: 'New Popular Video' });
+                markDirty(); renderTab();
+            };
+            bindCommonControls(host);
+        }
+
+        // 7. SAVE & 1-CLICK PUBLISH (100% FREE!)
+        function renderPublish(host) {
+            const savedToken = (() => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } })();
+            const imgKeys = Object.keys(pendingImages);
+            host.innerHTML = `
+                <h2 class="font-display text-xl font-extrabold t-text mb-1">🚀 Save &amp; 1-Click Live Publish (৳০ ফ্রি!)</h2>
+                <p class="text-xs t-muted mb-5 pb-3 border-b t-divider">পেইড হোস্টিং ছাড়াই ১ ক্লিকে সরাসরি আপনার লাইভ ওয়েবসাইটে (<strong class="t-text">techseekeracademy.com</strong>) আপডেট পাঠান।</p>
+
+                <!-- Method 1: 1-Click GitHub Publish -->
+                <div class="t-subbox rounded-2xl p-4 sm:p-5 border-emerald-500/40 mb-4">
+                    <h3 class="text-base font-extrabold text-emerald-400 text-green-glow mb-1">১. ১-ক্লিকে সরাসরি GitHub-এ লাইভ পাবলিশ (সবচেয়ে সহজ!)</h3>
+                    <p class="text-xs t-soft mb-3">একবার ফ্রি GitHub Token বসিয়ে নিলে প্রতিবার শুধু বাটনে ক্লিক করলেই <code class="font-mono brand-cyan">site-data.js</code> ও নতুন ছবিগুলো অটো আপলোড হয়ে যাবে।</p>
+                    <div class="grid sm:grid-cols-3 gap-2.5 mb-3 admin-field">
+                        <div><label>Owner</label><input class="admin-input" id="ghOwner" value="${esc(state.meta.githubOwner || 'muntasintr')}"></div>
+                        <div><label>Repo</label><input class="admin-input" id="ghRepo" value="${esc(state.meta.githubRepo || 'T-S-ACADEMY')}"></div>
+                        <div><label>Branch</label><input class="admin-input" id="ghBranch" value="${esc(state.meta.githubBranch || 'main')}"></div>
+                    </div>
+                    <div class="admin-field mb-3">
+                        <label>GitHub Fine-Grained Token (শুধু আপনার ব্রাউজারে সেভ থাকে — কখনো কোডে যায় না!)</label>
+                        <input id="ghToken" type="password" class="admin-input" placeholder="github_pat_..." value="${esc(savedToken)}">
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button id="publishGhBtn" type="button" class="glowing-green-btn px-5 py-2.5 rounded-xl text-sm font-extrabold">🚀 ১-ক্লিকে লাইভ পাবলিশ করুন</button>
+                        <button id="saveTokenBtn" type="button" class="mini-btn px-4 py-2.5">🔑 টোকেন সেভ রাখুন</button>
+                    </div>
+                    <p id="publishLog" class="mt-3 text-xs t-soft font-mono whitespace-pre-wrap"></p>
+                    ${imgKeys.length ? `<p class="mt-2 text-xs brand-orange font-bold">আপলোডের জন্য প্রস্তুত ছবি: ${esc(imgKeys.join(', '))}</p>` : ''}
+                    <details class="studio-details mt-3 pt-3 border-t t-divider text-xs t-soft">
+                        <summary class="font-bold brand-cyan cursor-pointer">ℹ️ ফ্রি GitHub Token কীভাবে বানাবেন? (মাত্র ৩টি ধাপ)</summary>
+                        <ol class="list-decimal list-inside mt-2 space-y-1">
+                            <li>GitHub → ডানদিকে প্রোফাইল ছবি → <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</strong>।</li>
+                            <li>Repository access: <strong>Only select repositories</strong> → <code>${esc(state.meta.githubRepo || 'T-S-ACADEMY')}</code> সিলেক্ট করুন।</li>
+                            <li>Permissions → Repository permissions → <strong>Contents: Read and write</strong> দিয়ে Generate করুন এবং উপরের বক্সে পেস্ট করে রাখুন।</li>
+                        </ol>
+                    </details>
+                </div>
+
+                <!-- Method 2: Local Folder Save & Fallback Download -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="t-subbox rounded-2xl p-4">
+                        <h3 class="text-sm font-extrabold brand-cyan mb-1">২. পিসির ফোল্ডারে সরাসরি সেভ</h3>
+                        <p class="text-xs t-soft mb-3">Chrome/Edge-এ আপনার ওয়েবসাইট ফোল্ডার সিলেক্ট করে এক ক্লিকেই <code>site-data.js</code> ও ছবি সেভ করুন।</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="saveLocalDirBtn" type="button" class="glowing-cyan-btn px-4 py-2 rounded-xl text-xs font-extrabold">💾 ফোল্ডারে সেভ</button>
+                            <button id="downloadJsBtn" type="button" class="btn-outline-adapt px-4 py-2 rounded-xl text-xs font-bold">⬇️ site-data.js ডাউনলোড</button>
+                        </div>
+                    </div>
+                    <div class="t-subbox rounded-2xl p-4">
+                        <h3 class="text-sm font-extrabold brand-orange mb-1">৩. JSON ব্যাকআপ / রিস্টোর</h3>
+                        <p class="text-xs t-soft mb-3">যেকোনো সময় পুরো ডেটার ব্যাকআপ রেখে পরে আবার ফিরিয়ে আনুন।</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button id="exportJsonBtn" type="button" class="btn-outline-adapt px-4 py-2 rounded-xl text-xs font-bold">📦 Export JSON</button>
+                            <button id="importJsonBtn" type="button" class="btn-outline-adapt px-4 py-2 rounded-xl text-xs font-bold">📥 Import JSON</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('saveTokenBtn').onclick = () => {
+                const tk = document.getElementById('ghToken').value.trim();
+                try { localStorage.setItem(TOKEN_KEY, tk); } catch (e) {}
+                TSA.toast('✓ GitHub Token ব্রাউজারে সেভ হয়েছে!');
+            };
+
+            document.getElementById('publishGhBtn').onclick = async () => {
+                const owner = document.getElementById('ghOwner').value.trim();
+                const repo = document.getElementById('ghRepo').value.trim();
+                const branch = document.getElementById('ghBranch').value.trim() || 'main';
+                const token = document.getElementById('ghToken').value.trim();
+                const log = document.getElementById('publishLog');
+                if (!token) { TSA.toast('⚠️ আগে GitHub Token বসান!'); log.textContent = '⚠️ GitHub Token খালি আছে। নিচের ৩ ধাপের গাইড দেখে Token তৈরি করুন।'; return; }
+                try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+                state.meta.githubOwner = owner; state.meta.githubRepo = repo; state.meta.githubBranch = branch;
+
+                const utf8ToB64 = (str) => {
+                    const bytes = new TextEncoder().encode(str);
+                    let bin = '';
+                    const chunk = 0x8000;
+                    for (let i = 0; i < bytes.length; i += chunk) {
+                        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+                    }
+                    return btoa(bin);
+                };
+                const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json' };
+
+                async function putFile(path, b64Content, msg) {
+                    const encodedPath = path.split('/').map(encodeURIComponent).join('/');
+                    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+                    let sha = null;
+                    const getRes = await fetch(`${url}?ref=${encodeURIComponent(branch)}`, { headers });
+                    if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
+                    const body = { message: msg, content: b64Content, branch };
+                    if (sha) body.sha = sha;
+                    const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(body) });
+                    if (!putRes.ok) throw new Error(`${path}: HTTP ${putRes.status} — ${(await putRes.text()).slice(0, 160)}`);
+                }
+
+                log.textContent = '⏳ GitHub-এ পাবলিশ হচ্ছে...';
+                try {
+                    const entries = Object.entries(pendingImages);
+                    for (const [fname, info] of entries) {
+                        log.textContent += `\n• ছবি আপলোড হচ্ছে: ${fname}...`;
+                        await putFile(fname, info.base64, `CMS upload image: ${fname}`);
+                    }
+                    log.textContent += `\n• site-data.js আপডেট হচ্ছে...`;
+                    await putFile('site-data.js', utf8ToB64(generateSiteDataJs()), 'CMS update site-data.js via admin.html');
+                    for (const [fname] of entries) delete pendingImages[fname];
+                    setSavedStatus('লাইভ পাবলিশ সফল হয়েছে!');
+                    log.textContent += `\n✅ সফল! ১–২ মিনিটে techseekeracademy.com আপডেট হয়ে যাবে।`;
+                    TSA.toast('🎉 সফলভাবে লাইভ পাবলিশ হয়েছে!');
+                } catch (err) {
+                    log.textContent += `\n❌ এরর: ${err.message}`;
+                    TSA.toast('❌ পাবলিশ ব্যর্থ — লগ দেখুন');
+                }
+            };
+
+            document.getElementById('downloadJsBtn').onclick = () => {
+                const blob = new Blob([generateSiteDataJs()], { type: 'application/javascript;charset=utf-8' });
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'site-data.js'; a.click();
+                TSA.toast('✓ site-data.js ডাউনলোড হয়েছে!');
+            };
+
+            document.getElementById('saveLocalDirBtn').onclick = async () => {
+                if (!window.showDirectoryPicker) {
+                    document.getElementById('downloadJsBtn').click();
+                    return;
+                }
+                try {
+                    const dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+                    const fh = await dir.getFileHandle('site-data.js', { create: true });
+                    const ws = await fh.createWritable();
+                    await ws.write(generateSiteDataJs());
+                    await ws.close();
+                    for (const [fname, info] of Object.entries(pendingImages)) {
+                        const bin = Uint8Array.from(atob(info.base64), c => c.charCodeAt(0));
+                        const ifh = await dir.getFileHandle(fname, { create: true });
+                        const iws = await ifh.createWritable();
+                        await iws.write(bin);
+                        await iws.close();
+                    }
+                    setSavedStatus('পিসির ফোল্ডারে সেভ হয়েছে!');
+                    TSA.toast('✓ ফোল্ডারে সরাসরি সেভ হয়েছে!');
+                } catch (e) {
+                    if (e && e.name !== 'AbortError') TSA.toast('⚠️ ফোল্ডারে সেভ করা যায়নি, Download ব্যবহার করুন');
+                }
+            };
+
+            document.getElementById('exportJsonBtn').onclick = () => {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tsa-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+                TSA.toast('✓ JSON ব্যাকআপ ডাউনলোড হয়েছে!');
+            };
+            document.getElementById('importJsonBtn').onclick = () => document.getElementById('jsonImportInput').click();
+        }
+
+        // Bind generic data-bind, data-del, data-mv, data-pick inside tab
+        function bindCommonControls(host) {
+            const setPath = (path, val) => {
+                const parts = path.split('.');
+                let obj = state;
+                for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
+                obj[parts[parts.length - 1]] = val;
+                markDirty();
+            };
+            host.querySelectorAll('[data-bind]').forEach(el => {
+                const handler = () => {
+                    const val = el.type === 'checkbox' ? el.checked : el.value;
+                    setPath(el.getAttribute('data-bind'), val);
+                    if (el.getAttribute('data-rerender') === '1') renderTab();
+                };
+                el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', handler);
+                if (el.type !== 'checkbox') el.addEventListener('change', handler);
+            });
+            host.querySelectorAll('[data-bind-lines]').forEach(el => {
+                const handler = () => {
+                    const arr = el.value.split('\n').map(x => x.trim()).filter(Boolean);
+                    setPath(el.getAttribute('data-bind-lines'), arr);
+                };
+                el.addEventListener('input', handler);
+                el.addEventListener('change', handler);
+            });
+            host.querySelectorAll('[data-bind-combo]').forEach(el => {
+                const handler = () => {
+                    const arr = el.value.split('\n').map(x => x.trim()).filter(Boolean).map(line => {
+                        if (line.toLowerCase().startsWith('orange|')) return { text: line.slice(7).trim(), color: 'orange' };
+                        return { text: line.replace(/^green\|/i, '').trim(), color: 'green' };
+                    });
+                    setPath(el.getAttribute('data-bind-combo'), arr);
+                };
+                el.addEventListener('input', handler);
+                el.addEventListener('change', handler);
+            });
+            host.querySelectorAll('[data-del]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const [key, idx] = btn.getAttribute('data-del').split(':');
+                    if (confirm('নিশ্চিতভাবে ডিলিট করবেন?')) {
+                        state[key].splice(Number(idx), 1);
+                        markDirty(); renderTab();
+                    }
+                });
+            });
+            host.querySelectorAll('[data-mv]').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const [key, idx, dir] = btn.getAttribute('data-mv').split(':');
+                    moveItem(state[key], Number(idx), Number(dir));
+                });
+            });
+            host.querySelectorAll('[data-pick]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const bindPath = btn.getAttribute('data-pick');
+                    pickImage((fname) => setPath(bindPath, fname));
+                });
+            });
+        }
+
+        // JSON Import
+        document.getElementById('jsonImportInput').addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const r = new FileReader();
+            r.onload = () => {
+                try {
+                    state = normalizeState(JSON.parse(String(r.result)));
+                    markDirty('JSON রিস্টোর হয়েছে!');
+                    TSA.toast('✓ JSON ব্যাকআপ রিস্টোর হয়েছে!');
+                    renderTab();
+                } catch (err) { TSA.toast('❌ JSON ফাইলটি সঠিক নয়'); }
+            };
+            r.readAsText(file);
+        });
+
+        // Navigation Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentTab = btn.getAttribute('data-tab');
+                renderTab();
+            });
+        });
+
+        // Top Bar Buttons
+        document.getElementById('previewBtn').onclick = () => {
+            try {
+                const payload = clone(state);
+                const imgMap = {};
+                Object.entries(pendingImages).forEach(([k, v]) => { imgMap[k] = v.dataUrl; });
+                if (Object.keys(imgMap).length) payload._previewImages = imgMap;
+                localStorage.setItem(PREVIEW_KEY, JSON.stringify(payload));
+            } catch (e) {
+                try { localStorage.setItem(PREVIEW_KEY, JSON.stringify(state)); } catch (e2) {}
+            }
+            window.open('../index.html?preview=1', '_blank', 'noopener');
+        };
+        document.getElementById('quickPublishBtn').onclick = () => {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === 'publish'));
+            currentTab = 'publish';
+            renderTab();
+        };
+        document.getElementById('resetDraftBtn').onclick = () => {
+            if (!confirm('সব আনসেভড ড্রাফট বাদ দিয়ে আসল site-data.js-এ ফিরবেন?')) return;
+            try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(PREVIEW_KEY); } catch (e) {}
+            Object.keys(pendingImages).forEach(k => delete pendingImages[k]);
+            state = normalizeState(clone(window.TSA_DATA || {}));
+            setSavedStatus('আসল ডেটায় রিসেট হয়েছে');
+            TSA.toast('✓ আসল ডেটা লোড হয়েছে');
+            renderTab();
+        };
+
+        renderTab();
+        TSA.initEffects();
+    })();
+    </script>
+</body>
+</html>

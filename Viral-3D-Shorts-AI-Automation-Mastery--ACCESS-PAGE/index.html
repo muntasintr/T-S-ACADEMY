@@ -1,224 +1,128 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags for Course Access Page -->
     <title>Course Access - Tech Seeker Academy</title>
     <meta name="description" content="Welcome to your course access page at Tech Seeker Academy. Download your course materials and start learning.">
-    <meta name="robots" content="noindex, nofollow"> <!-- Prevents this page from appearing in Google search results -->
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon.png">
-
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Teko:wght@700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Poppins', 'Hind Siliguri', sans-serif; background-color: #0c111d; overflow-x: hidden; }
-        .font-bangla { font-family: 'Hind Siliguri', sans-serif; }
-        .font-teko { font-family: 'Teko', sans-serif; }
-        
-        /* Consistent Header Style */
-        .header-container {
-            padding-top: 2rem;
-            padding-bottom: 2rem;
-            border: 3px solid transparent;
-            border-radius: 10px;
-            animation: header-border-spark 8s linear infinite;
-        }
-        .header-title {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: 700;
-            line-height: 1;
-            text-align: center;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-        .header-title .letter { display: inline-block; transition: transform 0.3s ease, color 0.3s ease; }
-        .header-title:hover .letter { transform: translateY(-10px); }
-        .header-title .letter.white { color: #ffffff; }
-        .header-title .letter.orange { color: #f97316; }
-        .header-title .letter.space { margin: 0 0.1em; }
-        .header-title .letter:hover { transform: translateY(-20px) scale(1.1); color: #22d3ee; }
-        .spark-source { animation: text-spark 8s linear infinite; }
-
-        @keyframes text-spark {
-            0%, 100% { text-shadow: none; }
-            50% { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 40px #22d3ee, 0 0 80px #22d3ee; }
-        }
-        @keyframes header-border-spark {
-            0%, 100% { border-color: transparent; box-shadow: none; }
-            50% { border-color: #22d3ee; box-shadow: 0 0 20px #22d3ee, inset 0 0 10px #22d3ee; }
-        }
-
-        /* Video Container for responsive embedding */
-        .video-container {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 aspect ratio */
-            height: 0;
-            overflow: hidden;
-            max-width: 100%;
-            background: #000;
-        }
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* Orange Glow Effect for Motivational Text */
-        .glowing-orange {
-            color: #f97316; /* Tailwind orange-500 */
-            animation: orange-glow 2s infinite ease-in-out;
-        }
-        @keyframes orange-glow {
-            0%, 100% { text-shadow: 0 0 5px rgba(249, 115, 22, 0.4); }
-            50% { text-shadow: 0 0 20px rgba(249, 115, 22, 1), 0 0 30px rgba(249, 115, 22, 0.7); }
-        }
-        
-        /* UPDATED: Cyan Glow Effect for Course Title */
-        .glowing-cyan {
-            color: #22d3ee; /* Tailwind cyan-400 */
-            text-transform: uppercase;
-            animation: cyan-glow 2s infinite ease-in-out;
-        }
-        @keyframes cyan-glow {
-            0%, 100% { text-shadow: 0 0 8px rgba(34, 211, 238, 0.5); }
-            50% { text-shadow: 0 0 25px rgba(34, 211, 238, 1), 0 0 40px rgba(34, 211, 238, 0.8); }
-        }
-
-        /* NEW: Glowing Light Green Button */
-        .glowing-green-btn-light {
-            animation: green-btn-light-glow 2s infinite ease-in-out;
-        }
-        @keyframes green-btn-light-glow {
-            0%, 100% {
-                box-shadow: 0 0 10px rgba(34, 197, 94, 0.6), 0 0 20px rgba(34, 197, 94, 0.4);
-            }
-            50% {
-                box-shadow: 0 0 25px rgba(34, 197, 94, 1), 0 0 40px rgba(34, 197, 94, 0.7);
-            }
-        }
-        
-        /* The custom mute button is now hidden as we are using default controls */
-        #mute-course-video {
-           display: none;
-        }
-
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../tsa-theme.css">
+    <script>
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('tsa_theme') === 'light' ? 'light' : 'dark'); } catch (e) {}
+    </script>
 </head>
-<body class="bg-gray-900 text-white">
+<body class="min-h-screen flex flex-col">
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <div class="studio-backdrop" aria-hidden="true"></div>
+    <div class="studio-wave-texture" aria-hidden="true"></div>
+    <canvas id="combinedCanvas"></canvas>
 
-    <!-- Header Section -->
-    <header class="bg-black shadow-lg shadow-cyan-500/20">
-        <div class="text-center px-4 header-container w-full">
-             <a href="https://techseekeracademy.com" class="header-title font-teko inline-block">
-                <span class="letter white">T</span><span class="letter white">E</span><span class="letter white">C</span><span class="letter white">H</span>
-                <span class="letter space"></span>
-                <span class="letter orange">S</span><span class="letter orange">E</span><span class="letter orange">K</span><span class="letter orange">E</span><span class="letter orange">R</span>
-                <span class="letter space"></span>
-                <span class="letter white spark-source">ACADEMY</span>
+    <!-- Sticky Glass Header -->
+    <header class="nav-bar sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+            <a href="../index.html" class="inline-flex items-center gap-1.5 text-sm t-soft hover:text-cyan-400 transition font-bold shrink-0">← <span class="hidden sm:inline">হোমপেজ</span></a>
+            <a href="../index.html" class="brand-logo-text font-display font-extrabold tracking-wide text-[14px] sm:text-xl whitespace-nowrap truncate header-title">
+                <span class="letter brand-orange" style="--i:0">T</span><span class="letter brand-orange" style="--i:1">E</span><span class="letter brand-orange" style="--i:2">C</span><span class="letter brand-orange" style="--i:3">H</span>
+                <span class="mx-0.5"></span>
+                <span class="letter brand-white" style="--i:4">S</span><span class="letter brand-white" style="--i:5">E</span><span class="letter brand-white" style="--i:6">E</span><span class="letter brand-white" style="--i:7">K</span><span class="letter brand-white" style="--i:8">E</span><span class="letter brand-white" style="--i:9">R</span>
+                <span class="mx-0.5"></span>
+                <span class="text-spark"><span class="letter brand-cyan" style="--i:10">A</span><span class="letter brand-cyan" style="--i:11">C</span><span class="letter brand-cyan" style="--i:12">A</span><span class="letter brand-cyan" style="--i:13">D</span><span class="letter brand-cyan" style="--i:14">E</span><span class="letter brand-cyan" style="--i:15">M</span><span class="letter brand-cyan" style="--i:16">Y</span></span>
             </a>
+            <button id="themeToggleBtn" type="button" class="theme-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5"><span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Dark</span></button>
         </div>
     </header>
 
-    <!-- Main Content -->
-    <main class="container mx-auto px-4 py-16">
-        
-        <!-- Welcome Message -->
-        <div class="text-center mb-12">
-            <!-- UPDATED Course Title and Welcome Message -->
-            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold">
-                <span class="glowing-cyan">🔥 VIRAL 3D SHORTS AI AUTOMATION MASTERY</span>
-            </h1>
-            <p class="text-4xl md:text-5xl font-bold text-purple-400 font-bangla mt-4">কোর্সে আপনাকে স্বাগতম!</p>
-            
-            <p class="text-2xl md:text-3xl font-bold glowing-orange font-bangla mt-8">অভিনন্দন! আপনি আপনার জীবনের সেরা সিদ্ধান্তটি নিয়েছেন।</p>
-            <p class="text-xl text-gray-300 mt-4 font-bangla">আপনার সফলতার যাত্রায় আমরা আপনাকে স্বাগত জানাই। নিচে আপনার কোর্সের ওয়েলকাম ভিডিও এবং প্রয়োজনীয় রিসোর্স দেওয়া হলো।</p>
-        </div>
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-14 flex-grow w-full space-y-7">
 
-        <!-- Course Video Section -->
-        <section class="mb-16">
-            <h2 class="text-3xl font-bold text-purple-400 mb-6 text-center font-bangla">আপনার জন্য একটি বিশেষ বার্তা</h2>
-            <div class="video-container bg-black rounded-xl shadow-lg shadow-purple-500/30 mx-auto max-w-4xl border-2 border-purple-800">
-                <!-- This div is where the YouTube player will be inserted by JavaScript -->
-                <div id="course-video-player"></div>
-                <!-- This is the custom mute/unmute button -->
-                <button id="mute-course-video"></button>
+        <!-- VIP Unlock Hero -->
+        <section class="vip-banner rounded-3xl p-6 sm:p-9 text-center reveal-3d">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 border border-emerald-400/55 text-emerald-400 text-green-glow mb-4">
+                <i class="fas fa-check-circle"></i> VIP MEMBER ACCESS UNLOCKED
+            </span>
+            <h1 class="font-display text-2xl sm:text-4xl font-extrabold brand-cyan uppercase mb-2">🔥 VIRAL 3D SHORTS AI AUTOMATION MASTERY</h1>
+            <p class="text-2xl sm:text-3xl font-extrabold text-purple-400 text-purple-adapt font-bangla mb-3">কোর্সে আপনাকে স্বাগতম!</p>
+            <p class="text-base sm:text-xl font-bold brand-orange font-bangla">অভিনন্দন! আপনি আপনার জীবনের সেরা সিদ্ধান্তটি নিয়েছেন।</p>
+            <p class="text-xs sm:text-base t-soft mt-2 font-bangla max-w-2xl mx-auto">আপনার সফলতার যাত্রায় আমরা আপনাকে স্বাগত জানাই। নিচে আপনার কোর্সের ওয়েলকাম ভিডিও এবং প্রয়োজনীয় রিসোর্স দেওয়া হলো।</p>
+        </section>
+
+        <!-- Cinema Frame Welcome Video -->
+        <section class="reveal-3d">
+            <div class="text-center mb-3.5">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-purple-400 text-purple-adapt mb-1">— WELCOME BRIEFING</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold t-text font-bangla">আপনার জন্য একটি বিশেষ বার্তা</h2>
+            </div>
+            <div class="studio-card published-card-glow rounded-3xl p-2.5 sm:p-3.5">
+                <div class="aspect-w-16 rounded-2xl bg-black border border-white/10 overflow-hidden shadow-2xl">
+                    <div id="course-video-player"></div>
+                </div>
             </div>
         </section>
 
-        <!-- Download Section -->
-        <section>
-            <h2 class="text-3xl font-bold text-green-400 mb-6 text-center font-bangla">প্রয়োজনীয় রিসোর্স ডাউনলোড</h2>
-            <div class="max-w-2xl mx-auto bg-black rounded-xl p-8 shadow-lg shadow-green-500/20 text-center border-2 border-green-800">
-                <p class="text-lg text-gray-300 mb-6 font-bangla">
-                    এই ফোল্ডারের ভেতর কোর্সটি করার জন্য প্রয়োজনীয় সফটওয়্যার এবং গাইডলাইন দেওয়া আছে।
-                </p>
-                <!-- UPDATED Download Button with glow -->
-                <a href="https://mega.nz/folder/JkB02TxJ#OUrODtpqeC7tUQhVBpgUWQ" target="_blank" class="inline-flex items-center justify-center bg-green-600 text-white font-bold text-xl py-4 px-8 rounded-lg hover:bg-green-700 transition-all duration-300 transform hover:scale-105 glowing-green-btn-light">
-                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+        <!-- Bento Download Card + Support Dock -->
+        <div class="grid md:grid-cols-12 gap-5 items-stretch">
+            <section class="md:col-span-7 studio-card shobdo-card-glow rounded-3xl p-6 sm:p-7 flex flex-col justify-between reveal-left">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 border border-emerald-400/45 text-emerald-400 text-green-glow mb-3">
+                        <i class="fas fa-folder-open"></i> MEGA.NZ COURSE VAULT
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-400 text-green-glow font-bangla mb-2">প্রয়োজনীয় রিসোর্স ডাউনলোড</h2>
+                    <p class="text-sm sm:text-base t-soft font-bangla leading-relaxed mb-6">
+                        এই ফোল্ডারের ভেতর কোর্সটি করার জন্য প্রয়োজনীয় সফটওয়্যার এবং গাইডলাইন দেওয়া আছে।
+                    </p>
+                </div>
+                <a href="https://mega.nz/folder/JkB02TxJ#OUrODtpqeC7tUQhVBpgUWQ" target="_blank" class="glowing-green-btn inline-flex items-center justify-center font-extrabold text-base sm:text-lg py-3.5 px-7 rounded-2xl w-full sm:w-auto" rel="noopener noreferrer">
+                    <svg class="w-5 h-5 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                     ডাউনলোড করুন (Course Folder)
                 </a>
-            </div>
-        </section>
-        
-        <!-- Support Section -->
-        <section class="mt-16 text-center text-gray-400 font-bangla">
-             <p>ডাউনলোড বা ভিডিও দেখতে কোনো সমস্যা হলে আমাদের <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" class="text-cyan-400 hover:underline">ফেসবুক পেজে</a>, <a href="https://wa.me/message/K4UWIP55B2XGP1" target="_blank" class="text-green-400 hover:underline">হোয়াটসঅ্যাপে</a>, অথবা <a href="https://t.me/tasints" target="_blank" class="text-sky-400 hover:underline">টেলিগ্রামে</a> যোগাযোগ করুন।</p>
-        </section>
+            </section>
 
+            <section class="md:col-span-5 studio-card rounded-3xl p-6 flex flex-col justify-between reveal-right">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— MEMBER SUPPORT</p>
+                    <h3 class="text-lg font-extrabold t-text font-bangla mb-2">সাহায্য প্রয়োজন?</h3>
+                    <p class="t-soft font-bangla text-xs sm:text-sm leading-relaxed mb-4">
+                        ডাউনলোড বা ভিডিও দেখতে কোনো সমস্যা হলে আমাদের <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" class="brand-cyan hover:underline font-semibold" rel="noopener noreferrer">ফেসবুক পেজে</a>, <a href="https://wa.me/message/K4UWIP55B2XGP1" target="_blank" class="text-emerald-400 text-green-glow hover:underline font-semibold" rel="noopener noreferrer">হোয়াটসঅ্যাপে</a>, অথবা <a href="https://t.me/tasints" target="_blank" class="text-sky-400 hover:underline font-semibold" rel="noopener noreferrer">টেলিগ্রামে</a> যোগাযোগ করুন।
+                    </p>
+                </div>
+                <div class="grid gap-2">
+                    <a href="https://wa.me/message/K4UWIP55B2XGP1" target="_blank" class="glowing-green-btn text-center py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold" rel="noopener noreferrer"><i class="fab fa-whatsapp mr-1.5"></i> WhatsApp সাপোর্ট</a>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://t.me/tasints" target="_blank" class="glowing-cyan-btn text-center py-2 px-3 rounded-xl text-xs font-bold" rel="noopener noreferrer"><i class="fab fa-telegram-plane mr-1"></i> Telegram</a>
+                        <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" class="bg-blue-700 hover:bg-blue-600 text-white text-center py-2 px-3 rounded-xl text-xs font-bold transition" rel="noopener noreferrer"><i class="fab fa-facebook mr-1"></i> Facebook</a>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-black border-t border-cyan-500/30 py-8 mt-16">
-        <div class="container mx-auto text-center text-gray-400">
-             <p>&copy; 2025 TECH SEEKER ACADEMY. All Rights Reserved.</p>
-        </div>
+    <footer class="border-t t-divider py-6 text-center text-xs t-muted" style="background: var(--footer-bg);">
+        <p class="font-display font-bold">&copy; 2026 <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ACADEMY</span>. All Rights Reserved.</p>
     </footer>
 
-    <!-- YouTube IFrame API Script -->
+    <script src="../site-data.js"></script>
+    <script src="../tsa-core.js"></script>
     <script src="https://www.youtube.com/iframe_api"></script>
-    
-    <!-- NEW: JavaScript for Custom YouTube Player -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            let coursePlayer;
-            const videoId = 's1wW81DqfOQ'; // Your unlisted YouTube video ID goes here
-            
-            // This function creates the player after the API script downloads.
-            window.onYouTubeIframeAPIReady = function() {
-                coursePlayer = new YT.Player('course-video-player', {
-                    height: '100%',
-                    width: '100%',
-                    videoId: videoId,
-                    playerVars: {
-                        'autoplay': 1,
-                        'mute': 1, // Start muted to allow autoplay
-                        'controls': 1, // <-- CHANGED FROM 0 TO 1 TO SHOW CONTROLS
-                        'rel': 0,
-                        'showinfo': 0,
-                        'loop': 1,
-                        'playlist': videoId // Important for looping a single video
-                    },
-                    events: {
-                        'onReady': onPlayerReady
-                    }
+            const videoId = 's1wW81DqfOQ';
+            let inited = false;
+            const initPlayer = function() {
+                if (inited || typeof YT === 'undefined' || !YT.Player) return;
+                inited = true;
+                new YT.Player('course-video-player', {
+                    height: '100%', width: '100%', videoId: videoId,
+                    playerVars: { autoplay: 1, mute: 1, controls: 1, rel: 0, showinfo: 0, loop: 1, playlist: videoId },
+                    events: { onReady: (e) => e.target.playVideo() }
                 });
-            }
-
-            // The API will call this function when the video player is ready.
-            function onPlayerReady(event) {
-                event.target.playVideo(); // Ensure it plays
-            }
+            };
+            window.onYouTubeIframeAPIReady = initPlayer;
+            if (window.YT && window.YT.Player) initPlayer();
+            TSA.initEffects();
         });
     </script>
-
 </body>
 </html>
-

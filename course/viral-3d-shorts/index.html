@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Tech Seeker Academy | AI Automation Course</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../tsa-theme.css">
+    <style>
+        .highlight-glow { animation: glowing-text 2s infinite ease-in-out; }
+        @keyframes glowing-text { 0% { text-shadow: 0 0 5px rgba(74, 222, 128, 0.4); } 50% { text-shadow: 0 0 15px rgba(74, 222, 128, 1), 0 0 25px rgba(74, 222, 128, 0.8); } 100% { text-shadow: 0 0 5px rgba(74, 222, 128, 0.4); } }
+        [data-theme="light"] .highlight-glow { animation: none; color: #15803D; }
+        [data-theme="light"] .warn-box { background: #FEF3C7 !important; border-color: #D97706 !important; color: #92400E !important; }
+    </style>
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1128526625555144');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1128526625555144&ev=PageView&noscript=1"
+    /></noscript>
+    <script>
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('tsa_theme') === 'light' ? 'light' : 'dark'); } catch (e) {}
+    </script>
+</head>
+<body class="min-h-screen flex flex-col">
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <div class="studio-backdrop" aria-hidden="true"></div>
+    <div class="studio-wave-texture" aria-hidden="true"></div>
+    <canvas id="combinedCanvas"></canvas>
+
+    <!-- Sticky Glass Header -->
+    <header class="nav-bar sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+            <a href="../../index.html" class="inline-flex items-center gap-1.5 text-sm t-soft hover:text-cyan-400 transition font-bold shrink-0">
+                <span>←</span><span class="hidden sm:inline">হোমপেজে ফিরুন</span>
+            </a>
+            <a href="../../index.html" class="brand-logo-text font-display font-extrabold tracking-wide text-[14px] sm:text-xl whitespace-nowrap truncate header-title">
+                <span class="letter brand-orange" style="--i:0">T</span><span class="letter brand-orange" style="--i:1">E</span><span class="letter brand-orange" style="--i:2">C</span><span class="letter brand-orange" style="--i:3">H</span>
+                <span class="mx-0.5"></span>
+                <span class="letter brand-white" style="--i:4">S</span><span class="letter brand-white" style="--i:5">E</span><span class="letter brand-white" style="--i:6">E</span><span class="letter brand-white" style="--i:7">K</span><span class="letter brand-white" style="--i:8">E</span><span class="letter brand-white" style="--i:9">R</span>
+                <span class="mx-0.5"></span>
+                <span class="text-spark"><span class="letter brand-cyan" style="--i:10">A</span><span class="letter brand-cyan" style="--i:11">C</span><span class="letter brand-cyan" style="--i:12">A</span><span class="letter brand-cyan" style="--i:13">D</span><span class="letter brand-cyan" style="--i:14">E</span><span class="letter brand-cyan" style="--i:15">M</span><span class="letter brand-cyan" style="--i:16">Y</span></span>
+            </a>
+            <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5">
+                <span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Dark</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-14 flex-grow w-full space-y-8">
+
+        <!-- Cinematic Product Hero -->
+        <section class="studio-card published-card-glow rounded-3xl p-5 sm:p-8 reveal-3d">
+            <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-6 lg:gap-9 items-center">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-cyan-500/15 border border-cyan-400/45 brand-cyan">কোর্স নং: TSA-01</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-rose-600 to-orange-500 text-white shadow">🔥 ৮০% ছাড়</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold t-text uppercase leading-tight mb-3">
+                        Viral 3D Shorts <span class="brand-cyan">AI Automation Mastery</span>- Dominate USA Market
+                    </h1>
+                    <div class="flex flex-wrap items-baseline gap-3 mb-4">
+                        <span class="font-display text-4xl sm:text-5xl font-extrabold text-emerald-400 text-green-glow">1000৳</span>
+                        <span class="text-xl text-rose-500 line-through font-bold">5000৳</span>
+                        <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-500/15 border border-emerald-400/45 text-emerald-400 text-green-glow">Save 4000৳</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5 mb-5">
+                        <div class="t-subbox rounded-xl p-2.5 text-center">
+                            <p class="font-display text-sm sm:text-base font-extrabold text-purple-400 text-purple-adapt">৬ ঘন্টা</p>
+                            <p class="text-[10px] t-muted">প্রি-রেকর্ডেড</p>
+                        </div>
+                        <div class="t-subbox rounded-xl p-2.5 text-center">
+                            <p class="font-display text-sm sm:text-base font-extrabold brand-cyan">লাইফটাইম</p>
+                            <p class="text-[10px] t-muted">অ্যাক্সেস</p>
+                        </div>
+                        <div class="t-subbox rounded-xl p-2.5 text-center">
+                            <p class="font-display text-sm sm:text-base font-extrabold brand-orange">A to Z</p>
+                            <p class="text-[10px] t-muted">USA মেথড</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <a href="#paymentPanel" class="glowing-green-btn px-6 py-3 rounded-xl font-extrabold text-sm font-bangla">💳 এখনই ভর্তি হন (1000৳)</a>
+                        <a href="#demos" class="btn-outline-adapt px-5 py-3 rounded-xl font-bold text-sm font-bangla">▶ ডেমো ভিডিও দেখুন</a>
+                    </div>
+                </div>
+                <div class="relative rounded-2xl overflow-hidden border-2 border-purple-400/45 bg-black shadow-2xl">
+                    <img src="../../3d-animation-course.png" alt="Viral 3D Shorts AI Automation Mastery" class="w-full aspect-video object-cover" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Bento Layout + Sticky Fintech Checkout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- Left Column: 7 Bento Strategy Cards + 9:16 Phone Demos -->
+            <div class="lg:col-span-7 space-y-8">
+
+                <!-- 7 Numbered Strategy Bento Cards -->
+                <section class="reveal-left">
+                    <div class="mb-4">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— CURRICULUM &amp; ROADMAP</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold t-text font-bangla uppercase">কোর্সের সম্পূর্ণ স্ট্র্যাটেজি:</h2>
+                    </div>
+                    <div class="grid sm:grid-cols-2 gap-3.5 font-bangla">
+                        <article class="bento-tile">
+                            <div class="flex items-start gap-3">
+                                <span class="step-num-badge">01</span>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-bold brand-cyan mb-1.5 leading-snug">ধাপ ১: ভাইরাল একটি চ্যানেল এর ভিডিওর গোপন কৌশল</h3>
+                                    <p class="text-xs sm:text-sm t-soft leading-relaxed">টপ একটি চ্যানেল এর ভাইরাল ভিডিও এর সেম কপি বানাতে পাড়বেন, যা বানাতে সবার হাজার ডলার লাগে ,প্রুভেন মেথড, তাই মানুষ দেখতে বাধ্য হবে, সেই গোপন কৌশলগুলো এখানে শেখানো হবে।</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="bento-tile">
+                            <div class="flex items-start gap-3">
+                                <span class="step-num-badge">02</span>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-bold brand-cyan mb-1.5 leading-snug">ধাপ ২: AI দিয়ে প্রফেশনাল স্ক্রিপ্ট,প্রম্পট,অডিও,ভিডিও-ফেসলেস কন্টেন্ট</h3>
+                                    <p class="text-xs sm:text-sm t-soft leading-relaxed">আমাদের শেখানো পদ্ধতিতে AI ব্যবহার করে আপনি এমন সব ভিডিও তৈরি করতে পারবেন যা USA থেকে মিলিয়নে ভিউস আসে । প্রতি ভিডিওতে তারা ২লাখ টাকা কামায়, তাও শর্টস এ ।</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="bento-tile">
+                            <div class="flex items-start gap-3">
+                                <span class="step-num-badge">03</span>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-bold brand-cyan mb-1.5 leading-snug">ধাপ ৩: বিনামূল্যে 3D FACT SHORTS VIDEO তৈরি</h3>
+                                    <p class="text-xs sm:text-sm t-soft leading-relaxed">বিনামূল্যে একাধিক AI টুল ব্যবহার করে কীভাবে প্রফেশনাল মানের AI 3D FACT অ্যানিমেশন ভিডিও বানানো যায়, তার সম্পূর্ণ প্রক্রিয়া দেখানো হবে। আই স্ক্রিপ্ট,প্রম্পট,অডিও,ভিডিও,এডিটিং , ইত্যাদি ।</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="bento-tile">
+                            <div class="flex items-start gap-3">
+                                <span class="step-num-badge">04</span>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-bold brand-cyan mb-1.5 leading-snug">ধাপ ৪: আকর্ষণীয় ফ্রি ভয়েসওভার- এ আই ভিডিও ও সাউন্ড ডিজাইন</h3>
+                                    <p class="text-xs sm:text-sm t-soft leading-relaxed">আপনার ভিডিওকে আরও আকর্ষণীয় করে তোলার জন্য প্রফেশনাল ভয়েসওভার , এ আই ভিডিও এবং সাউন্ড ডিজাইনের জন্য থাকবে স্পেশাল প্রম্পট অ্যাপ ,যা শুধু এই কোর্সের জন্যই বানানো হয়েছে, ফ্রিতেই আপনি শুধু কপিপেস্ট করবেন, আর কাজ করবেন, সব করবে এ আই ।</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="bento-tile">
+                            <div class="flex items-start gap-3">
+                                <span class="step-num-badge">05</span>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-bold brand-cyan mb-1.5 leading-snug">ধাপ ৫: ভিডিওকে ইউনিক ও মনিটাইজেশন-ফ্রেন্ডলি করা</h3>
+                                    <p class="text-xs sm:text-sm t-soft leading-relaxed">বিশেষ প্রম্পট কৌশলের মাধ্যমে আপনার ভিডিওকে কপি বা রি-ইউজড কনটেন্টের সমস্যা থেকে মুক্ত রাখার পদ্ধতি দেখানো হবে।</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="bento-tile">
+                            <div class="flex items-start gap-3">
+                                <span class="step-num-badge">06</span>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-bold brand-cyan mb-1.5 leading-snug">ধাপ ৬: US দর্শকের জন্য চ্যানেল অপটিমাইজেশন</h3>
+                                    <p class="text-xs sm:text-sm t-soft leading-relaxed">কীভাবে আপনার চ্যানেলকে US দর্শকের জন্য SEO করে র‍্যাঙ্ক করাবেন, তার সম্পূর্ণ গাইডলাইন দেওয়া হবে। ৩০ দিনে ১০০০ সাবস্ক্রাইবার হয়ে যাবে ইজিলি ।</p>
+                                </div>
+                            </div>
+                        </article>
+                        <article class="bento-tile sm:col-span-2 border-cyan-400/35">
+                            <div class="flex items-start gap-3">
+                                <span class="step-num-badge">07</span>
+                                <div>
+                                    <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5 leading-snug">ধাপ ৭: প্রমাণিত কন্টেন্ট স্ট্র্যাটেজি ও সফলতা</h3>
+                                    <p class="text-xs sm:text-sm t-soft leading-relaxed">মাত্র 6-12 মাসে আপনার চ্যানেলকে সফল করার জন্য একটি প্রমাণিত কন্টেন্ট আপলোড করার প্ল্যান শেয়ার করা হবে, যাতে আপনি $১০০০ ডলারের ইনকাম জেনারেট করতে পারেন।</p>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 9:16 Vertical Phone Frame Shorts Demos -->
+                <section id="demos" class="studio-card published-card-glow rounded-2xl p-5 sm:p-6 reveal-3d">
+                    <div class="text-center mb-5">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— LIVE SHORTS PREVIEW</p>
+                        <h2 class="text-xl sm:text-2xl font-extrabold t-text font-bangla uppercase">কোর্স ডেমো ভিডিও (Live Preview)</h2>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-xl mx-auto">
+                        <div>
+                            <div class="phone-frame">
+                                <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/CN1DFEUu-EY?autoplay=1&mute=1&loop=1&playlist=CN1DFEUu-EY&controls=1&rel=0"
+                                    title="Course Demo Video 1"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen></iframe>
+                            </div>
+                            <p class="text-center t-text mt-3 font-bangla text-sm font-bold">ভাইরাল শর্টস মেকিং</p>
+                        </div>
+                        <div>
+                            <div class="phone-frame">
+                                <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/BRCUMtOjwXg?autoplay=1&mute=1&loop=1&playlist=BRCUMtOjwXg&controls=1&rel=0"
+                                    title="Course Demo Video 2"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen></iframe>
+                            </div>
+                            <p class="text-center t-text mt-3 font-bangla text-sm font-bold">3D এনিমেশন প্রিভিউ</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Sticky 3-Step Fintech Checkout -->
+            <div class="lg:col-span-5 sticky-checkout-col">
+                <div id="paymentPanel" class="studio-card uaa-card-glow rounded-3xl p-5 sm:p-7 reveal-right">
+                    <div class="flex items-center justify-between gap-3 border-b t-divider pb-4 mb-5">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider brand-cyan">SECURE MANUAL CHECKOUT</p>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-400 text-green-glow font-bangla">পেমেন্ট করার নিয়মাবলী</h2>
+                        </div>
+                        <span class="px-3 py-1 rounded-xl t-subbox font-display text-lg font-extrabold text-emerald-400 text-green-glow shrink-0">1000৳</span>
+                    </div>
+
+                    <div class="space-y-5 t-soft font-bangla text-sm">
+                        <p>জয়েনিং ফি <strong class="text-emerald-400 text-green-glow">1000 টাকা</strong> নিচের নিয়মে Send Money করতে হবে।</p>
+
+                        <!-- Step 1 -->
+                        <div class="t-subbox p-4 rounded-2xl text-center border-cyan-500/35">
+                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider brand-orange mb-1">ধাপ ১ • Send Money</span>
+                            <p class="text-xs sm:text-sm font-medium t-muted">Bkash/Rocket/Nagod Number:</p>
+                            <div class="flex flex-wrap items-center justify-center gap-3 my-2">
+                                <p id="paymentNumber" class="font-display text-2xl sm:text-3xl font-extrabold brand-cyan tracking-widest">01774108214</p>
+                                <button id="copyBtn" type="button" class="bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-bold py-1.5 px-4 rounded-lg transition-all duration-300">Copy</button>
+                            </div>
+                            <p class="text-xs sm:text-sm">(Payment Method: <span class="text-green-400 font-bold highlight-glow">Send Money</span> - Personal)</p>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div>
+                            <h3 class="text-base font-bold brand-cyan mb-2">ধাপ ২: আপনার তথ্য পূরণ করুন:</h3>
+                            <div id="messageTemplate" class="t-subbox p-4 rounded-2xl space-y-3">
+                                <p class="text-xs font-bold"><span class="t-muted">COURSE NO:</span> <span class="brand-orange">TSA-01</span></p>
+                                <div>
+                                    <label for="userName" class="t-muted text-xs font-bold mb-1 block">YOUR NAME:</label>
+                                    <input type="text" id="userName" name="userName" placeholder="আপনার সম্পূর্ণ নাম লিখুন" class="t-input text-sm rounded-xl block w-full p-2.5">
+                                </div>
+                                <div>
+                                    <label for="userEmail" class="t-muted text-xs font-bold mb-1 block">YOUR E-mail:</label>
+                                    <input type="email" id="userEmail" name="userEmail" placeholder="আপনার ইমেইল অ্যাড্রেস" class="t-input text-sm rounded-xl block w-full p-2.5">
+                                </div>
+                                <div>
+                                    <label for="userMobile" class="t-muted text-xs font-bold mb-1 block">YOUR Mobile No:</label>
+                                    <input type="tel" id="userMobile" name="userMobile" placeholder="আপনার ফোন নম্বর" class="t-input text-sm rounded-xl block w-full p-2.5">
+                                </div>
+                                <button id="copyMessageBtn" type="button" class="w-full mt-1 bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2.5 px-4 rounded-xl transition-all duration-300">তথ্য কপি করুন</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div>
+                            <h3 class="text-base font-bold brand-cyan mb-2">ধাপ ৩: টাকা পাঠানোর পর করণীয়:</h3>
+                            <ul class="list-disc list-inside space-y-1.5 t-soft text-xs sm:text-sm mb-3.5">
+                                <li>টাকা পাঠানো সফল হলে, পেমেন্টের একটি স্পষ্ট <strong class="text-yellow-400 text-amber-adapt">স্ক্রিনশট</strong> নিন।</li>
+                                <li>নিচের বক্স থেকে আপনার নাম, ইমেইল ও ফোন নম্বর পূরণ করে <strong class="text-yellow-400 text-amber-adapt">"তথ্য কপি করুন"</strong> বাটনে ক্লিক করুন।</li>
+                                <li>সবশেষে, কপি করা তথ্য এবং পেমেন্টের স্ক্রিনশটটি একসাথে নিচের যেকোনো একটি মাধ্যমে পাঠিয়ে দিন।</li>
+                            </ul>
+                            <div class="grid gap-2.5">
+                                <a href="https://wa.me/message/K4UWIP55B2XGP1" target="_blank" class="text-center glowing-green-btn text-white font-bold py-2.5 px-5 rounded-xl text-sm" rel="noopener noreferrer">হোয়াটসঅ্যাপে মেসেজ দিন</a>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <a href="https://t.me/tasints" target="_blank" class="text-center glowing-cyan-btn text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm" rel="noopener noreferrer">টেলিগ্রামে মেসেজ দিন</a>
+                                    <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" class="text-center bg-blue-600 text-white font-bold py-2.5 px-3 rounded-xl hover:bg-blue-700 transition text-xs sm:text-sm" rel="noopener noreferrer">ফেসবুক পেজে মেসেজ দিন</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="warn-box bg-yellow-900/30 border border-yellow-500/50 text-yellow-300 p-4 rounded-xl text-xs sm:text-sm space-y-1.5">
+                            <p class="font-semibold">আপনার পেমেন্ট যাচাই করার পর আপনাকে কোর্সের লিংক পাঠিয়ে দেওয়া হবে।</p>
+                            <p class="text-xs leading-relaxed">⚠️ কোর্সে দেখানো থার্ড-পার্টি AI টুল/প্ল্যাটফর্মের ফ্রি লিমিট বা পলিসি পরিবর্তন আমাদের নিয়ন্ত্রণের বাইরে। <strong class="underline">এটি একটি নন-রিফান্ডেবল ডিজিটাল কোর্স</strong>—পেমেন্ট করার আগে <a href="../../terms/" target="_blank" rel="noopener" class="brand-cyan underline font-bold">Terms &amp; Service</a> পড়ে জেনে বুঝে তারপর পেমেন্ট করুন।</p>
+                            <p class="text-center pt-1 text-base font-bold">ধন্যবাদ!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t t-divider py-8 mt-4" style="background: var(--footer-bg);">
+        <div class="max-w-7xl mx-auto px-4 text-center t-muted">
+            <p class="font-bangla text-base t-soft font-semibold mb-3">আমাদের সাথে যুক্ত হন</p>
+            <div class="flex justify-center items-start space-x-5 mb-4">
+                <a href="https://www.whatsapp.com/channel/0029VbB1wvIB4hdaHwPZg224" target="_blank" class="flex flex-col items-center transition-transform hover:scale-110" aria-label="WhatsApp" rel="noopener noreferrer"><img src="../../whatsapp.png" alt="WhatsApp" class="w-8 h-8"><span class="text-[11px] mt-1">WhatsApp</span></a>
+                <a href="https://shorturl.at/RqzYI" target="_blank" class="flex flex-col items-center transition-transform hover:scale-110" aria-label="Facebook" rel="noopener noreferrer"><img src="../../facebook.png" alt="Facebook" class="w-8 h-8"><span class="text-[11px] mt-1">Facebook</span></a>
+                <a href="https://t.me/techseekertasin" target="_blank" class="flex flex-col items-center transition-transform hover:scale-110" aria-label="Telegram" rel="noopener noreferrer"><img src="../../telegram.png" alt="Telegram" class="w-8 h-8"><span class="text-[11px] mt-1">Telegram</span></a>
+                <a href="https://www.youtube.com/@techseeker-tasin" target="_blank" class="flex flex-col items-center transition-transform hover:scale-110" aria-label="YouTube" rel="noopener noreferrer"><img src="../../youtube.png" alt="YouTube" class="w-8 h-8"><span class="text-[11px] mt-1">YouTube</span></a>
+            </div>
+            <p class="font-display text-sm font-extrabold">&copy; 2026 <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ACADEMY</span>. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../../site-data.js"></script>
+    <script src="../../tsa-core.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const copyBtn = document.getElementById('copyBtn');
+            const paymentNumber = document.getElementById('paymentNumber');
+
+            copyBtn.addEventListener('click', () => {
+                const numberToCopy = paymentNumber.innerText;
+                TSA.copyText(numberToCopy, '✓ নম্বর কপি হয়েছে!').then(() => {
+                    copyBtn.innerText = 'Copied!';
+                    copyBtn.classList.remove('bg-cyan-600', 'hover:bg-cyan-700');
+                    copyBtn.classList.add('bg-green-500');
+                    setTimeout(() => {
+                        copyBtn.innerText = 'Copy';
+                        copyBtn.classList.remove('bg-green-500');
+                        copyBtn.classList.add('bg-cyan-600', 'hover:bg-cyan-700');
+                    }, 2000);
+                });
+            });
+            const copyMessageBtn = document.getElementById('copyMessageBtn');
+            copyMessageBtn.addEventListener('click', () => {
+                const userName = document.getElementById('userName').value;
+                const userEmail = document.getElementById('userEmail').value;
+                const userMobile = document.getElementById('userMobile').value;
+
+                if (!userName || !userEmail || !userMobile) {
+                    copyMessageBtn.innerText = 'সব তথ্য পূরণ করুন!';
+                    copyMessageBtn.classList.remove('bg-cyan-600', 'hover:bg-cyan-700');
+                    copyMessageBtn.classList.add('bg-red-600');
+                    setTimeout(() => {
+                        copyMessageBtn.innerText = 'তথ্য কপি করুন';
+                        copyMessageBtn.classList.remove('bg-red-600');
+                        copyMessageBtn.classList.add('bg-cyan-600', 'hover:bg-cyan-700');
+                    }, 3000);
+                    return;
+                }
+                const messageToCopy = `COURSE NO: TSA-01\nYOUR NAME: ${userName}\nYOUR E-mail: ${userEmail}\nYOUR Mobile No: ${userMobile}`;
+                TSA.copyText(messageToCopy, '✓ তথ্য কপি হয়েছে!').then(() => {
+                    copyMessageBtn.innerText = 'কপি করা হয়েছে!';
+                    copyMessageBtn.classList.remove('bg-cyan-600', 'hover:bg-cyan-700');
+                    copyMessageBtn.classList.add('bg-green-500');
+                    setTimeout(() => {
+                        copyMessageBtn.innerText = 'তথ্য কপি করুন';
+                        copyMessageBtn.classList.remove('bg-green-500');
+                        copyMessageBtn.classList.add('bg-cyan-600', 'hover:bg-cyan-700');
+                    }, 3000);
+                });
+            });
+            if (TSA.applyPageMaintenanceLock) TSA.applyPageMaintenanceLock('courses', 'viral-3d-shorts', '#paymentPanel');
+            TSA.initEffects();
+        });
+    </script>
+    <script>
+        const copyButton = document.getElementById('copyBtn');
+        const copyMessageButton = document.getElementById('copyMessageBtn');
+
+        function trackPurchase() {
+            console.log('Purchase Event Fired!');
+            fbq('track', 'Purchase', {value: 1000.00, currency: 'BDT'});
+        }
+
+        copyButton.addEventListener('click', trackPurchase);
+        copyMessageButton.addEventListener('click', trackPurchase);
+    </script>
+</body>
+</html>

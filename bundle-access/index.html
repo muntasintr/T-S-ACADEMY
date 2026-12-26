@@ -1,190 +1,134 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ultimate Bundle - Access Granted</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="../favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../tsa-theme.css">
+    <script>
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('tsa_theme') === 'light' ? 'light' : 'dark'); } catch (e) {}
+    </script>
     <style>
-        body { 
-            font-family: 'Hind Siliguri', sans-serif; 
-            background-color: #000; 
-            color: white; 
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .contact-icon { width: 20px; height: 20px; }
-
-        /* Content Container */
-        .content-container {
-            max-width: 1200px;
-            margin-left: auto;
-            margin-right: auto;
-            padding: 2rem 1rem;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 3rem;
-        }
-
-        /* Card Styles */
-        .app-card {
-            background-color: rgba(17, 24, 39, 0.8);
-            border-radius: 1rem;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-        .app-card:hover {
-            transform: translateY(-5px);
-        }
-
-        /* Specific Theme Colors based on Index page logic */
-        /* Main App - Cyan */
-        .card-cyan { border: 2px solid #06b6d4; box-shadow: 0 0 15px rgba(6, 182, 212, 0.2); }
-        .card-cyan:hover { box-shadow: 0 0 30px rgba(6, 182, 212, 0.4); }
-        
-        /* Voice App - Orange */
-        .card-orange { border: 2px solid #f97316; box-shadow: 0 0 15px rgba(249, 115, 22, 0.2); }
-        .card-orange:hover { box-shadow: 0 0 30px rgba(249, 115, 22, 0.4); }
-
-        /* Image App - Green */
-        .card-green { border: 2px solid #22c55e; box-shadow: 0 0 15px rgba(34, 197, 94, 0.2); }
-        .card-green:hover { box-shadow: 0 0 30px rgba(34, 197, 94, 0.4); }
-
-        /* Info Cards */
-        .info-card {
-            background-color: rgba(17, 24, 39, 0.8);
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            backdrop-filter: blur(5px);
-        }
-        .warning-card {
-            border: 2px solid rgba(239, 68, 68, 0.7);
-            background-color: rgba(185, 28, 28, 0.2);
-        }
-        .instruction-card {
-            border: 2px solid rgba(45, 212, 191, 0.7);
-            background-color: rgba(45, 212, 191, 0.15);
-        }
-        
-        .instruction-card ul li { font-size: 1rem; }
-        .instruction-card ul li p { font-size: 1rem; margin-top: 0.25rem; padding-left: 0; }
+        [data-theme="light"] .warn-panel { background: #FEE2E2 !important; border-color: #DC2626 !important; color: #7F1D1D !important; }
+        [data-theme="light"] .warn-panel h3 { color: #991B1B !important; }
+        [data-theme="light"] .inst-panel { background: #F0FDFA !important; border-color: #0D9488 !important; color: #134E4A !important; }
+        [data-theme="light"] .inst-panel h3 { color: #0F766E !important; }
     </style>
 </head>
-<body class="bg-black">
-    <div class="content-container">
+<body class="min-h-screen flex flex-col">
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <div class="studio-backdrop" aria-hidden="true"></div>
+    <div class="studio-wave-texture" aria-hidden="true"></div>
+    <canvas id="combinedCanvas"></canvas>
 
-        <!-- Header -->
-        <header class="text-center flex flex-col items-center justify-center">
-            <!-- Added Tick Icon -->
-            <div class="inline-block p-3 rounded-full bg-green-900/30 border border-green-500 mb-4 animate-bounce">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                </svg>
+    <!-- Sticky Glass Header -->
+    <header class="nav-bar sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+            <a href="../index.html" class="inline-flex items-center gap-1.5 text-sm t-soft hover:text-cyan-400 transition font-bold shrink-0">← <span class="hidden sm:inline">হোমপেজ</span></a>
+            <a href="../index.html" class="brand-logo-text font-display font-extrabold tracking-wide text-[14px] sm:text-xl whitespace-nowrap truncate header-title">
+                <span class="letter brand-orange" style="--i:0">T</span><span class="letter brand-orange" style="--i:1">E</span><span class="letter brand-orange" style="--i:2">C</span><span class="letter brand-orange" style="--i:3">H</span>
+                <span class="mx-0.5"></span>
+                <span class="letter brand-white" style="--i:4">S</span><span class="letter brand-white" style="--i:5">E</span><span class="letter brand-white" style="--i:6">E</span><span class="letter brand-white" style="--i:7">K</span><span class="letter brand-white" style="--i:8">E</span><span class="letter brand-white" style="--i:9">R</span>
+                <span class="mx-0.5"></span>
+                <span class="text-spark"><span class="letter brand-cyan" style="--i:10">A</span><span class="letter brand-cyan" style="--i:11">C</span><span class="letter brand-cyan" style="--i:12">A</span><span class="letter brand-cyan" style="--i:13">D</span><span class="letter brand-cyan" style="--i:14">E</span><span class="letter brand-cyan" style="--i:15">M</span><span class="letter brand-cyan" style="--i:16">Y</span></span>
+            </a>
+            <button id="themeToggleBtn" type="button" class="theme-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5"><span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Dark</span></button>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-14 flex-grow w-full space-y-7">
+
+        <!-- VIP Unlock Hero -->
+        <section class="vip-banner rounded-3xl p-6 sm:p-9 text-center reveal-3d">
+            <div class="inline-flex p-3 rounded-full bg-emerald-500/20 border border-emerald-400/60 mb-3 animate-bounce">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
             </div>
-            <h1 class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-green-400 to-orange-400 mb-4 animate-pulse">
+            <h1 class="font-display text-2xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-green-400 to-orange-400 mb-2">
                 অভিনন্দন! আপনার অ্যাক্সেস আনলক হয়েছে
             </h1>
-            <p class="text-gray-300 text-xl">নিচে আপনার কেনা প্যাকেজের ৩টি অ্যাপের লিংক দেওয়া হলো।</p>
-        </header>
+            <p class="t-soft text-sm sm:text-lg font-bangla">নিচে আপনার কেনা বান্ডেল প্যাকেজের ২টি অ্যাপের লিংক দেওয়া হলো।</p>
+        </section>
 
-        <!-- Apps Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <!-- Main Automationer (Cyan Theme) -->
-            <div class="app-card card-cyan group">
-                <div class="mb-4">
-                    <h2 class="text-2xl font-bold text-cyan-400 mb-2">Main Automationer</h2>
-                    <p class="text-gray-400 text-sm h-12">Ultimate AI Automationer কন্ট্রোল প্যানেল (ভিডিও, স্ক্রিপ্ট সবকিছুর জন্য)</p>
-                </div>
-                <a href="https://ai.studio/apps/drive/1AgdYFaIn2ool83yQF4R_mhcndZDx3opB?fullscreenApplet=true" target="_blank" class="mt-auto block w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-3 px-4 rounded-lg text-center transition-all transform group-hover:scale-105">
-                    অ্যাপ চালু করুন 🚀
-                </a>
+        <!-- 2 Glowing App Launch Cards (UAA + Voice & Script Studio) -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="studio-card uaa-card-glow tilt-card rounded-3xl p-6 flex flex-col reveal-left">
+                <span class="w-12 h-12 rounded-2xl num-badge-glow flex items-center justify-center text-xl mb-4">🚀</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider brand-cyan mb-1">APP 01 • CONTROL PANEL</span>
+                <h2 class="text-xl font-extrabold brand-cyan mb-2">Main Automationer</h2>
+                <p class="t-soft text-xs sm:text-sm leading-relaxed mb-6">Ultimate AI Automationer কন্ট্রোল প্যানেল (ভিডিও, স্ক্রিপ্ট সবকিছুর জন্য)</p>
+                <a data-app-link="mainAutomationer" href="https://ai.studio/apps/drive/1AgdYFaIn2ool83yQF4R_mhcndZDx3opB?fullscreenApplet=true" target="_blank" class="mt-auto glowing-cyan-btn block w-full font-extrabold py-3 px-4 rounded-xl text-center text-sm" rel="noopener noreferrer">অ্যাপ চালু করুন 🚀</a>
             </div>
+            <div class="studio-card voice-card-glow tilt-card rounded-3xl p-6 flex flex-col reveal-right">
+                <span class="w-12 h-12 rounded-2xl num-badge-glow flex items-center justify-center text-xl mb-4">🎙️</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider brand-orange mb-1">APP 02 • VOICE &amp; SCRIPT (৳৯৯৯ ফ্রি)</span>
+                <h2 class="text-xl font-extrabold brand-orange mb-2">Voice &amp; Script Studio</h2>
+                <p class="t-soft text-xs sm:text-sm leading-relaxed mb-6">স্ক্রিপ্ট জেনারেশন এবং হাই-কোয়ালিটি ভয়েসওভার স্টুডিও</p>
+                <a data-app-link="voiceScriptStudio" href="https://ai.studio/apps/drive/10TVK5uB-V3-wJVT6KPn3gCD9LXjYVEuj?fullscreenApplet=true" target="_blank" class="mt-auto glowing-orange-btn block w-full font-extrabold py-3 px-4 rounded-xl text-center text-sm" rel="noopener noreferrer">স্টুডিও চালু করুন 🎙️</a>
+            </div>
+        </section>
 
-            <!-- Voice & Script (Orange Theme) -->
-            <div class="app-card card-orange group">
-                <div class="mb-4">
-                    <h2 class="text-2xl font-bold text-orange-500 mb-2">Voice & Script Studio</h2>
-                    <p class="text-gray-400 text-sm h-12">স্ক্রিপ্ট জেনারেশন এবং হাই-কোয়ালিটি ভয়েসওভার স্টুডিও</p>
-                </div>
-                <a href="https://ai.studio/apps/7a2e7e63-990e-416c-bf5e-bad160f1a666?fullscreenApplet=true" target="_blank" class="mt-auto block w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-4 rounded-lg text-center transition-all transform group-hover:scale-105">
-                    স্টুডিও চালু করুন 🎙️
-                </a>
-            </div>
-
-            <!-- Unlimited Image (Green Theme) -->
-            <div class="app-card card-green group">
-                <div class="mb-4">
-                    <h2 class="text-2xl font-bold text-green-500 mb-2">Unlimited Image</h2>
-                    <p class="text-gray-400 text-sm h-12">আনলিমিটেড ইমেজ প্রম্পট এবং জেনারেশন টুল</p>
-                </div>
-                <a href="https://ai.studio/apps/drive/1_2WmcnZ1wDbIOxJUdeZ-kvJcPgD2ANa7?fullscreenApplet=true" target="_blank" class="mt-auto block w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg text-center transition-all transform group-hover:scale-105">
-                    টুল চালু করুন 🎨
-                </a>
-            </div>
-
-        </div>
-        
-        <!-- Warning and Instructions -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <!-- Warning -->
-            <div class="info-card warning-card text-left text-red-300">
-                <h3 class="font-bold text-xl text-red-100 mb-3">🚫 অত্যন্ত জরুরী সতর্কতা:</h3>
-                <p class="font-bangla leading-relaxed text-base">এই **লিংকগুলো শুধুমাত্র আপনার ব্যবহারের জন্য**। যদি এগুলো অন্য কারো সাথে শেয়ার করা হয় অথবা সিস্টেম বাইপাস করার চেষ্টা করা হয়, তাহলে **সিস্টেম স্বয়ংক্রিয়ভাবে আপনার অ্যাকাউন্ট লক করে দেবে**। একবার লক হয়ে গেলে, আপনাকে আর কোনো অ্যাক্সেস বা রিফান্ড দেওয়া হবে না এবং এই অ্যাপ গুগলের ফ্রি লিমিটের উপর নির্ভর করে ।</p>
-            </div>
-            
-            <!-- Instructions -->
-            <div class="info-card instruction-card text-left text-green-300">
-                <h3 class="font-bold text-xl text-teal-100 mb-3">গুরুত্বপূর্ণ নির্দেশনা (প্রতিটি অ্যাপের জন্য):</h3>
-                <ul class="list-disc list-inside ml-2 space-y-2 text-base">
-                    <li class="font-bangla">যেকোনো একটি অ্যাপ ওপেন করার পর প্রথমে আপনার **নাম** লিখুন।</li>
-                    <li class="font-bangla">এরপর আপনার **Gmail এড্রেস** লিখুন।
-                        <p class="text-base text-green-400 mt-1">
-                            *প্রতিটি অ্যাপের জন্য Gmail এড্রেস **আলাদা** হতে হবে এবং আলাদা ক্রম প্রোফাইল হলে ভাল হয় । (যেমন: karim@gmail.com, rahim@gmail.com)।
-                        </p>
+        <!-- Numbered 5-Step Activation Timeline + Security Notice -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-3d">
+            <div class="lg:col-span-7 inst-panel rounded-3xl p-6 border-2 border-teal-400/50 bg-teal-900/20 text-teal-100">
+                <h3 class="font-extrabold text-lg text-teal-200 mb-4 font-bangla">গুরুত্বপূর্ণ নির্দেশনা (প্রতিটি অ্যাপের জন্য):</h3>
+                <ol class="space-y-3 text-sm font-bangla">
+                    <li class="flex items-start gap-3">
+                        <span class="step-num-badge">01</span>
+                        <span class="pt-1">যেকোনো একটি অ্যাপ ওপেন করার পর প্রথমে আপনার <strong>নাম</strong> লিখুন।</span>
                     </li>
-                    <li class="font-bangla">এরপর আপনার **ফোন নাম্বার** দিন এবং **"Register"** বাটনে ক্লিক করুন।</li>
-                    <li class="font-bangla">রেজিস্টার সফল হলে নিচের বাটনে ক্লিক করে আমাকে একটি মেসেজ দিন। আপনাকে **অ্যাক্টিভেশন** দিয়ে দেওয়া হবে।</li>
-                    <li class="font-bangla">অ্যাক্টিভেশন পাওয়ার পর সেইম তথ্য দিয়ে **Login** করুন।</li>
-                </ul>
+                    <li class="flex items-start gap-3">
+                        <span class="step-num-badge">02</span>
+                        <div class="pt-1">
+                            <span>এরপর আপনার <strong>Gmail এড্রেস</strong> লিখুন।</span>
+                            <p class="text-xs sm:text-sm text-emerald-400 text-green-glow mt-1 font-semibold">*প্রতিটি অ্যাপের জন্য Gmail এড্রেস <strong>আলাদা</strong> হতে হবে এবং আলাদা ক্রম প্রোফাইল হলে ভাল হয় । (যেমন: karim@gmail.com, rahim@gmail.com)।</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="step-num-badge">03</span>
+                        <span class="pt-1">এরপর আপনার <strong>ফোন নাম্বার</strong> দিন এবং <strong>"Register"</strong> বাটনে ক্লিক করুন।</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="step-num-badge">04</span>
+                        <span class="pt-1">রেজিস্টার সফল হলে নিচের বাটনে ক্লিক করে আমাকে একটি মেসেজ দিন। আপনাকে <strong>অ্যাক্টিভেশন</strong> দিয়ে দেওয়া হবে।</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="step-num-badge">05</span>
+                        <span class="pt-1">অ্যাক্টিভেশন পাওয়ার পর সেইম তথ্য দিয়ে <strong>Login</strong> করুন।</span>
+                    </li>
+                </ol>
             </div>
-        </div>
 
-        <!-- Contact Section -->
-        <div class="text-center">
-            <p class="text-xl text-gray-400 mb-6">Need Help or Activation? Message Me:</p>
-            <div class="flex justify-center flex-wrap gap-6">
-                
-                <a href="https://wa.me/message/K4UWIP55B2XGP1" target="_blank" class="flex items-center bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-full transition-all transform hover:scale-105 shadow-md shadow-green-900/50 text-lg">
-                    <i class="fab fa-whatsapp contact-icon mr-3"></i> WhatsApp
-                </a>
-                
-                <a href="https://t.me/tasints" target="_blank" class="flex items-center bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-full transition-all transform hover:scale-105 shadow-md shadow-blue-900/50 text-lg">
-                    <i class="fab fa-telegram-plane contact-icon mr-3"></i> Telegram
-                </a>
-                
-                <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" class="flex items-center bg-blue-800 hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-full transition-all transform hover:scale-105 shadow-md shadow-blue-900/50 text-lg">
-                    <i class="fab fa-facebook contact-icon mr-3"></i> Facebook
-                </a>
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="warn-panel rounded-3xl p-6 border-2 border-red-500/60 bg-red-900/20 text-red-200 flex-grow">
+                    <h3 class="font-extrabold text-lg text-red-100 mb-2 font-bangla">🚫 অত্যন্ত জরুরী সতর্কতা:</h3>
+                    <p class="font-bangla leading-relaxed text-sm">এই <strong>লিংকগুলো শুধুমাত্র আপনার ব্যবহারের জন্য</strong>। যদি এগুলো অন্য কারো সাথে শেয়ার করা হয় অথবা সিস্টেম বাইপাস করার চেষ্টা করা হয়, তাহলে <strong>সিস্টেম স্বয়ংক্রিয়ভাবে আপনার অ্যাকাউন্ট লক করে দেবে</strong>। একবার লক হয়ে গেলে, আপনাকে আর কোনো অ্যাক্সেস বা রিফান্ড দেওয়া হবে না এবং এই অ্যাপ গুগলের ফ্রি লিমিটের উপর নির্ভর করে ।</p>
+                </div>
+
+                <!-- Support Dock -->
+                <div class="studio-card rounded-3xl p-5 text-center">
+                    <p class="text-sm sm:text-base t-soft mb-3 font-bold">Need Help or Activation? Message Me:</p>
+                    <div class="flex justify-center flex-wrap gap-2.5">
+                        <a href="https://wa.me/message/K4UWIP55B2XGP1" target="_blank" class="glowing-green-btn inline-flex items-center font-bold py-2.5 px-5 rounded-full text-xs sm:text-sm" rel="noopener noreferrer"><i class="fab fa-whatsapp mr-1.5"></i> WhatsApp</a>
+                        <a href="https://t.me/tasints" target="_blank" class="glowing-cyan-btn inline-flex items-center font-bold py-2.5 px-5 rounded-full text-xs sm:text-sm" rel="noopener noreferrer"><i class="fab fa-telegram-plane mr-1.5"></i> Telegram</a>
+                        <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" class="bg-blue-700 hover:bg-blue-600 text-white inline-flex items-center font-bold py-2.5 px-5 rounded-full text-xs sm:text-sm transition" rel="noopener noreferrer"><i class="fab fa-facebook mr-1.5"></i> Facebook</a>
+                    </div>
+                </div>
             </div>
         </div>
-        
-        <!-- Footer -->
-        <footer class="text-center text-gray-600 text-sm mt-auto py-4">
-            <p>এই অ্যাক্সেস লিংকটি গোপন রাখুন।</p>
-            <p>&copy; 2025 Tech Seeker Academy. All Rights Reserved.</p>
-        </footer>
-    </div>
-    
+    </main>
+
+    <footer class="border-t t-divider py-6 text-center text-xs t-muted" style="background: var(--footer-bg);">
+        <p class="mb-1">এই অ্যাক্সেস লিংকটি গোপন রাখুন।</p>
+        <p class="font-display font-bold">&copy; 2026 <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ACADEMY</span>. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../site-data.js"></script>
+    <script src="../tsa-core.js"></script>
+    <script>TSA.initEffects();</script>
 </body>
 </html>

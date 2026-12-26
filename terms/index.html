@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms &amp; Service — Tech Seeker Academy</title>
+  <meta name="description" content="Tech Seeker Academy ওয়েবসাইটের সাধারণ শর্তাবলী — কোর্স, ডেস্কটপ সফটওয়্যার, ডিজিটাল সাবস্ক্রিপশন ও টুলস, পেমেন্ট, রিফান্ড ও সাপোর্ট নীতিমালা।" />
+  <link rel="icon" type="image/png" href="../favicon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../tsa-theme.css" />
+
+  <script>
+    try {
+      var _t = localStorage.getItem('tsa_theme');
+      document.documentElement.setAttribute('data-theme', _t === 'light' ? 'light' : 'dark');
+    } catch (e) {}
+  </script>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <div class="studio-backdrop" aria-hidden="true"></div>
+  <div class="studio-wave-texture" aria-hidden="true"></div>
+  <canvas id="combinedCanvas"></canvas>
+
+  <!-- Sticky Glass Header -->
+  <header class="nav-bar sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+      <a href="../index.html" class="inline-flex items-center gap-1.5 text-sm t-soft hover:text-cyan-400 transition font-bold shrink-0">
+        <span>←</span><span class="hidden sm:inline">হোমপেজে ফিরুন</span>
+      </a>
+      <a href="../index.html" class="brand-logo-text font-display font-extrabold tracking-wide text-[14px] sm:text-xl whitespace-nowrap truncate header-title">
+        <span class="letter brand-orange" style="--i:0">T</span><span class="letter brand-orange" style="--i:1">E</span><span class="letter brand-orange" style="--i:2">C</span><span class="letter brand-orange" style="--i:3">H</span>
+        <span class="mx-0.5"></span>
+        <span class="letter brand-white" style="--i:4">S</span><span class="letter brand-white" style="--i:5">E</span><span class="letter brand-white" style="--i:6">E</span><span class="letter brand-white" style="--i:7">K</span><span class="letter brand-white" style="--i:8">E</span><span class="letter brand-white" style="--i:9">R</span>
+        <span class="mx-0.5"></span>
+        <span class="text-spark"><span class="letter brand-cyan" style="--i:10">A</span><span class="letter brand-cyan" style="--i:11">C</span><span class="letter brand-cyan" style="--i:12">A</span><span class="letter brand-cyan" style="--i:13">D</span><span class="letter brand-cyan" style="--i:14">E</span><span class="letter brand-cyan" style="--i:15">M</span><span class="letter brand-cyan" style="--i:16">Y</span></span>
+      </a>
+      <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel" class="hidden sm:inline">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-14 flex-grow w-full space-y-6">
+
+    <!-- Header Card -->
+    <section class="studio-card portrait-card-glow rounded-3xl p-6 sm:p-8 reveal-3d">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-cyan-500/15 border border-cyan-400/45 brand-cyan">WEBSITE TERMS &amp; SERVICE</span>
+        <span class="px-3 py-1 rounded-full text-[11px] font-bold t-subbox t-muted">সর্বশেষ আপডেট: ডিসেম্বর ২০২৬</span>
+      </div>
+      <h1 class="font-display text-2xl sm:text-4xl font-extrabold t-text mb-2">
+        টার্মস অফ সার্ভিস ও <span class="brand-orange">ব্যবহারের</span> <span class="brand-cyan">শর্তাবলী</span>
+      </h1>
+      <p class="t-soft text-sm sm:text-[15px] leading-relaxed font-bangla">
+        <strong>Tech Seeker Academy</strong> (techseekeracademy.com) ওয়েবসাইট থেকে যেকোনো <strong>কোর্স, প্যাকেজ, ডেস্কটপ সফটওয়্যার, ডিজিটাল সাবস্ক্রিপশন/টুলস, প্রম্পট বা স্কিল প্যাক</strong> কেনার বা ব্যবহার করার আগে নিচের শর্তগুলো ভালোভাবে পড়ে নিন। অর্ডার কনফার্ম করলে এই সকল শর্ত মেনে নেওয়া হয়েছে বলে গণ্য হবে।
+      </p>
+    </section>
+
+    <!-- Terms Clauses -->
+    <section class="space-y-3.5 font-bangla">
+
+      <article class="studio-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold brand-orange mb-2">১. সাধারণ সম্মতি ও সেবার আওতা</h2>
+        <p class="text-sm t-soft leading-relaxed">
+          এই শর্তাবলী <strong>Tech Seeker Academy</strong>-এর সম্পূর্ণ ওয়েবসাইটের জন্য প্রযোজ্য—যার মধ্যে প্রি-রেকর্ডেড ও পেইড কোর্স, কম্বো প্যাকেজ, নিজস্ব ডেস্কটপ AI সফটওয়্যার, থার্ড-পার্টি ডিজিটাল সাবস্ক্রিপশন ও টুলস (যেমন Gemini, ChatGPT, Canva, VPN ইত্যাদি), এবং প্রম্পট/স্কিল ফাইল অন্তর্ভুক্ত।
+        </p>
+      </article>
+
+      <article class="studio-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold brand-cyan mb-2">২. কোর্স ও প্যাকেজ কেনার শর্ত</h2>
+        <ul class="list-disc list-inside space-y-1.5 text-sm t-soft leading-relaxed">
+          <li>সকল কোর্স সাধারণত <strong class="t-text">প্রি-রেকর্ডেড ও ব্যক্তিগত ব্যবহারের জন্য</strong> প্রদান করা হয় (লাইভ সেশন হলে আলাদাভাবে উল্লেখ থাকবে)।</li>
+          <li>একটি কোর্স বা প্যাকেজের অ্যাক্সেস <strong class="t-text">শুধুমাত্র ক্রেতার নিজস্ব ১টি অ্যাকাউন্ট/ডিভাইসের জন্য</strong>। অন্য কারো সাথে শেয়ার, রিসেল, ডাউনলোড করে ছড়ানো বা পাইরেসি করলে <strong class="text-rose-400">কোনো নোটিশ বা রিফান্ড ছাড়াই অ্যাক্সেস স্থায়ীভাবে বাতিল</strong> হবে।</li>
+          <li>কোর্স বা কম্বো প্যাকেজের সাথে উল্লেখিত বোনাস টুলস বা ফ্রি রিসোর্স ওয়েবসাইটে প্রদর্শিত সময়ের শর্ত অনুযায়ী পাওয়া যাবে।</li>
+          <li>কোর্সে শেখানো স্ট্র্যাটেজি/মেথড থেকে নির্দিষ্ট কোনো <strong class="t-text">আয়ের গ্যারান্টি</strong> দেওয়া হয় না; ফলাফল আপনার পরিশ্রম, কনটেন্ট কোয়ালিটি এবং প্ল্যাটফর্ম নীতির ওপর নির্ভর করে।</li>
+        </ul>
+      </article>
+
+      <article class="studio-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold brand-orange mb-2">৩. ডিজিটাল সাবস্ক্রিপশন ও থার্ড-পার্টি টুলস (Gemini, ChatGPT, Canva, VPN ইত্যাদি)</h2>
+        <ul class="list-disc list-inside space-y-1.5 text-sm t-soft leading-relaxed">
+          <li>প্রতিটি ডিজিটাল টুলের <strong class="t-text">মেয়াদ, ডেলিভারি পদ্ধতি (Gmail অ্যাক্টিভেশন / রেডি অ্যাকাউন্ট / ইনভাইট), ওয়ারেন্টি ও নিয়ম</strong> আলাদা—অর্ডার করার আগে প্রোডাক্ট কার্ডে লেখা নিয়ম ও প্রয়োজনীয় তথ্য ভালোভাবে দেখে নিন।</li>
+          <li>দাম আন্তর্জাতিক ডলার রেট ও সাপ্লায়ার মার্কেটের ওপর ভিত্তি করে <strong class="t-text">যেকোনো সময় পরিবর্তিত হতে পারে</strong>। অর্ডার কনফার্ম করার সময় যে দাম দেখানো হয়েছে, সেটিই সেই অর্ডারের জন্য প্রযোজ্য।</li>
+          <li>যেসব টুলে ইউজারের নিজস্ব Gmail/ইমেইল দিতে হয়, সে ক্ষেত্রে ভুল ইমেইল দেওয়া বা অ্যাকাউন্টের পাসওয়ার্ড/সিকিউরিটি সংক্রান্ত কোনো ত্রুটির দায় ক্রেতার।</li>
+          <li>থার্ড-পার্টি প্ল্যাটফর্ম (Google, OpenAI, Canva, VPN প্রোভাইডার ইত্যাদি) তাদের নিজস্ব নীতিমালা, কোটা, ফিচার বা সার্ভার পরিবর্তন, সীমিত বা বন্ধ করলে তার নিয়ন্ত্রণ আমাদের হাতে থাকে না। ওয়ারেন্টি থাকলে <strong class="t-text">কেবলমাত্র প্রোডাক্ট কার্ডে উল্লেখিত মেয়াদ ও শর্ত অনুযায়ী</strong> রিপ্লেসমেন্ট/সাপোর্ট দেওয়া হবে।</li>
+          <li>কোনো অ্যাকাউন্টের পাসওয়ার্ড বদলানো, অতিরিক্ত ডিভাইসে লগইন বা প্রদত্ত নিয়ম ভঙ্গ করলে <strong class="text-rose-400">ওয়ারেন্টি বাতিল</strong> হবে।</li>
+        </ul>
+      </article>
+
+      <article class="studio-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold brand-cyan mb-2">৪. সফটওয়্যার, ওয়েব অ্যাপ, API নীতিমালা ও সিস্টেম রিকোয়ারমেন্টস</h2>
+        <ul class="list-disc list-inside space-y-1.5 text-sm t-soft leading-relaxed">
+          <li>সফটওয়্যার ডাউনলোড বা কেনার আগে অবশ্যই তার <strong class="t-text">সিস্টেম রিকোয়ারমেন্টস (OS, RAM, Storage, GPU)</strong> দেখে নিন। বেশিরভাগ ডেস্কটপ সফটওয়্যার শুধু Windows 10/11 (64-bit) পিসিতে চলে।</li>
+          <li><strong class="t-text">লাইসেন্স বনাম থার্ড-পার্টি API:</strong> আমাদের ওয়েব অ্যাপ ও ডেস্কটপ টুলগুলোর সাবস্ক্রিপশন ফি শুধুমাত্র অ্যাপটির ইন্টারফেস, অটোমেশন ও অ্যাক্সেস ব্যবহারের লাইসেন্স। Google AI Studio, Gemini API, Cloud GPU বা অন্যান্য থার্ড-পার্টি সার্ভিসের ফ্রি টিয়ার, কোটা, গতি ও নীতিমালা আমাদের নিয়ন্ত্রণের বাইরে।</li>
+          <li><strong class="t-text">ফ্রি API বন্ধ বা পলিসি পরিবর্তিত হলে:</strong> ভবিষ্যতে কোনো থার্ড-পার্টি প্রোভাইডার তাদের ফ্রি API বা সার্ভিস সীমিত/বন্ধ করলেও আপনার <strong class="t-text">অ্যাপের অ্যাক্সেস সচল থাকবে</strong> এবং আপনি নিজের <strong class="t-text">পেইড API Key</strong> অথবা প্রোভাইডারের অনুমোদিত <strong class="t-text">আলাদা জিমেইলের ফ্রি API Key</strong> ব্যবহার করে কাজ চালিয়ে যেতে পারবেন। কোনো থার্ড-পার্টি পরিবর্তন সফটওয়্যারের ত্রুটি বা রিফান্ডের কারণ হিসেবে গণ্য হবে না।</li>
+          <li>প্রতিটি নিজস্ব সফটওয়্যারের আলাদা ব্যবহারের শর্ত (EULA) প্রযোজ্য হতে পারে—যেমন <a href="../software/shobdo/terms/" class="brand-cyan underline font-bold">Shobdo AI Voice Studio EULA</a>।</li>
+        </ul>
+      </article>
+
+      <article class="studio-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold brand-orange mb-2">৫. পেমেন্ট, ডেলিভারি ও ভেরিফিকেশন</h2>
+        <ul class="list-disc list-inside space-y-1.5 text-sm t-soft leading-relaxed">
+          <li>সকল পেমেন্ট <strong class="t-text">bKash / Nagad / Rocket (Personal - Send Money)</strong> এর মাধ্যমে গ্রহণ করা হয়।</li>
+          <li>অর্ডারের সময় সঠিক নাম, মোবাইল নম্বর, Transaction ID (TrxID) এবং প্রয়োজনীয় ইমেইল/তথ্য দিতে হবে। ভুয়া TrxID বা স্ক্রিনশট দিলে অর্ডার বাতিল ও অ্যাকাউন্ট ব্লক করা হবে।</li>
+          <li>পেমেন্ট ভেরিফিকেশনের পর সাধারণত <strong class="t-text">৩০ মিনিট থেকে ২৪ ঘণ্টার মধ্যে</strong> (ডিজিটাল টুলসের স্টক ও সময়ের ওপর নির্ভর করে) অ্যাক্সেস বা ডেলিভারি প্রদান করা হয়।</li>
+        </ul>
+      </article>
+
+      <article class="studio-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold text-rose-400 mb-2">৬. নন-রিফান্ডেবল নীতিমালা (All Digital Sales Are Final)</h2>
+        <p class="text-sm t-soft leading-relaxed">
+          আমাদের সকল পণ্যই <strong class="t-text">ডিজিটাল প্রোডাক্ট</strong> (কোর্স, ওয়েব অ্যাপ, ডেস্কটপ সফটওয়্যার লাইসেন্স, সাবস্ক্রিপশন অ্যাকাউন্ট, প্রম্পট/স্কিল ফাইল)। তাই একবার পেমেন্ট ভেরিফাই হয়ে অ্যাক্সেস বা ডেলিভারি দিয়ে দেওয়ার পর <strong class="t-text">কোনো অবস্থাতেই টাকা ফেরত (Refund) দেওয়া হয় না</strong>—থার্ড-পার্টি API/ফ্রি কোটা পরিবর্তন, পিসি কনফিগারেশন না মেলা, আংশিক ব্যবহার বা মত পরিবর্তন এর আওতাভুক্ত। শুধুমাত্র যদি আমরা আমাদের পক্ষ থেকে অর্ডারটি ডেলিভারি করতে ব্যর্থ হই বা স্টক না থাকে, তখন বিকল্প সমাধান বা রিফান্ডের ব্যবস্থা করা হবে।
+        </p>
+      </article>
+
+      <article class="studio-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold brand-cyan mb-2">৭. প্রাইভেসি, কপিরাইট ও আইনি নিরাপত্তা</h2>
+        <ul class="list-disc list-inside space-y-1.5 text-sm t-soft leading-relaxed">
+          <li>অর্ডারের সময় দেওয়া নাম, ফোন ও ইমেইল শুধুমাত্র ডেলিভারি, লাইসেন্স ভেরিফিকেশন ও সাপোর্টের জন্য ব্যবহৃত হয়।</li>
+          <li>এই ওয়েবসাইটের সকল কোর্স ভিডিও, টেক্সট, প্রম্পট, স্কিল ফাইল ও ডিজাইন <strong class="t-text">Tech Seeker Academy</strong>-এর কপিরাইটকৃত সম্পত্তি। অনুমতি ছাড়া কপি বা বাণিজ্যিক পুনঃবিক্রয় নিষিদ্ধ।</li>
+          <li>কোনো টুল বা কোর্স ব্যবহার করে প্রতারণা, অবৈধ কাজ বা কারো অনুমতি ছাড়া ভয়েস ক্লোনিং/কনটেন্ট তৈরি করলে তার সম্পূর্ণ আইনি দায়ভার ব্যবহারকারীর।</li>
+        </ul>
+      </article>
+
+      <article class="studio-card rounded-2xl p-5 sm:p-6">
+        <h2 class="text-base sm:text-lg font-extrabold brand-orange mb-2">৮. শর্ত পরিবর্তন ও যোগাযোগ (Support)</h2>
+        <p class="text-sm t-soft leading-relaxed mb-3">
+          <strong>Tech Seeker Academy</strong> প্রয়োজন অনুযায়ী যেকোনো সময় এই শর্তাবলী, পণ্যের মূল্য বা ফিচার পরিবর্তন করতে পারে। পরিবর্তনের পর ওয়েবসাইট ব্যবহার অব্যাহত রাখলে তা সম্মতি হিসেবে গণ্য হবে। যেকোনো প্রশ্ন, অর্ডার বা সাপোর্টের জন্য নিচের অফিসিয়াল মাধ্যমে যোগাযোগ করুন।
+        </p>
+        <div class="flex flex-wrap gap-2.5">
+          <a href="https://wa.me/message/K4UWIP55B2XGP1" target="_blank" rel="noopener noreferrer" class="glowing-green-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">💬 WhatsApp Support</a>
+          <a href="https://t.me/tasints" target="_blank" rel="noopener noreferrer" class="glowing-cyan-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">✈️ Telegram Support</a>
+          <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" rel="noopener noreferrer" class="btn-outline-adapt px-4 py-2 rounded-xl text-xs sm:text-sm font-bold">💙 Messenger</a>
+        </div>
+      </article>
+
+      <article class="studio-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <p class="text-xs sm:text-sm t-muted">এই ওয়েবসাইটটি বাংলাদেশের প্রচলিত আইন অনুযায়ী পরিচালিত।</p>
+        <a href="../software/shobdo/terms/" class="text-xs sm:text-sm font-bold brand-cyan hover:underline">Shobdo AI Voice Studio EULA →</a>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="border-t t-divider py-7 text-center text-xs t-muted" style="background: var(--footer-bg);">
+    <p class="font-display font-extrabold text-sm mb-1">&copy; 2026 <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ACADEMY</span>. All Rights Reserved.</p>
+    <p>
+      <a href="../index.html" class="hover:text-cyan-400 mx-2 transition">Home</a> •
+      <a href="../index.html#published-courses" class="hover:text-cyan-400 mx-2 transition">Courses</a> •
+      <a href="../index.html#digital-tools" class="hover:text-cyan-400 mx-2 transition">Digital Tools</a> •
+      <a href="../terms/" class="hover:text-cyan-400 mx-2 transition">Terms &amp; Service</a>
+    </p>
+  </footer>
+
+  <script src="../site-data.js"></script>
+  <script src="../tsa-core.js"></script>
+  <script>TSA.initEffects();</script>
+</body>
+</html>

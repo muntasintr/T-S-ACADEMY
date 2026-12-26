@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice & Script Studio - Payment | Tech Seeker Academy</title>
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../../tsa-theme.css">
+    <script>
+    try { document.documentElement.setAttribute('data-theme', localStorage.getItem('tsa_theme') === 'light' ? 'light' : 'dark'); } catch (e) {}
+    </script>
+    <style>
+        .feature-icon { color: #f97316; }
+        .glow-green { text-shadow: 0 0 10px rgba(34, 197, 94, 0.8), 0 0 20px rgba(34, 197, 94, 0.4); }
+        .glow-blue { text-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+        [data-theme="light"] .glow-green, [data-theme="light"] .glow-blue { text-shadow: none; }
+        [data-theme="light"] .warn-box { background: #FEF3C7 !important; border-color: #D97706 !important; color: #92400E !important; }
+        [data-theme="light"] .warn-box p { color: #92400E !important; }
+        .text-pulse-glow { animation: textGlowPulse 1.5s infinite alternate; }
+        @keyframes textGlowPulse {
+            from { text-shadow: 0 0 5px rgba(34, 197, 94, 0.5); transform: scale(1); }
+            to { text-shadow: 0 0 20px rgba(34, 197, 94, 1), 0 0 10px #fff; transform: scale(1.05); }
+        }
+        [data-theme="light"] .text-pulse-glow { animation: none; color: #15803D; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <div class="studio-backdrop" aria-hidden="true"></div>
+    <div class="studio-wave-texture" aria-hidden="true"></div>
+    <canvas id="combinedCanvas"></canvas>
+
+    <!-- Sticky Glass Header -->
+    <header class="nav-bar sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+            <a href="../../index.html" class="inline-flex items-center gap-1.5 text-sm t-soft hover:text-cyan-400 transition font-bold shrink-0">
+                <span>←</span><span class="hidden sm:inline">হোমপেজে ফিরুন</span>
+            </a>
+            <a href="../../index.html" class="brand-logo-text font-display font-extrabold tracking-wide text-[14px] sm:text-xl whitespace-nowrap truncate header-title">
+                <span class="letter brand-orange" style="--i:0">T</span><span class="letter brand-orange" style="--i:1">E</span><span class="letter brand-orange" style="--i:2">C</span><span class="letter brand-orange" style="--i:3">H</span>
+                <span class="mx-0.5"></span>
+                <span class="letter brand-white" style="--i:4">S</span><span class="letter brand-white" style="--i:5">E</span><span class="letter brand-white" style="--i:6">E</span><span class="letter brand-white" style="--i:7">K</span><span class="letter brand-white" style="--i:8">E</span><span class="letter brand-white" style="--i:9">R</span>
+                <span class="mx-0.5"></span>
+                <span class="text-spark"><span class="letter brand-cyan" style="--i:10">A</span><span class="letter brand-cyan" style="--i:11">C</span><span class="letter brand-cyan" style="--i:12">A</span><span class="letter brand-cyan" style="--i:13">D</span><span class="letter brand-cyan" style="--i:14">E</span><span class="letter brand-cyan" style="--i:15">M</span><span class="letter brand-cyan" style="--i:16">Y</span></span>
+            </a>
+            <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5">
+                <span id="themeIcon">🌙</span><span id="themeLabel" class="hidden sm:inline">Dark</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-14 flex-grow w-full space-y-8">
+
+        <!-- 2-Column Hero -->
+        <section class="studio-card voice-card-glow rounded-3xl p-5 sm:p-8 reveal-3d">
+            <div class="grid lg:grid-cols-[1.08fr_0.92fr] gap-6 lg:gap-8 items-center">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-red-600 text-white shadow">Limited Time Offer</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] font-extrabold t-subbox brand-orange">TOOL ID: UAA-VOICE-01</span>
+                    </div>
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold brand-orange font-bangla mb-2 flex items-center gap-3 flex-wrap">
+                        <i class="fas fa-microphone-lines text-2xl sm:text-3xl"></i>
+                        <span>UAA Voice &amp; Script Studio</span>
+                    </h1>
+                    <p class="text-base sm:text-lg font-bold t-text font-bangla mb-2">আপনার গল্পকে দিন এক নতুন কণ্ঠ!</p>
+                    <p class="t-soft text-xs sm:text-sm leading-relaxed font-bangla mb-4">
+                        আপনার কি একটি অসামান্য ভয়েসওভার বা স্ক্রিপ্ট দরকার? <strong class="brand-orange">UAA Voice &amp; Script Studio</strong> আপনার সৃজনশীলতাকে দেবে সীমাহীন ডানা! কৃত্রিম বুদ্ধিমত্তার (AI) অত্যাধুনিক প্রযুক্তিতে তৈরি এই টুলের মাধ্যমে পেশাদারী কণ্ঠস্বর তৈরি এখন আপনার হাতের মুঠোয়।
+                    </p>
+                    <div class="flex flex-wrap items-baseline gap-3 mb-4">
+                        <span class="font-display text-4xl sm:text-5xl font-extrabold text-emerald-400 text-green-glow">৳৯৯৯</span>
+                        <span class="text-sm t-muted font-bangla font-semibold">(একবার পেমেন্ট, আজীবন ব্যবহার)</span>
+                    </div>
+                    <a href="#paymentPanel" class="glowing-orange-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl font-extrabold text-sm font-bangla">💳 এখনই কিনুন (৳৯৯৯)</a>
+                </div>
+                <div class="rounded-2xl overflow-hidden border-2 border-orange-500/45 bg-black shadow-2xl">
+                    <img src="../../voice_tool.png" alt="UAA Voice & Script Studio" class="w-full aspect-video object-cover" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Bento Features + Sticky Fintech Checkout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+
+            <!-- Left Column: 8 Glowing Bento Feature Cards -->
+            <div class="lg:col-span-7 reveal-left">
+                <div class="mb-4">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— FEATURES</p>
+                    <h2 class="text-xl sm:text-2xl font-extrabold t-text font-bangla">✨ কেন এটি আপনার সেরা পছন্দ? ✨</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 font-bangla">
+                    <article class="bento-tile hover:!border-orange-500/70">
+                        <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5"><i class="fas fa-plug feature-icon mr-2"></i> সহজ সেটআপ ও ফ্রি স্টার্ট</h3>
+                        <p class="text-xs sm:text-sm t-soft leading-relaxed">জটিল কোডিং ছাড়াই সহজে ব্যবহার শুরু করুন। থার্ড-পার্টি ফ্রি কোটা থাকা পর্যন্ত বিনামূল্যে এবং প্রয়োজনে নিজের API Key ব্যবহার করেও চালাতে পারবেন।</p>
+                    </article>
+                    <article class="bento-tile hover:!border-orange-500/70">
+                        <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5"><i class="fas fa-language feature-icon mr-2"></i> বাংলা ভাষার বিশেষ সমর্থন! 🇧🇩</h3>
+                        <p class="text-xs sm:text-sm t-soft leading-relaxed">অনায়াসে বাংলা ভাষায় স্ক্রিপ্ট লিখুন এবং AI সেটিকে আকর্ষণীয় ভয়েসওভারে রূপান্তরিত করবে। আপনার বাংলা কনটেন্ট পাবে নতুন মাত্রা।</p>
+                    </article>
+                    <article class="bento-tile hover:!border-orange-500/70">
+                        <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5"><i class="fas fa-file-alt feature-icon mr-2"></i> ৪০,০০০ শব্দ পর্যন্ত স্ক্রিপ্ট</h3>
+                        <p class="text-xs sm:text-sm t-soft leading-relaxed">ছোট বার্তা থেকে শুরু করে দীর্ঘ ডকুমেন্টারি বা অডিওবুক—সবকিছুই ৪০,০০০ শব্দ পর্যন্ত অনায়াসে তৈরি করতে পারবেন।</p>
+                    </article>
+                    <article class="bento-tile hover:!border-orange-500/70">
+                        <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5"><i class="fas fa-brain feature-icon mr-2"></i> AI Story Refiner &amp; Ideas</h3>
+                        <p class="text-xs sm:text-sm t-soft leading-relaxed">যেকোনো ভিডিওর স্ক্রিপ্ট কপিরাইট ফ্রি করুন বা ১০টি নতুন ইউনিক অ্যাঙ্গেলে টপিক জেনারেট করুন। ডকুমেন্টারির জন্য সেরা!</p>
+                    </article>
+                    <article class="bento-tile hover:!border-orange-500/70">
+                        <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5"><i class="fas fa-microphone-alt feature-icon mr-2"></i> ৭০+ কণ্ঠস্বর ও স্মার্ট ম্যাচিং</h3>
+                        <p class="text-xs sm:text-sm t-soft leading-relaxed">৭০টিরও বেশি নারী ও পুরুষের কণ্ঠস্বর। অডিও স্যাম্পল আপলোড করলে AI ৭০টি ভয়েস থেকে সবচেয়ে কাছাকাছি টোনের ভয়েসটি অটোমেটিক সেট করে দেবে।</p>
+                    </article>
+                    <article class="bento-tile hover:!border-orange-500/70">
+                        <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5"><i class="fas fa-sliders-h feature-icon mr-2"></i> আবেগ ও গতি নিয়ন্ত্রণ</h3>
+                        <p class="text-xs sm:text-sm t-soft leading-relaxed">খুশি, দুঃখ, রাগ বা অনুপ্রেরণামূলক—যেকোনো আবেগে ভয়েস তৈরি করুন এবং গতি (Speed) নিয়ন্ত্রণ করুন।</p>
+                    </article>
+                    <article class="bento-tile hover:!border-orange-500/70">
+                        <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5"><i class="fas fa-magic feature-icon mr-2"></i> স্মার্ট স্ক্রিপ্ট প্রসেসর</h3>
+                        <p class="text-xs sm:text-sm t-soft leading-relaxed">অপ্রয়োজনীয় টেক্সট বাদ দেওয়া, ন্যাচারাল পজ (Pause) যোগ করা এবং গল্পের ভাব বুঝে অটোমেটিক ইমোশন (হাসি, কান্না, দীর্ঘশ্বাস ইত্যাদি) সেট করার সুবিধা।</p>
+                    </article>
+                    <article class="bento-tile hover:!border-orange-500/70">
+                        <h3 class="text-sm sm:text-base font-bold brand-orange mb-1.5"><i class="fas fa-download feature-icon mr-2"></i> পডকাস্ট ও ডাউনলোড</h3>
+                        <p class="text-xs sm:text-sm t-soft leading-relaxed">দুইজন বক্তার (Host &amp; Guest) পডকাস্ট মোড। এক ক্লিকে সম্পূর্ণ হাই-কোয়ালিটি .wav অডিও এবং রিফাইন করা স্ক্রিপ্ট আলাদাভাবে ডাউনলোড।</p>
+                    </article>
+                </div>
+
+                <!-- Essential Technical & Legal Terms Notice (Protects Buyer Clarity & Seller) -->
+                <div class="mt-5 studio-card rounded-2xl p-5 border border-amber-500/45 font-bangla space-y-2.5">
+                    <h3 class="text-base sm:text-lg font-extrabold text-amber-400 text-amber-adapt flex items-center gap-2">
+                        <span>⚠️</span><span>কেনার আগে অবশ্যই জানুন (গুরুত্বপূর্ণ শর্ত ও টেকনিক্যাল তথ্য)</span>
+                    </h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm t-soft leading-relaxed">
+                        <li><strong class="t-text">থার্ড-পার্টি প্ল্যাটফর্ম নির্ভরতা:</strong> এই অ্যাপটি Google-এর AI প্ল্যাটফর্ম/API প্রযুক্তির ওপর নির্ভর করে কাজ করে। আমাদের সাবস্ক্রিপশন ফি শুধুমাত্র <strong class="t-text">অ্যাপের ইন্টারফেস ও অ্যাক্সেস ব্যবহারের লাইসেন্স</strong>—থার্ড-পার্টি ফ্রি সার্ভার বা কোটার ওপর আমাদের কোনো নিয়ন্ত্রণ নেই।</li>
+                        <li><strong class="t-text">ভবিষ্যতে ফ্রি API বন্ধ বা পলিসি বদলালে:</strong> ভবিষ্যতে Google বা সংশ্লিষ্ট প্রোভাইডার তাদের ফ্রি সার্ভিস/কোটা সীমিত বা বন্ধ করলেও <strong class="t-text">আপনার অ্যাপ অ্যাক্সেস চালু থাকবে</strong>। সে ক্ষেত্রে আপনি নিজের <strong class="t-text">পেইড API Key</strong> বসিয়ে অথবা প্রোভাইডারের অনুমোদিত <strong class="t-text">আলাদা জিমেইলের ফ্রি API Key</strong> ব্যবহার করে কাজ চালিয়ে যেতে পারবেন।</li>
+                        <li><strong class="t-text">সর্বোচ্চ সাপোর্ট:</strong> প্ল্যাটফর্ম পলিসি পরিবর্তনের কারণে কোনো ফিচারে পরিবর্তন এলে সেটি সফটওয়্যারের ত্রুটি হিসেবে গণ্য হবে না। তবে আমরা সাধ্যমতো বিকল্প ব্যবহারের গাইডলাইন আপডেট করে দেব।</li>
+                        <li><strong class="text-rose-400">নন-রিফান্ডেবল পলিসি:</strong> এটি একটি ডিজিটাল প্রোডাক্ট। পেমেন্ট ভেরিফাই হয়ে অ্যাক্সেস প্রদান করার পর <strong class="t-text">কোনো অবস্থাতেই টাকা ফেরত (Refund) দেওয়া হবে না</strong> (থার্ড-পার্টি API/পলিসি পরিবর্তন, ফ্রি লিমিট শেষ হওয়া বা মত পরিবর্তনসহ)।</li>
+                    </ul>
+                    <p class="text-[11px] t-muted pt-1">
+                        পেমেন্ট করার মাধ্যমে আপনি আমাদের সম্পূর্ণ <a href="../../terms/" target="_blank" rel="noopener" class="brand-cyan underline font-bold">Terms &amp; Service (ব্যবহারের শর্তাবলী)</a> পড়ে জেনে বুঝে সম্মতি দিচ্ছেন।
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Sticky Fintech Checkout -->
+            <div class="lg:col-span-5 sticky-checkout-col">
+                <div id="paymentPanel" class="studio-card voice-card-glow rounded-3xl p-5 sm:p-7 font-bangla reveal-right">
+                    <div class="flex items-center justify-between gap-3 border-b t-divider pb-4 mb-5">
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider brand-orange">লাইফটাইম অ্যাক্সেস ফি</p>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-green-500 glow-green">পেমেন্ট করার নিয়মাবলী</h2>
+                        </div>
+                        <span class="px-3 py-1 rounded-xl t-subbox font-display text-lg font-extrabold text-emerald-400 text-green-glow shrink-0">৳৯৯৯</span>
+                    </div>
+
+                    <div class="space-y-5 text-sm">
+                        <p class="t-soft">লাইফটাইম সাবস্ক্রিপশন ফি <span class="text-emerald-400 text-green-glow font-bold">৳৯৯৯</span> নিচের নিয়মে Send Money করতে হবে।</p>
+
+                        <div class="t-subbox p-4 rounded-2xl text-center border-orange-500/35">
+                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider brand-orange mb-1">ধাপ ১ • Send Money</span>
+                            <p class="t-muted text-xs mb-1">Bkash/Rocket/Nagad Number:</p>
+                            <div class="flex flex-wrap items-center justify-center gap-3 my-1.5">
+                                <p id="paymentNumber" class="font-display text-2xl sm:text-3xl font-extrabold brand-cyan tracking-wider">01774108214</p>
+                                <button onclick="copyNumber()" id="copyBtn" type="button" class="bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full transition-all shadow-lg">Copy</button>
+                            </div>
+                            <p class="text-xs t-muted">(Payment Method: <span class="text-green-400 font-bold text-sm text-pulse-glow">Send Money</span> - Personal)</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-bold brand-cyan mb-2 glow-blue">ধাপ ২: আপনার তথ্য পূরণ করুন:</h3>
+                            <div class="t-subbox p-4 rounded-2xl space-y-3">
+                                <p class="text-xs font-bold t-muted">TOOL ID: <span class="brand-orange">UAA-VOICE-01</span></p>
+                                <div>
+                                    <label class="block t-muted text-xs font-bold mb-1 uppercase">YOUR NAME:</label>
+                                    <input type="text" id="userName" placeholder="আপনার সম্পূর্ণ নাম লিখুন" class="t-input w-full rounded-xl p-2.5 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block t-muted text-xs font-bold mb-1 uppercase">YOUR E-mail:</label>
+                                    <input type="email" id="userEmail" placeholder="আপনার ইমেইল অ্যাড্রেস" class="t-input w-full rounded-xl p-2.5 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block t-muted text-xs font-bold mb-1 uppercase">YOUR Mobile No:</label>
+                                    <input type="tel" id="userMobile" placeholder="আপনার ফোন নম্বর" class="t-input w-full rounded-xl p-2.5 text-sm">
+                                </div>
+                                <button onclick="copyDetails()" id="copyMsgBtn" type="button" class="w-full bg-cyan-700 hover:bg-cyan-600 text-white font-bold py-2.5 rounded-xl mt-1 transition-all shadow-lg">তথ্য কপি করুন</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-base font-bold brand-cyan mb-2 glow-blue">ধাপ ৩: টাকা পাঠানোর পর করণীয়:</h3>
+                            <ul class="list-disc list-inside space-y-1.5 t-soft text-xs sm:text-sm mb-3.5">
+                                <li>টাকা পাঠানো সফল হলে, পেমেন্টের একটি স্পষ্ট <span class="text-yellow-400 text-amber-adapt font-bold">স্ক্রিনশট</span> নিন।</li>
+                                <li>নিচের বক্স থেকে আপনার নাম, ইমেইল ও ফোন নম্বর পূরণ করে <span class="text-yellow-400 text-amber-adapt font-bold">"তথ্য কপি করুন"</span> বাটনে ক্লিক করুন।</li>
+                                <li class="text-emerald-400 text-green-glow font-bold">সবশেষে, কপি করা তথ্য এবং পেমেন্টের স্ক্রিনশটটি একসাথে নিচের যেকোনো একটি মাধ্যমে পাঠিয়ে দিন।</li>
+                            </ul>
+                            <div class="grid gap-2.5">
+                                <a href="https://wa.me/message/K4UWIP55B2XGP1" target="_blank" class="block w-full glowing-green-btn text-white font-bold py-2.5 rounded-xl text-center text-sm" rel="noopener noreferrer"><i class="fab fa-whatsapp mr-2"></i> হোয়াটসঅ্যাপে মেসেজ দিন</a>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <a href="https://t.me/tasints" target="_blank" class="block w-full glowing-cyan-btn text-white font-bold py-2.5 rounded-xl text-center text-xs sm:text-sm" rel="noopener noreferrer"><i class="fab fa-telegram-plane mr-1.5"></i> টেলিগ্রামে মেসেজ দিন</a>
+                                    <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" class="block w-full bg-blue-700 hover:bg-blue-600 text-white font-bold py-2.5 rounded-xl text-center text-xs sm:text-sm transition-all" rel="noopener noreferrer"><i class="fab fa-facebook-messenger mr-1.5"></i> ফেসবুক পেজে মেসেজ দিন</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="warn-box border border-yellow-600 bg-yellow-900/20 p-4 rounded-xl text-center">
+                            <p class="text-yellow-400 text-xs sm:text-sm font-semibold">
+                                আপনার পেমেন্ট যাচাই করার পর আপনাকে টুলের অ্যাক্সেস লিংক পাঠিয়ে দেওয়া হবে (সাধারণত ৩০ মিনিটের মধ্যে)। থার্ড-পার্টি (Google) API/ফ্রি কোটা নীতিমালা পরিবর্তনের দায় আমাদের নয়—সেক্ষেত্রে নিজের API Key দিয়ে কাজ করা যাবে। <strong class="underline">এটি সম্পূর্ণ নন-রিফান্ডেবল ডিজিটাল লাইসেন্স</strong>—কেনার আগে <a href="../../terms/" target="_blank" rel="noopener" class="brand-cyan underline font-bold">Terms &amp; Service</a> পড়ে জেনে বুঝে পেমেন্ট করুন।
+                            </p>
+                            <p class="text-yellow-500 font-bold mt-2 text-base">ধন্যবাদ!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t t-divider py-7 text-center text-xs t-muted" style="background: var(--footer-bg);">
+        <p class="font-display font-extrabold text-sm mb-1">&copy; 2026 <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ACADEMY</span>. All Rights Reserved.</p>
+        <p><a href="../../index.html" class="hover:text-cyan-400 mx-2 transition">Home</a> • <a href="../../terms/" class="hover:text-cyan-400 mx-2 transition">Terms &amp; Service</a></p>
+    </footer>
+
+    <script src="../../site-data.js"></script>
+    <script src="../../tsa-core.js"></script>
+    <script>
+        function secureCopy(text, btnElement, successText = "Copied!", resetText = "Copy") {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => updateBtnUI(btnElement, successText, resetText))
+                    .catch(() => fallbackCopy(text, btnElement, successText, resetText));
+            } else {
+                fallbackCopy(text, btnElement, successText, resetText);
+            }
+        }
+        function fallbackCopy(text, btnElement, successText, resetText) {
+            try {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                document.body.appendChild(textArea);
+                textArea.focus(); textArea.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(textArea);
+                if (ok) updateBtnUI(btnElement, successText, resetText);
+                else alert("কপি করা সম্ভব হয়নি। দয়া করে ম্যানুয়ালি কপি করুন।");
+            } catch (err) {
+                alert("কপি করা সম্ভব হয়নি। দয়া করে ম্যানুয়ালি কপি করুন।");
+            }
+        }
+        function updateBtnUI(btn, successText) {
+            if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+            clearTimeout(btn._resetT);
+            btn.innerText = successText;
+            btn.classList.remove('bg-cyan-600', 'hover:bg-cyan-500', 'bg-cyan-700', 'hover:bg-cyan-600');
+            btn.classList.add('bg-green-600', 'hover:bg-green-700');
+            btn._resetT = setTimeout(() => {
+                btn.innerHTML = btn.dataset.origHtml;
+                btn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                if (btn.id === 'copyBtn') btn.classList.add('bg-cyan-600', 'hover:bg-cyan-500');
+                else btn.classList.add('bg-cyan-700', 'hover:bg-cyan-600');
+            }, 3000);
+        }
+        function copyNumber() {
+            secureCopy("01774108214", document.getElementById('copyBtn'), "Copied!", "Copy");
+        }
+        function copyDetails() {
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const mobile = document.getElementById('userMobile').value;
+            if (!name || !email || !mobile) { alert("অনুগ্রহ করে সব তথ্য পূরণ করুন"); return; }
+            const text = `TOOL: Voice & Script Studio (999tk)\nName: ${name}\nEmail: ${email}\nMobile: ${mobile}`;
+            secureCopy(text, document.getElementById('copyMsgBtn'), "কপি হয়েছে!", "তথ্য কপি করুন");
+        }
+        if (TSA.applyPageMaintenanceLock) TSA.applyPageMaintenanceLock('software', 'voice-script-studio', '#paymentPanel');
+        TSA.initEffects();
+    </script>
+</body>
+</html>

@@ -1,357 +1,27 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <title>Tech Seeker Academy | Viral 3D Shorts AI Automation Course</title>
     <meta name="description" content="AI দিয়ে USA Market-এর জন্য Viral 3D অ্যানিমেশন শর্টস তৈরি করে মাসে $1000+ আয় করুন। Tech Seeker Academy-এর এই কোর্সের মাধ্যমে ইউটিউব অটোমেশনের সেরা স্ট্র্যাটেজি শিখুন।">
-    <meta name="keywords" content="AI Animation Course Bangladesh, YouTube Shorts Course Bangla, Make Money Online Bangladesh, AI Video Generation Course, Tech Seeker Academy, USA Market YouTube Strategy, 3D Animation Course in Bengali">
+    <meta name="keywords" content="AI Animation Course Bangladesh, YouTube Shorts Course Bangla, Make Money Online Bangladesh, AI Video Generation Course, Tech Seeker Academy, USA Market YouTube Strategy, 3D Animation Course in Bengali, Shobdo AI Voice Studio, AI Voiceover Bangla, Voice Cloning Software">
     <meta name="author" content="Tech Seeker Academy">
-    
-    <link rel="icon" type="image/png" href="favicon.png">
 
+    <link rel="icon" type="image/png" href="favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Teko:wght@700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tsa-theme.css">
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
-    
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
-    <style>
-        /* Custom styles for applying fonts */
-        body {
-            font-family: 'Poppins', 'Hind Siliguri', sans-serif;
-            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-            overflow-x: hidden;
-            background-color: #000; /* Base background for effects */
-        }
-        
-        /* Page transition effect */
-        body.page-exit {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-
-        .font-bangla {
-            font-family: 'Hind Siliguri', sans-serif;
-        }
-
-        .font-teko {
-            font-family: 'Teko', sans-serif;
-        }
-
-        /* Styling for the YouTube video container */
-        .aspect-w-16 { position: relative; padding-bottom: 56.25%; }
-        .aspect-h-9 { height: 0; }
-        .aspect-w-16 iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
-
-        /* Header Text Style */
-        .header-container {
-            padding-top: 2rem;
-            padding-bottom: 2rem;
-            border: 3px solid transparent;
-            border-radius: 10px;
-            animation: header-border-spark 8s linear infinite;
-        }
-
-        .header-title {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: 700;
-            line-height: 1;
-            text-align: center;
-            text-transform: uppercase;
-            white-space: nowrap;
-        }
-        
-        .header-title .letter {
-            display: inline-block;
-            transition: transform 0.3s ease, color 0.3s ease;
-        }
-        
-        .header-title:hover .letter {
-            transform: translateY(-10px);
-        }
-
-        .header-title .letter.white { color: #ffffff; }
-        .header-title .letter.orange { color: #f97316; }
-        .header-title .letter.space { margin: 0 0.1em; }
-
-        .header-title .letter:hover {
-            transform: translateY(-20px) scale(1.1);
-            color: #22d3ee;
-        }
-
-        .spark-source {
-            animation: text-spark 8s linear infinite;
-        }
-
-        /* Custom glow effect for cards */
-        .card-glow {
-            transition: all 0.3s ease-in-out;
-        }
-        .card-glow:hover {
-            transform: translateY(-8px);
-        }
-        
-        /* Upcoming course card glow */
-        .upcoming-card-glow {
-             box-shadow: 0 0 15px rgba(34, 211, 238, 0.2);
-        }
-        .upcoming-card-glow:hover {
-             box-shadow: 0 0 30px rgba(34, 211, 238, 0.5), 0 0 50px rgba(34, 211, 238, 0.3);
-        }
-
-        /* Published course card sleek design */
-        .published-card-glow {
-            box-shadow: 0 0 15px rgba(168, 85, 247, 0.3); /* Purple glow */
-        }
-        .published-card-glow:hover {
-            box-shadow: 0 0 30px rgba(168, 85, 247, 0.6), 0 0 50px rgba(168, 85, 247, 0.4);
-        }
-        
-        /* --- Tool card glow --- */
-        .tool-card-glow {
-            box-shadow: 0 0 10px rgba(34, 197, 94, 0.2); 
-            border: 1px solid rgba(34, 197, 94, 0.3);
-        }
-        .tool-card-glow:hover {
-            box-shadow: 0 0 25px rgba(34, 197, 94, 0.5); 
-            border-color: rgba(34, 197, 94, 0.8);
-        }
-        
-        /* FAQ accordion styles */
-        .faq-item summary {
-            cursor: pointer;
-            outline: none;
-        }
-        .faq-item[open] summary {
-            font-weight: 600;
-            color: #a855f7; /* Purple color when open */
-        }
-
-        /* Image and FAQ overlay animation */
-        .image-fader .fader-item {
-            position: absolute;
-            inset: 0;
-            transition: opacity 0.7s ease-in-out;
-        }
-        .image-fader .faq-overlay {
-            opacity: 0;
-        }
-        
-        /* Purchase counter animation */
-        .counter-pop {
-            animation: pop 0.6s ease-in-out;
-        }
-        @keyframes pop {
-            0% { transform: scale(1); opacity: 0.8; }
-            50% { transform: scale(1.05); opacity: 1; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        /* Motivational Text Slider Styles */
-        .text-slider-container {
-            height: 30px;
-            position: relative;
-            overflow: hidden;
-        }
-        .motivational-text {
-            position: absolute;
-            width: 100%;
-            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
-            opacity: 0;
-            transform: translateX(20px);
-        }
-        .motivational-text.active {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .motivational-text.exiting {
-            opacity: 0;
-            transform: translateX(-20px);
-        }
-        
-        /* Breathing light effect for headings */
-        .breathing-heading {
-            animation: breathing-light 3s infinite ease-in-out;
-        }
-        @keyframes breathing-light {
-            0% { text-shadow: 0 0 5px rgba(34, 211, 238, 0.3); }
-            50% { text-shadow: 0 0 20px rgba(34, 211, 238, 0.8), 0 0 30px rgba(34, 211, 238, 0.5); }
-            100% { text-shadow: 0 0 5px rgba(34, 211, 238, 0.3); }
-        }
-        
-        /* Spark Animation */
-        @keyframes text-spark {
-            0%, 100% { text-shadow: none; }
-            50% {
-                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 40px #22d3ee, 0 0 80px #22d3ee;
-            }
-        }
-        @keyframes header-border-spark {
-            0%, 100% { border-color: transparent; box-shadow: none; }
-            50% {
-                border-color: #22d3ee;
-                box-shadow: 0 0 20px #22d3ee, inset 0 0 10px #22d3ee;
-            }
-        }
-
-        /* New Glowing Green Button Style */
-        .glowing-green-btn {
-            background-color: #22c55e; /* green-500 */
-            box-shadow: 0 0 15px rgba(34, 197, 94, 0.6), 0 0 25px rgba(34, 197, 94, 0.4);
-            animation: glowing-pulse 2s infinite ease-in-out;
-        }
-
-        @keyframes glowing-pulse {
-            0% {
-                box-shadow: 0 0 15px rgba(34, 197, 94, 0.6), 0 0 25px rgba(34, 197, 94, 0.4);
-            }
-            50% {
-                box-shadow: 0 0 30px rgba(34, 197, 94, 1), 0 0 50px rgba(34, 197, 94, 0.7);
-            }
-            100% {
-                box-shadow: 0 0 15px rgba(34, 197, 94, 0.6), 0 0 25px rgba(34, 197, 94, 0.4);
-            }
-        }
-
-        /* NEW: Glowing Cyan Button Style */
-        .glowing-cyan-btn {
-            background-color: #06b6d4; /* cyan-500 */
-            box-shadow: 0 0 15px rgba(6, 182, 212, 0.6), 0 0 25px rgba(6, 182, 212, 0.4);
-            animation: glowing-pulse-cyan 2s infinite ease-in-out;
-        }
-
-        @keyframes glowing-pulse-cyan {
-            0% {
-                box-shadow: 0 0 15px rgba(6, 182, 212, 0.6), 0 0 25px rgba(6, 182, 212, 0.4);
-            }
-            50% {
-                box-shadow: 0 0 30px rgba(6, 182, 212, 1), 0 0 50px rgba(6, 182, 212, 0.7);
-            }
-            100% {
-                box-shadow: 0 0 15px rgba(6, 182, 212, 0.6), 0 0 25px rgba(6, 182, 212, 0.4);
-            }
-        }
-        
-        /* --- Styles for Background Effects --- */
-        #three-bg, #combinedCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-        #three-bg {
-            z-index: -2; /* Deepest background layer */
-        }
-        #combinedCanvas {
-            z-index: -1; /* Layer on top of 3D, behind content */
-        }
-        
-        /* Make content backgrounds semi-transparent to see the effect through them */
-        .bg-gray-900 {
-             background-color: rgba(12, 2, 29, 0.8) !important;
-        }
-        .bg-black {
-             background-color: rgba(0, 0, 0, 0.85) !important;
-        }
-        .bg-gray-800 {
-            background-color: rgba(31, 41, 55, 0.85) !important;
-        }
-
-        /* --- Styles for Promo Video (Mobile First) --- */
-        .promo-video-container {
-            width: 100%;
-            max-width: 24rem; /* max-w-sm */
-            margin-top: 1.5rem; /* mt-6 */
-            border: 2px solid #a855f7;
-            border-radius: 10px;
-            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
-            background-color: #000;
-        }
-        
-        .floating-video-header {
-            padding: 4px 8px;
-            background-color: #a855f7;
-            color: white;
-            font-size: 0.8rem;
-            font-weight: bold;
-            text-align: center;
-        }
-
-        .video-wrapper-promo {
-            position: relative;
-            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
-            height: 0;
-            overflow: hidden; /* Ensures button stays inside rounded corners */
-            border-bottom-left-radius: 8px;
-            border-bottom-right-radius: 8px;
-        }
-        
-        .video-wrapper-promo iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        #mute-promo-video {
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-            background-color: rgba(0, 0, 0, 0.6);
-            color: white;
-            border: 1px solid white;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1001;
-            transition: background-color 0.3s;
-        }
-        #mute-promo-video:hover {
-            background-color: rgba(168, 85, 247, 0.8);
-        }
-        #mute-promo-video svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        /* Desktop Styles for Promo Video */
-        @media (min-width: 768px) {
-            .promo-video-container {
-                position: fixed;
-                bottom: 20px;
-                right: 20px;
-                width: 320px;
-                max-width: none;
-                margin-top: 0;
-                z-index: 1000;
-                transform: translateX(120%);
-                transition: transform 0.5s ease-in-out;
-                display: block !important; /* Ensure it's visible */
-            }
-
-            .promo-video-container.is-visible {
-                transform: translateX(0);
-            }
-        }
-        
-        /* Combo Text Glow */
-        .combo-text-glow {
-            text-shadow: 0 0 8px rgba(240, 171, 252, 0.6);
-        }
-    </style>
-
+    <!-- Meta Pixel Code -->
     <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -368,813 +38,898 @@
     <noscript><img height="1" width="1" style="display:none"
     src="https://www.facebook.com/tr?id=1128526625555144&ev=PageView&noscript=1"
     /></noscript>
-    </head>
-<body class="text-white">
 
-    <div id="three-bg"></div>
+    <!-- Apply saved theme before paint -->
+    <script>
+    try {
+        var _t = localStorage.getItem('tsa_theme');
+        document.documentElement.setAttribute('data-theme', _t === 'light' ? 'light' : 'dark');
+    } catch (e) {}
+    </script>
+</head>
+<body>
+
+    <div id="scrollProgress" aria-hidden="true"></div>
+    <div class="studio-backdrop" aria-hidden="true"></div>
+    <div class="studio-wave-texture" aria-hidden="true"></div>
     <canvas id="combinedCanvas"></canvas>
 
-    <header class="bg-black shadow-lg">
-        <div class="container mx-auto text-center px-4 header-container w-full">
-            <h1 class="header-title font-teko">
-                <span class="letter white">T</span><span class="letter white">E</span><span class="letter white">C</span><span class="letter white">H</span>
-                <span class="letter space"></span>
-                <span class="letter orange">S</span><span class="letter orange">E</span><span class="letter orange">E</span><span class="letter orange">K</span><span class="letter orange">E</span><span class="letter orange">R</span>
-                <span class="letter space"></span>
-                <span class="letter white spark-source">ACADEMY</span>
-            </h1>
-            <div class="text-slider-container text-gray-300 mt-2 text-lg font-bangla">
-                <p id="motivationalText" class="motivational-text active">আপনার স্কিল ডেভেলপমেন্টের সেরা ঠিকানা</p>
+    <!-- Sticky Glass Header (100% Tech Seeker Academy Branding — ZERO Shobdo / Admin link) -->
+    <header class="nav-bar sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+            <a href="index.html" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+                <img src="favicon.png" alt="Tech Seeker Academy" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-cyan-400/80 logo-icon-glow shrink-0" />
+                <span class="brand-logo-text text-[13.5px] sm:text-xl lg:text-[1.45rem] header-title truncate">
+                    <span class="letter brand-orange" style="--i:0">T</span><span class="letter brand-orange" style="--i:1">E</span><span class="letter brand-orange" style="--i:2">C</span><span class="letter brand-orange" style="--i:3">H</span>
+                    <span class="mx-0.5 sm:mx-1"></span>
+                    <span class="letter brand-white" style="--i:4">S</span><span class="letter brand-white" style="--i:5">E</span><span class="letter brand-white" style="--i:6">E</span><span class="letter brand-white" style="--i:7">K</span><span class="letter brand-white" style="--i:8">E</span><span class="letter brand-white" style="--i:9">R</span>
+                    <span class="mx-0.5 sm:mx-1"></span>
+                    <span class="text-spark"><span class="letter brand-cyan" style="--i:10">A</span><span class="letter brand-cyan" style="--i:11">C</span><span class="letter brand-cyan" style="--i:12">A</span><span class="letter brand-cyan" style="--i:13">D</span><span class="letter brand-cyan" style="--i:14">E</span><span class="letter brand-cyan" style="--i:15">M</span><span class="letter brand-cyan" style="--i:16">Y</span></span>
+                </span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-0.5 font-bangla">
+                <a href="#published-courses" class="nav-link">কোর্স</a>
+                <a href="#ai-tools" class="nav-link">AI সফটওয়্যার</a>
+                <a href="#digital-tools" class="nav-link">ডিজিটাল টুলস</a>
+                <a href="#free-courses" class="nav-link">ফ্রি কোর্স</a>
+                <a href="#skills-store" class="nav-link">স্কিল ও প্রম্পট</a>
+                <a href="#mentor" class="nav-link">মেন্টর</a>
+            </nav>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
+                    <span id="themeIcon">🌙</span>
+                    <span id="themeLabel" class="hidden sm:inline">Dark</span>
+                </button>
+                <button id="mobileMenuBtn" type="button" aria-label="Menu" class="lg:hidden theme-btn w-9 h-9 rounded-xl flex items-center justify-center text-base font-bold">☰</button>
             </div>
         </div>
+
+        <!-- Mobile Drawer Navigation -->
+        <nav id="mobileNavDrawer" class="hidden lg:hidden mobile-nav px-4 py-3 flex flex-col gap-1 font-bangla">
+            <a href="#published-courses" class="nav-link py-2">🎓 মাস্টার কোর্স</a>
+            <a href="#ai-tools" class="nav-link py-2">⚡ AI সফটওয়্যার</a>
+            <a href="#digital-tools" class="nav-link py-2">💎 ডিজিটাল টুলস ও সাবস্ক্রিপশন</a>
+            <a href="#free-courses" class="nav-link py-2">🎬 ফ্রি কোর্স হাব</a>
+            <a href="#skills-store" class="nav-link py-2">🧠 স্কিল ও প্রম্পট স্টোর</a>
+            <a href="#mentor" class="nav-link py-2">👤 মেন্টর</a>
+            <a href="#youtube-channel" class="nav-link py-2">▶ জনপ্রিয় ভিডিও</a>
+        </nav>
     </header>
 
-    <main class="container mx-auto px-4 py-16">
+    <!-- Live Preview Banner (shown ONLY when opened via admin.html?preview=1) -->
+    <div id="previewBanner" class="hidden bg-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold text-center py-2 px-4">
+        👁️ লাইভ প্রিভিউ মোড — আপনি Admin Dashboard-এর ড্রাফট দেখছেন। পাবলিশ করতে Admin-এ ফিরে "1-Click Publish" চাপুন।
+    </div>
 
-        <section id="published-courses" class="mb-20">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 font-bangla breathing-heading"><span class="text-cyan-400">প্রকাশিত</span> কোর্স</h2>
-            <div class="flex flex-col items-center">
-                <div class="bg-gray-900 border border-purple-900 rounded-xl overflow-hidden card-glow published-card-glow max-w-sm">
-                    
-                    <div class="relative w-full h-56 image-fader">
-                        <div class="fader-item course-image">
-                            <img src="3d-animation-course.png" onerror="this.onerror=null;this.src='https://placehold.co/800x450/a855f7/ffffff.png?text=Course+Image';" alt="3D Animation Course" class="w-full h-full object-cover">
-                        </div>
-                        
-                        <div class="fader-item faq-overlay bg-black bg-opacity-90 flex items-center justify-center p-6">
-                            <div class="text-left w-full h-full overflow-y-auto">
-                                <h4 class="text-2xl font-bold text-purple-400 mb-4 text-center font-bangla">সাধারণ জিজ্ঞাসা</h4>
-                                <details class="faq-item bg-gray-800 p-3 rounded-lg mb-2">
-                                    <summary class="font-semibold font-bangla">এই কোর্সটি কী নিয়ে?</summary>
-                                    <p class="mt-2 text-gray-300 font-bangla text-sm">এটি USA মার্কেটকে টার্গেট করে AI দিয়ে অটোমেশনের মাধ্যমে ভাইরাল শর্টস ভিডিও তৈরি করার একটি A to Z মেথড যা আপনাকে ৬ থেকে ১২ মাসের মধ্যে  হাজার ডলার আর্নিং রেঞ্জে নিয়ে যাবে যদি আপনি সঠিকভাবে কাজ করতে পারেন ।</p>
-                                </details>
-                                <details class="faq-item bg-gray-800 p-3 rounded-lg mb-2">
-                                    <summary class="font-semibold font-bangla">এটা কি লাইভ কোর্স নাকি প্রি-রেকর্ডেড?</summary>
-                                    <p class="mt-2 text-gray-300 font-bangla text-sm">এটি একটি ৬ ঘন্টার প্রি-রেকর্ডেড কোর্স, যার লাইফটাইম অ্যাক্সেস পাবেন এবং আপনি আপনার সময় মতো নিজের পিসিতে বসে অনলাইন বা অফলাইনে দেখতে পারবেন।</p>
-                                </details>
-                                <details class="faq-item bg-gray-800 p-3 rounded-lg mb-2">
-                                    <summary class="font-semibold font-bangla">এই কোর্সটি কাদের জন্য?</summary>
-                                    <p class="mt-2 text-gray-300 font-bangla text-sm">যারা দীর্ঘদিন ধরে ইউটিউব বা অনলাইনে সফল হতে চাইছেন কিন্তু সঠিক গাইডলাইন পাচ্ছেন না, তাদের জন্য। ছাত্র, চাকরিজীবী বা গৃহিণী, যারা একটি বাড়তি আয়ের পথ তৈরি করতে চান, যা আপনাকে চাকরির আগেই একজন সাধারণ চাকরিজীবীর চেয়ে বেশি আয়ের সুযোগ করে দেবে।</p>
-                                </details>
-                                <details class="faq-item bg-gray-800 p-3 rounded-lg mb-2">
-                                    <summary class="font-semibold font-bangla">আমি কি মোবাইল দিয়ে এই কাজ করতে পারবো?</summary>
-                                    <p class="mt-2 text-gray-300 font-bangla text-sm">বর্তমানে এই কোর্সের সম্পূর্ণ সুবিধা পেতে একটি পিসি বা ল্যাপটপ প্রয়োজন, কারণ কোর্সে  কিছু  অ্যাপ থাকবে পিসি ভার্সন, তবে আমরা শীঘ্রই মোবাইল ব্যবহারকারীদের জন্য একটি অ্যাপ নিয়ে আসছি। অ্যাপটি তৈরি হয়ে গেলেই আপডেট জানিয়ে দেওয়া হবে।</p>
-                                </details>
-                                <details class="faq-item bg-gray-800 p-3 rounded-lg">
-                                    <summary class="font-semibold font-bangla">কোর্স শেষে সাপোর্ট কিভাবে পাবো?</summary>
-                                    <p class="mt-2 text-gray-300 font-bangla text-sm"> কোর্সটি এমনভাবে ডিজাইন করা হয়েছে যাতে আপনার করা, সকল সম্ভব  প্রশ্নের অ্যানসার করা হয়েছে এবং অত্যন্ত ডিটেলসে সবকিছু বোঝানো হয়েছে যে আপনার নতুন করে কিছু জানার প্রয়োজন হবে না  তারপরও  আপনি যদি চান কোর্স শেষে  Tech Seeker Academy-এর ফেসবুক গ্রুপে যোগ দেওয়ার সুযোগ পাবেন অথবা আমাদের প্রিমিয়াম পেইড টেলিগ্রাম কমিউনিটি, এই গ্রুপগুলোতে কোর্স সম্পর্কিত সকল আপডেট শেয়ার করা হবে এবং সদস্যরা নিজেদের মধ্যে আলোচনা করে সমস্যার সমাধান করতে পারেন। আমিও সেখানে যথাসম্ভব সাহায্য করার চেষ্টা করি।</p>
-                                </details>
+    <main>
+        <!-- Section 1: Founder-Led Academy Hero -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-10 lg:pt-10 lg:pb-14">
+            <div class="grid lg:grid-cols-[1.06fr_0.94fr] gap-7 lg:gap-10 items-center">
+                <div class="reveal-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full t-subbox text-[11px] font-bold tracking-wide t-soft mb-3.5">
+                        <span class="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse"></span>
+                        <span id="heroEyebrow">TECH SEEKER ACADEMY • CREATOR ECOSYSTEM</span>
+                    </div>
+
+                    <h1 id="heroHeadline" class="font-display text-3xl sm:text-4xl lg:text-[3.05rem] font-extrabold leading-[1.15] tracking-tight t-text mb-2.5">
+                        ভবিষ্যতের <span class="brand-orange">AI স্কিল</span> ও <span class="brand-cyan">অটোমেশন</span> এখন আপনার হাতে
+                    </h1>
+
+                    <div class="text-slider-container text-sm sm:text-base font-semibold text-cyan-300 text-cyan-adapt mb-3 max-w-xl">
+                        <p id="motivationalText" class="motivational-text active">আপনার স্কিল ডেভেলপমেন্টের সেরা ঠিকানা</p>
+                    </div>
+
+                    <p id="heroIntro" class="t-soft text-sm sm:text-[15px] leading-relaxed max-w-xl mb-5">
+                        USA মার্কেট টার্গেটেড <strong class="t-text">AI Automation মাস্টার কোর্স</strong>, নিজস্ব ডেস্কটপ AI সফটওয়্যার, ফ্রি কোর্স ও রেডিমেড প্রম্পট-স্কিল লাইব্রেরি—সবকিছু সহজভাবে এক জায়গায়।
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                        <a href="#published-courses" class="glowing-green-btn inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-[15px] font-bangla">
+                            <span>🎓</span><span>মাস্টার কোর্স দেখুন</span>
+                        </a>
+                        <a href="#ai-tools" class="glowing-orange-btn inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl font-bold text-sm sm:text-[15px] font-bangla">
+                            <span>⚡</span><span>AI সফটওয়্যার দেখুন</span>
+                        </a>
+                        <a href="#free-courses" class="btn-outline-adapt inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm font-bangla">
+                            <span>🎬</span><span>ফ্রি কোর্স</span>
+                        </a>
+                    </div>
+
+                    <div id="heroStats" class="grid grid-cols-3 gap-4 max-w-sm pt-4 border-t t-divider"></div>
+                </div>
+
+                <!-- Right Portrait + 2 Quick-Jump Cards -->
+                <div class="reveal-right">
+                    <div class="studio-card portrait-card-glow tilt-card rounded-2xl p-2.5">
+                        <div class="relative aspect-[3/2] rounded-xl overflow-hidden bg-[#06070B]">
+                            <img id="heroMentorImg" src="14.png" alt="Tasin — Founder & Lead Mentor, Tech Seeker Academy" class="w-full h-full object-cover object-top" />
+                            <div class="portrait-scrim absolute inset-0"></div>
+                            <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2">
+                                <div>
+                                    <p id="heroMentorName" class="font-display text-base sm:text-lg font-bold text-white leading-tight">Tasin</p>
+                                    <p id="heroMentorRole" class="text-[11px] text-slate-300 font-medium">Founder &amp; Lead Mentor</p>
+                                </div>
+                                <span id="heroMentorTag" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-black/70 border border-cyan-400/50 text-cyan-300">Tech Seeker</span>
                             </div>
+                        </div>
+
+                        <div class="mt-2 grid sm:grid-cols-2 gap-2">
+                            <a href="#published-courses" class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl t-subbox hover:border-emerald-400/60 transition">
+                                <div class="min-w-0">
+                                    <p class="text-[9px] font-bold uppercase tracking-wider text-emerald-400 text-green-glow">01 • Master Course</p>
+                                    <p id="quickCourseText" class="text-xs font-bold t-text truncate">3D Shorts <span class="text-emerald-400 text-green-glow">(1000৳)</span></p>
+                                </div>
+                                <span class="text-emerald-400 text-sm font-bold shrink-0">→</span>
+                            </a>
+                            <a href="#skills-store" class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl t-subbox hover:border-cyan-400/60 transition">
+                                <div class="min-w-0">
+                                    <p class="text-[9px] font-bold uppercase tracking-wider brand-cyan">02 • Free &amp; Paid</p>
+                                    <p class="text-xs font-bold t-text truncate">Prompts &amp; Skill Store</p>
+                                </div>
+                                <span class="brand-cyan text-sm font-bold shrink-0">→</span>
+                            </a>
                         </div>
                     </div>
-                    
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold text-white mb-3">Viral 3D Shorts AI Automation Mastery- Dominate USA Market</h3>
-                        <div class="flex items-baseline justify-between my-4">
-                             <p class="text-3xl font-bold text-green-400">2500৳</p>
-                             <p class="text-lg text-red-500 line-through ml-2">5000৳</p>
-                        </div>
-                         <div id="purchase-counter" class="mt-4 text-center bg-gray-800 text-yellow-300 py-2 px-4 rounded-lg font-semibold font-bangla">
-                            </div>
-                        <div id="timer" class="mt-4 text-center bg-red-600 text-white py-2 px-4 rounded-lg font-semibold font-bangla text-sm whitespace-nowrap overflow-x-auto">
-                            </div>
-                        <a href="2payment.html" class="course-link block w-full text-white font-bold text-center py-3 px-6 mt-4 rounded-lg hover:bg-green-600 transition-all duration-300 transform hover:scale-105 glowing-green-btn">
-                            বিস্তারিত দেখুন
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Published Master Courses (Dynamic from site-data.js) -->
+        <section id="published-courses" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+            <div class="text-center max-w-xl mx-auto mb-6 reveal-3d">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-purple-400 text-purple-adapt mb-1">— PUBLISHED MASTER COURSES</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text"><span class="brand-cyan">প্রকাশিত</span> কোর্স</h2>
+            </div>
+
+            <div id="coursesContainer" class="space-y-6"></div>
+
+            <!-- Collapsible Upcoming Courses Drawer -->
+            <details id="upcoming-courses" class="studio-details mt-4 studio-card rounded-xl reveal-3d">
+                <summary class="px-4 py-3 flex items-center justify-between gap-3 hover:bg-white/[0.03] transition">
+                    <span id="upcomingCountLabel" class="font-bold text-xs sm:text-sm t-text">🚀 আপকামিং কোর্সগুলো দেখুন</span>
+                    <span class="chev brand-cyan text-base leading-none">⌄</span>
+                </summary>
+                <div id="upcomingCoursesGrid" class="px-4 pb-4 pt-2.5 border-t t-divider grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+            </details>
+        </section>
+
+        <!-- Section 3: AI Software & Tools (Dynamic from site-data.js) -->
+        <section id="ai-tools" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+            <div class="text-center max-w-xl mx-auto mb-6 reveal-3d">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-400 text-green-glow mb-1">— DESKTOP AI SOFTWARE</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text"><span class="text-emerald-400 text-green-glow">AI</span> সফটওয়্যার ও টুলস</h2>
+            </div>
+
+            <div id="softwareGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <div id="comingSoonToolsGrid" class="grid sm:grid-cols-2 gap-3 mt-4 reveal-3d"></div>
+        </section>
+
+        <!-- Section 3.5: Digital Tools & Subscriptions Store (Dynamic + Auto USD->BDT Pricing) -->
+        <section id="digital-tools" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— DIGITAL SUBSCRIPTIONS &amp; ACCOUNTS</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">ডিজিটাল <span class="brand-orange">টুলস</span> ও <span class="brand-cyan">সাবস্ক্রিপশন</span></h2>
+                    <p class="text-xs sm:text-sm t-muted mt-0.5">Gemini, ChatGPT, Canva, VPN, Veo 3 সহ সব প্রিমিয়াম টুলস — দাম ও ডেলিভারির নিয়ম আগেই দেখে নিন</p>
+                </div>
+                <div id="digitalToolsFilters" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="digitalToolsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            <p class="text-[11px] t-muted text-center mt-5">
+                ℹ️ প্রতিটি টুলের ডেলিভারি পদ্ধতি, ওয়ারেন্টি ও নিয়ম আলাদা। অর্ডারের আগে আমাদের <a href="terms/" class="brand-cyan underline">Terms &amp; Service</a> দেখে নিন।
+            </p>
+        </section>
+
+        <!-- Section 4: NEW Free Courses Hub (Dynamic YouTube Library) -->
+        <section id="free-courses" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— 100% FREE LEARNING</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">ফ্রি <span class="brand-orange">কোর্স</span> ও টিউটোরিয়াল হাব</h2>
+                    <p class="text-xs sm:text-sm t-muted mt-0.5">কোনো টাকা লাগবে না—ক্লিক করলেই এখানেই প্লে হবে</p>
+                </div>
+                <div id="freeCourseFilters" class="flex flex-wrap gap-2"></div>
+            </div>
+            <div id="freeCoursesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </section>
+
+        <!-- Section 5: NEW Free & Paid Skills + Prompts Store -->
+        <section id="skills-store" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— PROMPTS &amp; SKILL VAULT</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">স্কিল ফাইল ও <span class="brand-cyan">AI প্রম্পট</span> স্টোর</h2>
+                    <p class="text-xs sm:text-sm t-muted mt-0.5">ফ্রি প্রম্পট ১-ক্লিকে কপি করুন, আর প্রো প্যাক ম্যানুয়ালি bKash/Nagad-এ নিন</p>
+                </div>
+                <div id="skillsFilters" class="flex flex-wrap gap-2">
+                    <button type="button" class="filter-pill active" data-sp-filter="all">সবগুলো</button>
+                    <button type="button" class="filter-pill" data-sp-filter="free">ফ্রি</button>
+                    <button type="button" class="filter-pill" data-sp-filter="paid">পেইড</button>
+                    <button type="button" class="filter-pill" data-sp-filter="Prompt">Prompts</button>
+                    <button type="button" class="filter-pill" data-sp-filter="Skill File">Skill Files</button>
+                </div>
+            </div>
+            <div id="skillsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- Section 6: Mentor Showcase (YouTube Button ONLY — ZERO Shobdo) -->
+        <section id="mentor" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 border-t t-divider">
+            <div class="studio-card portrait-card-glow tilt-card rounded-2xl p-5 sm:p-7 reveal-3d">
+                <div class="grid md:grid-cols-[0.75fr_1.25fr] gap-6 items-center">
+                    <div class="aspect-[3/2] rounded-xl overflow-hidden border border-cyan-400/35 bg-[#06070B] shadow-xl">
+                        <img id="mentorSectionImg" src="14.png" alt="Mentor Tasin" class="w-full h-full object-cover object-top" />
+                    </div>
+                    <div class="text-center md:text-left">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— আপনার মেন্টরের সাথে পরিচিত হন</p>
+                        <h2 id="mentorSectionName" class="font-display text-2xl sm:text-3xl font-extrabold t-text mb-2">Tasin</h2>
+                        <p id="mentorSectionBio" class="t-soft text-xs sm:text-sm leading-relaxed mb-5">
+                            YouTuber | Creative Strategist | AI-Driven Content Creator | Prompt Engineer | Tech Reviewer &amp; Educator | Automation Enthusiast
+                        </p>
+                        <a id="mentorYtLink" href="https://www.youtube.com/@techseeker-tasin" target="_blank" rel="noopener" class="glowing-cyan-btn inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-extrabold font-bangla">
+                            <span>▶</span>
+                            <span>YouTube চ্যানেল দেখুন</span>
                         </a>
                     </div>
                 </div>
-
-                <div id="promo-video" class="promo-video-container">
-                    <div class="floating-video-header font-bangla">কোর্স প্রোমো</div>
-                    <div class="video-wrapper-promo">
-                        <div id="promo-player"></div>
-                        <button id="mute-promo-video">
-                            </button>
-                    </div>
-                </div>
-
-                <button id="askGptBtn" class="mt-6 bg-purple-600 text-white font-bold py-3 px-6 rounded-full hover:bg-purple-700 transition-all duration-300 shadow-lg shadow-purple-500/40 transform hover:scale-105 font-bangla">
-                    ✨ AI এক্সপার্টকে জিজ্ঞেস করুন
-                </button>
             </div>
         </section>
 
-        <!-- --- MODIFIED: AI Tools Section (Updated Colors and Sizing) --- -->
-        <section id="ai-tools" class="mb-20">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 font-bangla breathing-heading"><span class="text-green-400">AI</span> টুলস</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Card 1: Ultimate AI Automationer (COMBO) -->
-                <!-- CHANGED: Border color to Cyan (from Green) -->
-                <div class="bg-gray-900 rounded-xl overflow-hidden card-glow tool-card-glow flex flex-col relative border border-cyan-500">
-                    <div class="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg z-10 animate-pulse">BEST VALUE</div>
-                    <div class="h-48 bg-black">
-                        <!-- Video or Main Image -->
-                        <iframe src="https://www.youtube.com/embed/THZysAwWg3Y?controls=1&rel=0&playsinline=1&modestbranding=1" title="Ultimate Tool" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full"></iframe>
-                    </div>
-
-                    <div class="p-5 flex-grow flex flex-col">
-                        <h3 class="text-2xl font-bold text-cyan-400 mb-2 uppercase">ULTIMATE AI AUTOMATIONER</h3>
-                        <p class="text-gray-300 font-bangla text-sm mb-3">এটি একটি অল-ইন-ওয়ান অটোমেশন টুল, যা আপনার কনটেন্ট তৈরির ৮০% কাজ কমিয়ে দেবে!</p>
-                        
-                        <!-- Combo Offer Text -->
-                        <div class="bg-gray-800/50 p-3 rounded-lg border border-purple-500/30 mb-4">
-                            <p class="text-xs text-gray-400 font-bold mb-1">🔥 স্পেশাল কম্বো অফার - সাথে ফ্রি পাচ্ছেন:</p>
-                            <ul class="text-sm font-bold space-y-1">
-                                <li class="text-green-400 combo-text-glow flex items-center">
-                                    <span class="mr-2">✨</span> PROMPT TO IMAGE UNLIMITED, ANY SOCIAL MEDIA VIDEO DOWNLOADER APP LIFETIME
-                                </li>
-                                <li class="text-orange-400 combo-text-glow flex items-center">
-                                    <span class="mr-2">🎙️</span> VOICE & SCRIPT STUDIO AND LOCALLY UNLIMITED FREE VOCIE CLONE/VOICE SETUP GUIDE APP LIFETIME
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="mt-auto">
-                            <div class="flex items-baseline justify-between mb-4">
-                                <p class="text-3xl font-bold text-green-400">৳ 5,000 টাকা <span class="text-sm font-normal text-gray-400">/ লাইফটাইম</span></p>
-                            </div>
-                            <!-- CHANGED: Button Class to glowing-cyan-btn (Defined in Style) -->
-                            <a href="uaa-payment.html" class="block w-full text-white font-bold text-center py-3 rounded-lg glowing-cyan-btn transition-transform transform hover:scale-105 font-bangla">
-                                বিস্তারিত দেখুন এবং সাবস্ক্রিপশন কিনুন
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: Voice & Script Studio (Single) -->
-                <div class="bg-gray-900 rounded-xl overflow-hidden card-glow tool-card-glow flex flex-col border-t-4 border-orange-500">
-                    <div class="h-48 bg-black">
-                        <img src="voice_tool.png" onerror="this.onerror=null;this.src='https://placehold.co/800x450/0c111d/22d3ee.png?text=Voice+Studio';" alt="Voice & Script Studio" class="object-cover w-full h-full">
-                    </div>
-                    <div class="p-5 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold text-orange-500 mb-2 uppercase">VOICE & SCRIPT STUDIO</h3>
-                        <p class="text-gray-300 font-bangla text-sm mb-4">অটোমেটেড স্ক্রিপ্ট জেনারেশন এবং হাই-কোয়ালিটি ভয়েসওভার তৈরির জন্য পারফেক্ট টুল।</p>
-                        
-                        <div class="mt-auto">
-                            <div class="flex items-baseline justify-between mb-4">
-                                <p class="text-3xl font-bold text-white">৳৯৯৯ <span class="text-sm font-normal text-gray-400">/ লাইফটাইম</span></p>
-                            </div>
-                            <a href="voice-payment.html" class="block w-full bg-orange-600 hover:bg-orange-700 text-white font-bold text-center py-3 rounded-lg transition-all font-bangla">
-                                এখনই কিনুন
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Prompt to Image Unlimited (Single) -->
-                <div class="bg-gray-900 rounded-xl overflow-hidden card-glow tool-card-glow flex flex-col border-t-4 border-green-500">
-                    <div class="h-48 bg-black">
-                        <img src="image_tool.png" onerror="this.onerror=null;this.src='https://placehold.co/800x450/0c111d/a855f7.png?text=Image+Tool';" alt="Prompt to Image Unlimited" class="object-cover w-full h-full">
-                    </div>
-                    <div class="p-5 flex-grow flex flex-col">
-                        <h3 class="text-xl font-bold text-green-500 mb-2 uppercase">PROMPT TO IMAGE UNLIMITED</h3>
-                        <p class="text-gray-300 font-bangla text-sm mb-4">আনলিমিটেড ইমেজ জেনারেশন প্রম্পট তৈরি করুন এবং আপনার ভিডিওর সিন ভিজ্যুয়ালাইজ করুন।</p>
-                        
-                        <div class="mt-auto">
-                            <div class="flex items-baseline justify-between mb-4">
-                                <p class="text-3xl font-bold text-white">৳৪৯৯ <span class="text-sm font-normal text-gray-400">/ লাইফটাইম</span></p>
-                            </div>
-                            <a href="image-payment.html" class="block w-full bg-green-600 hover:bg-green-700 text-white font-bold text-center py-3 rounded-lg transition-all font-bangla">
-                                এখনই কিনুন
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TBA Cards (Moved Down & Resized) -->
-                <!-- Card 4: AI Thumbnail Generator -->
-                <div class="bg-gray-900/60 border border-gray-800 rounded-xl overflow-hidden opacity-70 hover:opacity-100 transition-opacity">
-                    <!-- CHANGED: Replaced aspect-w-16 with h-48 to match other cards -->
-                    <div class="h-48 bg-gray-800 flex items-center justify-center relative">
-                        <img src="https://api.dicebear.com/8.x/shapes/svg?seed=Thumbnail&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=22c55e,0c111d" alt="AI Thumbnail Generator" class="w-full h-full object-cover opacity-50">
-                        <span class="absolute text-white font-bold text-xl font-bangla bg-black/50 px-3 py-1 rounded">COMING SOON</span>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-bold text-gray-400 mb-2 uppercase">AI THUMBNAIL GENERATOR</h3>
-                        <p class="text-gray-500 font-bangla text-xs mb-3">এক ক্লিকে আপনার ভিডিওর জন্য আকর্ষণীয় থাম্বনেইল তৈরি করুন।</p>
-                        <p class="text-xl font-bold text-gray-600">৳TBA</p>
-                        <button class="w-full bg-gray-800 text-gray-500 font-bold py-2 mt-3 rounded cursor-not-allowed">শীঘ্রই আসছে</button>
-                    </div>
-                </div>
-
-                <!-- Card 5: AI SEO Helper -->
-                <div class="bg-gray-900/60 border border-gray-800 rounded-xl overflow-hidden opacity-70 hover:opacity-100 transition-opacity">
-                    <!-- CHANGED: Replaced aspect-w-16 with h-48 to match other cards -->
-                    <div class="h-48 bg-gray-800 flex items-center justify-center relative">
-                        <img src="https://api.dicebear.com/8.x/shapes/svg?seed=SEO&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=22c55e,0c111d" alt="AI SEO Helper" class="w-full h-full object-cover opacity-50">
-                        <span class="absolute text-white font-bold text-xl font-bangla bg-black/50 px-3 py-1 rounded">COMING SOON</span>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-bold text-gray-400 mb-2 uppercase">AI SEO HELPER</h3>
-                        <p class="text-gray-500 font-bangla text-xs mb-3">ভিডিওর জন্য সেরা টাইটেল, ডেসক্রিপশন এবং ট্যাগ খুঁজে বের করুন।</p>
-                        <p class="text-xl font-bold text-gray-600">৳TBA</p>
-                        <button class="w-full bg-gray-800 text-gray-500 font-bold py-2 mt-3 rounded cursor-not-allowed">শীঘ্রই আসছে</button>
-                    </div>
-                </div>
-
+        <!-- Section 7: Popular Videos -->
+        <section id="youtube-channel" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14 border-t t-divider">
+            <div class="text-center mb-6 reveal-3d">
+                <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— WATCH &amp; LEARN</p>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">আমাদের <span class="brand-cyan">জনপ্রিয়</span> ভিডিও</h2>
             </div>
+            <div id="popularVideosGrid" class="grid md:grid-cols-2 gap-5"></div>
         </section>
-        <!-- --- END MODIFIED SECTION --- -->
-
-        <section id="upcoming-courses" class="mb-20">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-10 font-bangla breathing-heading"><span class="text-cyan-400">শীঘ্রই</span> আসছে</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden card-glow upcoming-card-glow course-link"><img src="https://api.dicebear.com/8.x/shapes/svg?seed=AI-Tools&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=22d3ee,0c111d" alt="AI Content Creation" class="w-full h-48 object-cover"><div class="p-5"><h3 class="text-lg font-semibold h-16">LEARN CONTENT CREATION AI TOOLS (A-Z)</h3><p class="text-xl font-bold text-cyan-400 mt-2">00৳</p></div></div>
-                <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden card-glow upcoming-card-glow course-link"><img src="https://api.dicebear.com/8.x/shapes/svg?seed=Social-Media&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=a855f7,0c111d" alt="Social Media Automation" class="w-full h-48 object-cover"><div class="p-5"><h3 class="text-lg font-semibold h-16">ALL SOCIAL MEDIA AUTOMATION WITH AI</h3><p class="text-xl font-bold text-cyan-400 mt-2">00৳</p></div></div>
-                <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden card-glow upcoming-card-glow course-link"><img src="https://api.dicebear.com/8.x/shapes/svg?seed=SEO&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=ec4899,0c111d" alt="YouTube SEO" class="w-full h-48 object-cover"><div class="p-5"><h3 class="text-lg font-semibold h-16">MASTER YOUTUBE VIDEO SEO WITH AI</h3><p class="text-xl font-bold text-cyan-400 mt-2">00৳</p></div></div>
-                <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden card-glow upcoming-card-glow course-link"><img src="https://api.dicebear.com/8.x/shapes/svg?seed=Pro-Tricks&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=84cc16,0c111d" alt="Pro Account Tips" class="w-full h-48 object-cover"><div class="p-5"><h3 class="text-lg font-semibold h-16">PRO ACCOUNT FREE METHOD TIPS & TRICKS</h3><p class="text-xl font-bold text-cyan-400 mt-2">00৳</p></div></div>
-                <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden card-glow upcoming-card-glow course-link"><img src="https://api.dicebear.com/8.x/shapes/svg?seed=Sponsor&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=f59e0b,0c111d" alt="Sponsor and Affiliation" class="w-full h-48 object-cover"><div class="p-5"><h3 class="text-lg font-semibold h-16">UNLIMITED SPONSOR & AFFILIATION FOR 10X INCOME</h3><p class="text-xl font-bold text-cyan-400 mt-2">00৳</p></div></div>
-                <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden card-glow upcoming-card-glow course-link"><img src="https://api.dicebear.com/8.x/shapes/svg?seed=Video-Editing&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=ef4444,0c111d" alt="Video Editing" class="w-full h-48 object-cover"><div class="p-5"><h3 class="text-lg font-semibold h-16">VIDEO EDITING BASIC FOR CONTENT CREATION</h3><p class="text-xl font-bold text-cyan-400 mt-2">00৳</p></div></div>
-                <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden card-glow upcoming-card-glow course-link"><img src="https://api.dicebear.com/8.x/shapes/svg?seed=Script-Writing&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=14b8a6,0c111d" alt="Script Writing" class="w-full h-48 object-cover"><div class="p-5"><h3 class="text-lg font-semibold h-16">FUNDAMENTAL OF SCRIPT WRITING & STORYTELLING</h3><p class="text-xl font-bold text-cyan-400 mt-2">00৳</p></div></div>
-                <div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden card-glow upcoming-card-glow course-link"><img src="https://api.dicebear.com/8.x/shapes/svg?seed=Thumbnail&scale=85&radius=10&backgroundType=gradientLinear&backgroundColor=6366f1,0c111d" alt="Thumbnail Fundamental" class="w-full h-48 object-cover"><div class="p-5"><h3 class="text-lg font-semibold h-16">THUMBNAIL FUNDAMENTAL</h3><p class="text-xl font-bold text-cyan-400 mt-2">00৳</p></div></div>
-            </div>
-        </section>
-
-        <section id="mentor" class="py-20 bg-black rounded-xl my-20">
-            <div class="container mx-auto px-6">
-                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 font-bangla">আপনার <span class="text-cyan-400">মেন্টরের</span> সাথে পরিচিত হন</h2>
-                <div class="flex flex-col md:flex-row items-center justify-center gap-12">
-                    <img src="14.png" onerror="this.onerror=null;this.src='https://placehold.co/256x256/22d3ee/ffffff.png?text=Mentor';" alt="Mentor" class="w-56 h-56 md:w-64 md:h-64 rounded-full object-cover border-4 border-cyan-400 shadow-xl shadow-cyan-400/30">
-                    <div class="md:w-1/2 text-center md:text-left">
-                        <h3 class="text-3xl font-bold text-cyan-400">Tasin</h3>
-                        <p class="mt-4 text-md text-gray-300">YouTuber | Creative Strategist | AI-Driven Content Creator | Prompt Engineer | Tech Reviewer & Educator | Automation Enthusiast</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="text-center mb-20">
-             <a href="https://www.youtube.com/@techseeker-tasin" target="_blank" class="inline-block bg-cyan-500 text-white font-bold text-lg py-3 px-8 rounded-full hover:bg-cyan-600 transition-all duration-300 shadow-lg shadow-cyan-500/40 transform hover:scale-105">আমাদের ইউটিউব চ্যানেল ভিজিট করুন</a>
-        </section>
-
-        <section id="youtube-channel" class="py-20">
-            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 font-bangla">আমাদের <span class="text-cyan-400">জনপ্রিয়</span> ভিডিও</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="aspect-w-16 aspect-h-9"><iframe src="https://www.youtube.com/embed/0HGgh99JMac" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="rounded-lg shadow-xl"></iframe></div>
-                <div class="aspect-w-16 aspect-h-9"><iframe src="https://www.youtube.com/embed/97u8PgjXkdo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="rounded-lg shadow-xl"></iframe></div>
-            </div>
-        </section>
-
     </main>
 
-    <footer class="bg-black border-t border-cyan-500/30 py-8">
-        <div class="container mx-auto text-center text-gray-400">
-            <p class="font-bangla text-xl mb-4">আমাদের সাথে যুক্ত হন</p>
-            <div class="flex justify-center space-x-6 mb-6">
-                <a href="https://www.whatsapp.com/channel/0029VbB1wvIB4hdaHwPZg224" target="_blank" class="transition-transform transform hover:scale-110" aria-label="WhatsApp"><img src="whatsapp.png" alt="WhatsApp" class="w-10 h-10"></a>
-                <a href="https://shorturl.at/RqzYI" target="_blank" class="transition-transform transform hover:scale-110" aria-label="Facebook"><img src="facebook.png" alt="Facebook" class="w-10 h-10"></a>
-                <a href="https://t.me/techseekertasin" target="_blank" class="transition-transform transform hover:scale-110" aria-label="Telegram"><img src="telegram.png" alt="Telegram" class="w-10 h-10"></a>
-                <a href="https://www.youtube.com/@techseeker-tasin" target="_blank" class="transition-transform transform hover:scale-110" aria-label="YouTube"><img src="youtube.png" alt="YouTube" class="w-10 h-10"></a>
+    <!-- Floating Course Promo Video -->
+    <div id="promo-video" class="promo-video-container">
+        <div class="floating-video-header font-bangla">
+            <span>কোর্স প্রোমো</span>
+            <button type="button" id="close-promo-video" class="promo-close-btn" title="লুকান">&times;</button>
+        </div>
+        <div class="video-wrapper-promo">
+            <div id="promo-player"></div>
+            <button id="mute-promo-video" aria-label="Mute or Unmute promo video"></button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t t-divider py-8" style="background: var(--footer-bg);">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+            <p class="font-bangla text-sm t-soft font-semibold mb-3">আমাদের সাথে যুক্ত হন</p>
+            <div id="footerSocials" class="flex justify-center space-x-4 mb-4">
+                <a href="https://www.whatsapp.com/channel/0029VbB1wvIB4hdaHwPZg224" target="_blank" rel="noopener" class="transition-transform hover:scale-110" aria-label="WhatsApp"><img src="whatsapp.png" alt="WhatsApp" class="w-8 h-8"></a>
+                <a href="https://shorturl.at/RqzYI" target="_blank" rel="noopener" class="transition-transform hover:scale-110" aria-label="Facebook"><img src="facebook.png" alt="Facebook" class="w-8 h-8"></a>
+                <a href="https://t.me/techseekertasin" target="_blank" rel="noopener" class="transition-transform hover:scale-110" aria-label="Telegram"><img src="telegram.png" alt="Telegram" class="w-8 h-8"></a>
+                <a href="https://www.youtube.com/@techseeker-tasin" target="_blank" rel="noopener" class="transition-transform hover:scale-110" aria-label="YouTube"><img src="youtube.png" alt="YouTube" class="w-8 h-8"></a>
             </div>
-            <p>&copy; 2025 TECH SEEKER ACADEMY. All Rights Reserved.</p>
+            <p class="font-display text-sm font-extrabold tracking-wider mb-1.5">
+                &copy; 2026 <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ACADEMY</span><span class="t-muted font-normal">. All Rights Reserved.</span>
+            </p>
+            <p class="text-xs t-muted">
+                <a href="#published-courses" class="hover:text-cyan-400 mx-2 transition">Courses</a> •
+                <a href="#ai-tools" class="hover:text-cyan-400 mx-2 transition">AI Software</a> •
+                <a href="#digital-tools" class="hover:text-cyan-400 mx-2 transition">Digital Tools</a> •
+                <a href="terms/" class="hover:text-cyan-400 mx-2 transition">Terms &amp; Service</a>
+            </p>
         </div>
     </footer>
-    
-    <div id="suggestionModal" class="hidden fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
-        <div class="bg-gray-800 rounded-xl p-8 max-w-2xl w-full mx-4 shadow-2xl shadow-purple-500/30">
-            <div id="modalContent">
-                <div id="loadingState" class="text-center">
-                    <svg class="animate-spin h-10 w-10 text-purple-400 mx-auto mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                    <h3 class="text-2xl font-bold text-white font-bangla">AI এক্সপার্টের মতামত লোড হচ্ছে...</h3>
-                </div>
-                <div id="resultState" class="hidden">
-                     <h3 id="reviewTitle" class="text-3xl font-bold text-purple-400 mb-4 text-center font-bangla"></h3>
-                     <div class="bg-gray-900 p-6 rounded-lg"><p id="reviewBody" class="text-gray-300 mt-2 text-lg font-bangla"></p></div>
+
+    <!-- AI Expert Modal -->
+    <div id="suggestionModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 px-4">
+        <div class="studio-card published-card-glow rounded-2xl p-6 sm:p-7 max-w-lg w-full">
+            <div id="loadingState" class="text-center">
+                <svg class="animate-spin h-9 w-9 text-purple-400 mx-auto mb-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-85" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path></svg>
+                <h3 class="text-base font-bold t-text">AI এক্সপার্টের মতামত লোড হচ্ছে...</h3>
+            </div>
+            <div id="resultState" class="hidden">
+                <h3 id="reviewTitle" class="font-display text-xl font-bold brand-cyan mb-2.5 text-center"></h3>
+                <div class="t-subbox p-4 rounded-xl">
+                    <p id="reviewBody" class="t-soft leading-relaxed text-sm"></p>
                 </div>
             </div>
-            <div class="text-center mt-6">
-                <button id="closeModalBtn" class="bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition-all duration-300">Close</button>
+            <div class="text-center mt-5">
+                <button id="closeModalBtn" type="button" class="btn-outline-adapt font-bold py-2 px-6 rounded-xl text-sm">Close</button>
             </div>
         </div>
     </div>
-    
+
+    <script src="site-data.js"></script>
+    <script src="tsa-core.js"></script>
     <script src="https://www.youtube.com/iframe_api"></script>
-
     <script>
-        // --- Three.js Background Animation ---
-        window.addEventListener('load', function() {
-            let scene, camera, renderer, clock, stars;
-            const spaceObjects = [];
-            const meteors = [];
-            const asteroids = [];
-            
-            const textureUrls = {
-                moon: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/moon_1024.jpg',
-                earth: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg',
-                asteroid: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/plutomap1k.jpg',
-                lava: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/lava/lavatile.jpg',
-                neptune: 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/neptunemap.jpg'
-            };
+        (function () {
+            'use strict';
 
-            function initThree() {
-                const container = document.getElementById('three-bg');
-                if (!container) return;
-                const textureLoader = new THREE.TextureLoader();
-                clock = new THREE.Clock();
-                scene = new THREE.Scene();
-                const cubeTextureLoader = new THREE.CubeTextureLoader();
-                const skyboxTexture = cubeTextureLoader.setPath('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/cube/milkyway/').load(['dark-s_px.jpg', 'dark-s_nx.jpg', 'dark-s_py.jpg', 'dark-s_ny.jpg', 'dark-s_pz.jpg', 'dark-s_nz.jpg']);
-                scene.background = skyboxTexture;
-                camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 5000);
-                camera.position.set(0, 50, 300);
-                renderer = new THREE.WebGLRenderer({ antialias: true });
-                renderer.setSize(window.innerWidth, window.innerHeight);
-                renderer.setPixelRatio(window.devicePixelRatio);
-                container.appendChild(renderer.domElement);
-                
-                const objectsToCreate = [
-                    { texture: textureUrls.moon, size: 80, pos: new THREE.Vector3(-200, 0, -300) },
-                    { texture: textureUrls.earth, size: 120, pos: new THREE.Vector3(300, 50, -600) },
-                    { texture: textureUrls.lava, size: 50, pos: new THREE.Vector3(-400, 150, -800) },
-                    { texture: textureUrls.neptune, size: 100, pos: new THREE.Vector3(500, -150, -1000) }
-                ];
-
-                objectsToCreate.forEach(obj => {
-                    const material = new THREE.MeshStandardMaterial({ map: textureLoader.load(obj.texture), roughness: 0.9 });
-                    const spaceObject = new THREE.Mesh(new THREE.SphereGeometry(obj.size, 64, 64), material);
-                    spaceObject.position.copy(obj.pos);
-                    spaceObject.rotation.set(Math.random(), Math.random(), Math.random());
-                    spaceObjects.push(spaceObject);
-                    scene.add(spaceObject);
-                });
-
-                const asteroidGeometry = new THREE.DodecahedronGeometry(1, 0);
-                const asteroidMaterial = new THREE.MeshStandardMaterial({ map: textureLoader.load(textureUrls.asteroid), roughness: 0.8, metalness: 0.5 });
-                
-                for (let i = 0; i < 500; i++) {
-                    const asteroid = new THREE.Mesh(asteroidGeometry, asteroidMaterial);
-                    const [x, y, z] = Array(3).fill().map(() => THREE.MathUtils.randFloatSpread(2000));
-                    asteroid.position.set(x, y, z);
-                    asteroid.scale.setScalar(Math.random() * 10 + 5);
-                    asteroid.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-                    asteroids.push(asteroid);
-                    scene.add(asteroid);
-                }
-
-                const starVertices = [];
-                for (let i = 0; i < 25000; i++) {
-                    const x = (Math.random() - 0.5) * 4000;
-                    const y = (Math.random() - 0.5) * 4000;
-                    const z = (Math.random() - 0.5) * 4000;
-                    starVertices.push(x, y, z);
-                }
-                const starGeometry = new THREE.BufferGeometry();
-                starGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starVertices, 3));
-                const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 1.5 });
-                stars = new THREE.Points(starGeometry, starMaterial);
-                scene.add(stars);
-
-                const ambientLight = new THREE.AmbientLight(0x404040, 1.0);
-                scene.add(ambientLight);
-                const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5);
-                directionalLight.position.set(300, 100, 200);
-                scene.add(directionalLight);
-                
-                window.addEventListener('resize', onWindowResize, false);
-            }
-
-            function onWindowResize() {
-                camera.aspect = window.innerWidth / window.innerHeight;
-                camera.updateProjectionMatrix();
-                renderer.setSize(window.innerWidth, window.innerHeight);
-            }
-
-            function createMeteor() {
-                const meteor = new THREE.Mesh(new THREE.SphereGeometry(0.5, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfff5b0 }));
-                const trail = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xfff5b0, opacity: 0.6, transparent: true }));
-                meteor.add(trail);
-                meteor.position.set((Math.random() - 0.5) * 1000, (Math.random() - 0.5) * 1000, -1500);
-                meteor.velocity = new THREE.Vector3((Math.random() - 0.5) * 4, (Math.random() - 0.5) * 4, Math.random() * 10 + 10);
-                scene.add(meteor);
-                meteors.push(meteor);
-            }
-
-            function animateThree() {
-                requestAnimationFrame(animateThree);
-                const elapsedTime = clock.getElapsedTime();
-                spaceObjects.forEach(obj => { obj.rotation.y += 0.001; });
-                stars.rotation.y += 0.0001;
-                asteroids.forEach(asteroid => { asteroid.rotation.x += 0.001; asteroid.rotation.y += 0.002; });
-                
-                if (Math.random() < 0.03) { createMeteor(); }
-                
-                meteors.forEach((meteor, index) => {
-                    meteor.position.add(meteor.velocity);
-                    const trailPoints = [new THREE.Vector3(0, 0, 0), meteor.velocity.clone().multiplyScalar(-10)];
-                    meteor.children[0].geometry.setFromPoints(trailPoints);
-                    if (meteor.position.z > 500) { scene.remove(meteor); meteors.splice(index, 1); }
-                });
-
-                camera.position.z -= 0.2;
-                camera.position.x = Math.sin(elapsedTime * 0.1) * 100;
-                camera.position.y = 50 + Math.cos(elapsedTime * 0.1) * 50;
-                camera.lookAt(new THREE.Vector3(0, 0, -500));
-                
-                if (camera.position.z < -1000) { camera.position.z = 500; }
-                
-                renderer.render(scene, camera);
-            }
-
-            initThree();
-            animateThree();
-        });
-    </script>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // --- Aurora Orbiter Effect ---
-            const canvas = document.getElementById('combinedCanvas');
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-                const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-                const colors = ['#00ffff', '#7df9ff', '#ffffff', '#c0fefc'];
-                const auroraParticles = [];
-                let hue = 120;
-                const orbiterParticles = [];
-                const numOrbiterParticles = 30;
-
-                window.addEventListener('mousemove', (event) => {
-                    mouse.x = event.x; mouse.y = event.y;
-                    for (let i = 0; i < 3; i++) { auroraParticles.push(new AuroraParticle(mouse.x, mouse.y)); }
-                });
-
-                class AuroraParticle {
-                    constructor(x, y) { this.x = x; this.y = y; this.size = Math.random() * 2 + 1; this.speedX = Math.random() * 2 - 1; this.speedY = Math.random() * 2 - 1; this.color = `hsl(${hue}, 100%, 50%)`; this.life = 1; this.history = []; }
-                    update() { this.history.unshift({ x: this.x, y: this.y }); if (this.history.length > 20) { this.history.pop(); } this.x += this.speedX + (Math.random() - 0.5) * 2; this.y += this.speedY + (Math.random() - 0.5) * 2; this.life -= 0.01; }
-                    draw() { ctx.beginPath(); if (this.history.length > 1) { ctx.moveTo(this.history[0].x, this.history[0].y); for (let i = 1; i < this.history.length; i++) { ctx.lineTo(this.history[i].x, this.history[i].y); } ctx.lineWidth = this.size; ctx.strokeStyle = this.color; ctx.globalAlpha = this.life; ctx.stroke(); } ctx.globalAlpha = 1; }
-                }
-
-                class OrbiterParticle {
-                    constructor(index) { this.index = index; this.angle = (index / numOrbiterParticles) * Math.PI * 2; this.radius = 25 + Math.random() * 15; this.x = mouse.x + Math.cos(this.angle) * this.radius; this.y = mouse.y + Math.sin(this.angle) * this.radius; this.size = Math.random() * 2 + 1; this.color = colors[Math.floor(Math.random() * colors.length)]; this.speed = 0.05 + Math.random() * 0.02; this.history = []; }
-                    update() { this.history.unshift({ x: this.x, y: this.y }); if (this.history.length > 10) { this.history.pop(); } this.angle += this.speed; const targetX = mouse.x + Math.cos(this.angle) * this.radius; const targetY = mouse.y + Math.sin(this.angle) * this.radius; this.x += (targetX - this.x) * 0.1; this.y += (targetY - this.y) * 0.1; }
-                    draw() { for (let i = 0; i < this.history.length; i++) { const pos = this.history[i]; const opacity = 1 - (i / this.history.length); ctx.beginPath(); ctx.arc(pos.x, pos.y, this.size * (1 - i / this.history.length), 0, Math.PI * 2); ctx.fillStyle = this.color; ctx.globalAlpha = opacity * 0.5; ctx.fill(); } ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = this.color; ctx.shadowColor = this.color; ctx.shadowBlur = 15; ctx.fill(); ctx.shadowBlur = 0; }
-                }
-
-                function initAurora() { for (let i = 0; i < numOrbiterParticles; i++) { orbiterParticles.push(new OrbiterParticle(i)); } }
-                function animateAurora() { ctx.clearRect(0, 0, canvas.width, canvas.height); for (let i = auroraParticles.length - 1; i >= 0; i--) { const p = auroraParticles[i]; p.update(); p.draw(); if (p.life <= 0) { auroraParticles.splice(i, 1); } } orbiterParticles.forEach(p => { p.update(); p.draw(); }); hue = (hue + 0.5) % 360; requestAnimationFrame(animateAurora); }
-                
-                initAurora();
-                animateAurora();
-                window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
-            }
-
-            // --- Countdown Logic ---
-            const countdown = () => {
-                const countDate = new Date(); 
-                countDate.setDate(countDate.getDate() + 2);
-                const timerElement = document.getElementById('timer'); 
-                if (!timerElement) return;
-                
-                const interval = setInterval(() => {
-                    const now = new Date().getTime(); 
-                    const distance = countDate - now;
-                    if (distance < 0) { 
-                        clearInterval(interval); 
-                        timerElement.innerHTML = "অফারটি শেষ হয়ে গেছে"; 
-                        return; 
+            // Support Live Preview Draft from admin.html via ?preview=1
+            let DATA = window.TSA_DATA || {};
+            let PREVIEW_IMGS = {};
+            try {
+                if (new URLSearchParams(window.location.search).get('preview') === '1') {
+                    const draft = localStorage.getItem('tsa_preview_draft');
+                    if (draft) {
+                        const parsed = JSON.parse(draft);
+                        if (parsed && parsed._previewImages) {
+                            PREVIEW_IMGS = parsed._previewImages;
+                            delete parsed._previewImages;
+                        }
+                        DATA = parsed;
+                        window.TSA_DATA = DATA;
+                        const pb = document.getElementById('previewBanner');
+                        if (pb) pb.classList.remove('hidden');
                     }
-                    const days = Math.floor(distance / 86400000); 
-                    const hours = Math.floor((distance % 86400000) / 3600000); 
-                    const minutes = Math.floor((distance % 3600000) / 60000); 
-                    const seconds = Math.floor((distance % 60000) / 1000);
-                    timerElement.innerHTML = `অফার শেষ হচ্ছে: ${days} দিন ${hours} ঘন্টা ${minutes} মিনিট ${seconds} সেকেন্ড`;
+                }
+            } catch (e) {}
+
+            const esc = TSA.esc;
+            const resolveImg = (src, fallback) => {
+                if (src && PREVIEW_IMGS[src]) return PREVIEW_IMGS[src];
+                return TSA.safeUrl(src, fallback);
+            };
+            const meta = DATA.meta || {};
+            const hero = DATA.hero || {};
+
+            // --- Hydrate Hero & Mentor ---
+            if (hero.eyebrow) document.getElementById('heroEyebrow').textContent = hero.eyebrow;
+            if (hero.headlineOrange) {
+                document.getElementById('heroHeadline').innerHTML =
+                    `${esc(hero.headlineBefore)}<span class="brand-orange">${esc(hero.headlineOrange)}</span>${esc(hero.headlineMiddle)}<span class="brand-cyan">${esc(hero.headlineCyan)}</span>${esc(hero.headlineAfter)}`;
+            }
+            if (hero.intro) document.getElementById('heroIntro').textContent = hero.intro;
+            if (hero.mentorImage) {
+                const mSrc = resolveImg(hero.mentorImage, '14.png');
+                document.getElementById('heroMentorImg').src = mSrc;
+                document.getElementById('mentorSectionImg').src = mSrc;
+            }
+            if (hero.mentorName) {
+                document.getElementById('heroMentorName').textContent = hero.mentorName;
+                document.getElementById('mentorSectionName').textContent = hero.mentorName;
+            }
+            if (hero.mentorRole) document.getElementById('heroMentorRole').textContent = hero.mentorRole;
+            if (hero.mentorTag) document.getElementById('heroMentorTag').textContent = hero.mentorTag;
+            if (hero.mentorBio) document.getElementById('mentorSectionBio').textContent = hero.mentorBio;
+            if (meta.youtubeChannel) document.getElementById('mentorYtLink').href = TSA.safeUrl(meta.youtubeChannel, '#');
+
+            const statColor = c => c === 'orange' ? 'brand-orange' : c === 'green' ? 'text-emerald-400 text-green-glow' : 'brand-cyan';
+            document.getElementById('heroStats').innerHTML = (hero.stats || []).map(s => `
+                <div>
+                    <p class="font-display text-xl sm:text-2xl font-extrabold ${statColor(s.color)}">${esc(s.value)}</p>
+                    <p class="text-[11px] t-muted font-medium">${esc(s.label)}</p>
+                </div>
+            `).join('');
+
+            // Quick jump text synced with first course
+            const firstCourse = (DATA.courses || [])[0];
+            if (firstCourse) {
+                document.getElementById('quickCourseText').innerHTML = `3D Shorts <span class="text-emerald-400 text-green-glow">(${esc(firstCourse.price)})</span>`;
+            }
+
+            // --- Render Courses ---
+            const coursesEl = document.getElementById('coursesContainer');
+            coursesEl.innerHTML = (DATA.courses || []).map((c, idx) => {
+                const isFirst = idx === 0;
+                const faqsHtml = (c.faqs || []).length ? `
+                    <div class="mt-5 pt-5 border-t t-divider">
+                        <h4 class="font-display text-base sm:text-lg font-bold text-purple-400 text-purple-adapt mb-3 flex items-center gap-1.5">
+                            <span>❓</span><span>সাধারণ জিজ্ঞাসা (প্রশ্ন-উত্তর দেখতে ক্লিক করুন)</span>
+                        </h4>
+                        <div class="grid md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                            ${(c.faqs || []).map((fq, fi, arr) => `
+                                <details class="faq-item studio-details t-subbox p-3 rounded-xl border border-purple-400/25 ${arr.length % 2 === 1 && fi === arr.length - 1 ? 'md:col-span-2' : ''}">
+                                    <summary class="font-bold t-text flex items-center justify-between gap-2 font-bangla">
+                                        <span>${esc(fq.q)}</span>
+                                        <span class="chev text-purple-400 shrink-0">⌄</span>
+                                    </summary>
+                                    <p class="mt-2 t-soft leading-relaxed font-bangla">${esc(fq.a)}</p>
+                                </details>
+                            `).join('')}
+                        </div>
+                    </div>` : '';
+
+                const isMaint = !!c.underMaintenance;
+                const maintMsg = c.maintenanceMessage || '🔧 এই কোর্সটি বর্তমানে আপডেট ও মেইনটেনেন্সে আছে — আপডেট শেষ হলেই ভর্তি আবার চালু হবে!';
+                const ctaHtml = isMaint
+                    ? `<button type="button" disabled class="maint-locked-btn inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-extrabold text-sm font-bangla">🔧 মেইনটেনেন্সে আছে (ভর্তি বন্ধ)</button>` +
+                      (c.buyUrl ? `<a href="${esc(TSA.safeUrl(c.buyUrl, '#'))}" class="btn-outline-adapt inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm font-bangla">ℹ️ বিস্তারিত দেখুন</a>` : '')
+                    : (c.buyUrl
+                        ? `<a href="${esc(TSA.safeUrl(c.buyUrl, '#'))}" class="course-link glowing-green-btn inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-extrabold text-sm font-bangla">${esc(c.ctaText || 'বিস্তারিত দেখুন ও ভর্তি হন →')}</a>`
+                        : `<button type="button" data-checkout-course="${idx}" class="course-link glowing-green-btn inline-flex items-center justify-center px-5 py-2.5 rounded-xl font-extrabold text-sm font-bangla">${esc(c.ctaText || 'এখনই ভর্তি হন →')}</button>`);
+
+                return `
+                <div class="studio-card published-card-glow ${isMaint ? 'maint-card-dim' : ''} rounded-2xl p-4 sm:p-6 reveal-3d">
+                    <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-5 lg:gap-7 items-center">
+                        <div>
+                            <div class="relative rounded-xl overflow-hidden border border-purple-400/40 bg-black">
+                                ${isMaint ? `<span class="absolute top-2.5 right-2.5 z-20 maint-badge">🔧 MAINTENANCE</span>` : ''}
+                                ${c.badge ? `<span class="absolute top-2.5 left-2.5 z-20 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-rose-600 to-orange-500 text-white shadow-lg animate-pulse">${esc(c.badge)}</span>` : ''}
+                                <img src="${esc(resolveImg(c.image, '3d-animation-course.png'))}" alt="${esc(c.title)}" class="w-full aspect-video object-cover ${isMaint ? 'maint-media-dim' : ''}" />
+                            </div>
+                            ${(c.highlights || []).length ? `
+                            <div class="grid grid-cols-3 gap-2 mt-2.5 text-center">
+                                ${c.highlights.map(h => `
+                                    <div class="t-subbox rounded-lg py-1.5 px-2">
+                                        <p class="font-display font-bold text-xs sm:text-sm ${h.color === 'purple' ? 'text-purple-400 text-purple-adapt' : h.color === 'orange' ? 'brand-orange' : 'brand-cyan'}">${esc(h.value)}</p>
+                                        <p class="text-[10px] t-muted">${esc(h.label)}</p>
+                                    </div>
+                                `).join('')}
+                            </div>` : ''}
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl sm:text-2xl font-extrabold t-text leading-snug mb-2">${esc(c.title)}</h3>
+                            <p class="text-xs sm:text-sm t-soft leading-relaxed mb-3.5">${esc(c.subtitle)}</p>
+                            ${isMaint ? `<div class="maint-notice-box rounded-xl px-3.5 py-2.5 mb-3 text-xs sm:text-sm font-bold leading-snug">${esc(maintMsg)}</div>` : ''}
+                            <div class="flex flex-wrap items-baseline gap-3 mb-3">
+                                <p class="font-display text-3xl sm:text-4xl font-extrabold text-emerald-400 text-green-glow">${esc(c.price)}</p>
+                                ${c.oldPrice ? `<p class="text-lg text-rose-500 line-through font-bold">${esc(c.oldPrice)}</p>` : ''}
+                                ${c.offerTag ? `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 text-green-glow">${esc(c.offerTag)}</span>` : ''}
+                            </div>
+                            ${isFirst ? `
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <div id="purchase-counter" class="text-[11px] sm:text-xs bg-yellow-500/15 border border-yellow-400/45 text-yellow-300 text-amber-adapt py-1.5 px-3 rounded-lg font-bold"></div>
+                                <div id="timer" class="text-[11px] sm:text-xs bg-rose-600/90 text-white py-1.5 px-3 rounded-lg font-bold animate-pulse"></div>
+                            </div>` : ''}
+                            <div class="flex flex-wrap gap-2.5">
+                                ${ctaHtml}
+                                ${isFirst ? `<button id="askGptBtn" type="button" class="glowing-purple-btn inline-flex items-center justify-center px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm font-bangla">✨ AI এক্সপার্টকে জিজ্ঞেস করুন</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                    ${faqsHtml}
+                </div>`;
+            }).join('');
+
+            coursesEl.querySelectorAll('[data-checkout-course]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const c = DATA.courses[parseInt(btn.getAttribute('data-checkout-course'), 10)];
+                    if (c) TSA.openCheckout({ title: c.title, price: c.price, type: 'Master Course' });
+                });
+            });
+
+            // Upcoming Courses
+            const upList = DATA.upcomingCourses || [];
+            document.getElementById('upcomingCountLabel').textContent = `🚀 আপকামিং কোর্সগুলো দেখুন (${upList.length}টি)`;
+            document.getElementById('upcomingCoursesGrid').innerHTML = upList.map((title, i) => `
+                <div class="soon-card t-subbox rounded-lg p-3 transition">
+                    <span class="text-[9px] font-bold uppercase tracking-wider brand-cyan">Upcoming ${String(i + 1).padStart(2, '0')}</span>
+                    <h4 class="font-display font-semibold t-text mt-1 text-xs">${esc(title)}</h4>
+                </div>
+            `).join('');
+
+            // --- Render AI Software ---
+            const swGrid = document.getElementById('softwareGrid');
+            swGrid.innerHTML = (DATA.software || []).map((s, idx) => {
+                const cardCls = s.accent === 'shobdo' ? 'shobdo-card-glow' : s.accent === 'uaa' ? 'uaa-card-glow' : 'voice-card-glow';
+                const btnCls = s.ctaStyle === 'cyan' ? 'glowing-cyan-btn' : s.ctaStyle === 'green' ? 'glowing-green-btn' : 'glowing-orange-btn';
+                const titleHtml = s.title === 'SHOBDO AI VOICE STUDIO'
+                    ? `<span class="text-white-adapt text-white">SHOBDO</span><span class="brand-orange"> AI</span><span class="brand-cyan"> VOICE STUDIO</span>`
+                    : `<span class="${s.accent === 'uaa' ? 'text-cyan-400 text-cyan-adapt' : 'text-orange-500 text-orange-glow'}">${esc(s.title)}</span>`;
+                const badgeCls = s.topBadge === 'BEST VALUE'
+                    ? 'bg-red-600 text-white'
+                    : 'bg-gradient-to-r from-[#FF6A00] to-amber-400 text-black';
+                const ytId = TSA.extractYouTubeId(s.youtubeId);
+                const isMaint = !!s.underMaintenance;
+                const maintMsg = s.maintenanceMessage || '🔧 টুলটি বর্তমানে আপডেট ও মেইনটেনেন্সে আছে — আপডেট শেষ হলেই কেনার অপশন আবার চালু হবে!';
+                const mediaHtml = (s.mediaType === 'youtube' && ytId)
+                    ? `<iframe src="https://www.youtube.com/embed/${esc(ytId)}?controls=1&rel=0&playsinline=1&modestbranding=1" title="${esc(s.title)}" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="w-full h-full ${isMaint ? 'maint-media-dim' : ''}"></iframe>`
+                    : `<img src="${esc(resolveImg(s.image, 'voice_tool.png'))}" alt="${esc(s.title)}" class="w-full h-full object-cover ${isMaint ? 'maint-media-dim' : ''}" />`;
+
+                const comboHtml = (s.comboItems || []).length ? `
+                    <div class="combo-box bg-purple-950/30 p-2.5 rounded-lg border border-purple-500/40 mb-3">
+                        <p class="text-[10px] t-muted font-bold mb-1">${esc(s.comboTitle || '🔥 স্পেশাল কম্বো অফার:')}</p>
+                        <ul class="text-[11px] font-bold space-y-1 leading-snug">
+                            ${s.comboItems.map(ci => `<li class="${ci.color === 'orange' ? 'text-orange-400 text-orange-glow' : 'text-emerald-400 text-green-glow'} combo-text-glow" style="text-shadow:none">${esc(ci.text)}</li>`).join('')}
+                        </ul>
+                    </div>` : '';
+
+                const bulletsHtml = (s.bullets || []).length ? `
+                    <div class="t-subbox rounded-lg p-2.5 mb-3 text-[11px] t-soft space-y-1">
+                        ${s.bullets.map(b => `<p>${esc(b)}</p>`).join('')}
+                    </div>` : '';
+
+                const ctaHtml = isMaint
+                    ? `<button type="button" disabled class="maint-locked-btn block w-full text-center py-2.5 rounded-xl font-extrabold text-xs sm:text-sm mb-2 font-bangla">🔧 মেইনটেনেন্সে আছে (কেনা বন্ধ)</button>` +
+                      (s.buyUrl ? `<a href="${esc(TSA.safeUrl(s.buyUrl, '#'))}" class="btn-outline-adapt block w-full text-center py-1.5 rounded-lg text-[11px] font-bold ${s.tutorialUrl ? 'mb-2' : ''} font-bangla">ℹ️ বিস্তারিত দেখুন →</a>` : '')
+                    : (s.buyUrl
+                        ? `<a href="${esc(TSA.safeUrl(s.buyUrl, '#'))}" class="${btnCls} block w-full text-center py-2.5 rounded-xl font-extrabold text-xs sm:text-sm ${s.tutorialUrl ? 'mb-2' : ''} font-bangla">${esc(s.ctaText || 'বিস্তারিত দেখুন')}</a>`
+                        : `<button type="button" data-checkout-sw="${idx}" class="${btnCls} block w-full text-center py-2.5 rounded-xl font-extrabold text-xs sm:text-sm ${s.tutorialUrl ? 'mb-2' : ''} font-bangla">${esc(s.ctaText || 'এখনই কিনুন')}</button>`);
+
+                return `
+                <article class="studio-card ${cardCls} ${isMaint ? 'maint-card-dim' : ''} tilt-card rounded-2xl flex flex-col reveal-3d">
+                    <div class="relative h-40 sm:h-44 bg-black overflow-hidden">
+                        ${isMaint ? `<span class="absolute top-2.5 left-2.5 z-20 maint-badge">🔧 MAINTENANCE</span>` : ''}
+                        ${s.topBadge ? `<span class="absolute top-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${badgeCls} shadow animate-pulse">${esc(s.topBadge)}</span>` : ''}
+                        ${mediaHtml}
+                    </div>
+                    <div class="p-4 sm:p-5 flex-1 flex flex-col">
+                        <h3 class="font-display text-lg sm:text-xl font-extrabold mb-1 uppercase">${titleHtml}</h3>
+                        ${s.tagline ? `<p class="text-[11px] font-bold text-cyan-300 text-cyan-adapt mb-1.5">${esc(s.tagline)}</p>` : ''}
+                        <p class="text-xs t-soft leading-relaxed mb-3">${esc(s.description)}</p>
+                        ${isMaint ? `<div class="maint-notice-box rounded-lg px-2.5 py-2 mb-2.5 text-[11px] font-bold leading-snug">${esc(maintMsg)}</div>` : ''}
+                        ${s.trialNote ? `<div class="trial-box rounded-lg px-2.5 py-2 mb-2.5 bg-gradient-to-r from-orange-500/15 to-cyan-500/15 border border-orange-400/50 text-[11px] t-text">${esc(s.trialNote)}</div>` : ''}
+                        ${s.id === 'shobdo-ai' ? `<div id="shobdo-trial-counter" class="text-[11px] font-bold text-cyan-300 text-cyan-adapt t-subbox rounded-lg px-2.5 py-1.5 mb-3 text-center"></div>` : ''}
+                        ${comboHtml}
+                        ${bulletsHtml}
+                        <div class="mt-auto">
+                            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3 pb-2.5 border-t t-divider pt-2.5">
+                                <p class="font-display text-xl sm:text-2xl font-extrabold ${s.accent === 'voice' ? 't-text' : 'text-emerald-400 text-green-glow'}">${esc(s.price)} <span class="text-[11px] font-normal t-muted">${esc(s.priceSuffix || '')}</span></p>
+                                ${s.secondaryPriceBadge ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/55 text-amber-300 text-amber-adapt">${esc(s.secondaryPriceBadge)}</span>` : ''}
+                            </div>
+                            ${ctaHtml}
+                            ${s.tutorialUrl ? `<a href="${esc(TSA.safeUrl(s.tutorialUrl, '#'))}" target="_blank" rel="noopener noreferrer" class="rose-pill-adapt block w-full text-center py-1.5 rounded-lg text-[11px] font-bold bg-rose-600/15 hover:bg-rose-600 border border-rose-500/50 text-rose-400 hover:text-white transition font-bangla">${esc(s.tutorialText || '▶ টিউটোরিয়াল ভিডিও ↗')}</a>` : ''}
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            swGrid.querySelectorAll('[data-checkout-sw]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const s = DATA.software[parseInt(btn.getAttribute('data-checkout-sw'), 10)];
+                    if (s) TSA.openCheckout({ title: s.title, price: s.price, type: 'AI Software' });
+                });
+            });
+
+            document.getElementById('comingSoonToolsGrid').innerHTML = (DATA.comingSoonTools || []).map(t => `
+                <div class="studio-card soon-card rounded-xl px-4 py-3 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <h4 class="font-display font-bold t-text text-sm truncate">${esc(t.title)}</h4>
+                        <p class="text-[11px] t-muted truncate">${esc(t.desc)}</p>
+                    </div>
+                    <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-cyan-adapt whitespace-nowrap">শীঘ্রই আসছে</span>
+                </div>
+            `).join('');
+
+            // --- Render Digital Tools & Subscriptions Store ---
+            const dtList = DATA.digitalTools || [];
+            const dtSettings = DATA.digitalToolSettings || {};
+            const dtGrid = document.getElementById('digitalToolsGrid');
+            const dtFilterEl = document.getElementById('digitalToolsFilters');
+            if (dtGrid && dtFilterEl) {
+                const dtCats = ['সবগুলো', ...Array.from(new Set(dtList.map(d => d.category).filter(Boolean)))];
+                dtFilterEl.innerHTML = dtCats.map((cat, i) => `<button type="button" class="filter-pill ${i === 0 ? 'active' : ''}" data-dt-cat="${esc(cat)}">${esc(cat)}</button>`).join('');
+
+                function drawDigitalTools(cat) {
+                    const items = cat === 'সবগুলো' ? dtList : dtList.filter(d => d.category === cat);
+                    if (!items.length) {
+                        dtGrid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 studio-card rounded-2xl p-6 text-center text-sm t-muted">এই ক্যাটাগরিতে বর্তমানে কোনো টুলস নেই।</div>`;
+                        return;
+                    }
+                    dtGrid.innerHTML = items.map(dt => {
+                        const origIdx = dtList.indexOf(dt);
+                        const pricing = TSA.calcDigitalToolPricing(dt, dtSettings);
+                        const isLocked = !!dt.underMaintenance || dt.inStock === false;
+                        const lockMsg = dt.underMaintenance
+                            ? (dt.maintenanceMessage || '🔧 আপডেট চলছে — শীঘ্রই চালু হবে')
+                            : '⏳ সাময়িকভাবে স্টক শেষ — ইনবক্সে জেনে নিন';
+                        const delBadge = dt.deliveryType === 'no_info'
+                            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 border border-emerald-400/45 text-emerald-400 text-green-glow">✅ Gmail লাগবে না</span>`
+                            : dt.deliveryType === 'custom_field'
+                                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 border border-purple-400/45 text-purple-300 text-purple-adapt">📝 তথ্য দিতে হবে</span>`
+                                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 text-cyan-adapt">📧 Gmail লাগবে</span>`;
+                        const iconVisual = dt.image
+                            ? `<img src="${esc(resolveImg(dt.image, 'favicon.png'))}" alt="${esc(dt.title)}" class="w-11 h-11 rounded-xl object-cover border border-white/15 shrink-0" />`
+                            : `<span class="w-11 h-11 rounded-xl t-subbox flex items-center justify-center text-2xl shrink-0">${esc(dt.icon || '💎')}</span>`;
+                        const rulesArr = Array.isArray(dt.rules) ? dt.rules.filter(Boolean) : [];
+                        const waIntl = (DATA.meta && DATA.meta.whatsappNumberIntl) || '8801774108214';
+                        const askUrl = `https://wa.me/${waIntl}?text=${encodeURIComponent('আসসালামু আলাইকুম, আমি ' + dt.title + ' (' + (dt.duration || '') + ')-এর আজকের দাম ও বিস্তারিত জানতে চাই।')}`;
+                        const ctaHtml = isLocked
+                            ? `<button type="button" disabled class="maint-locked-btn w-full py-2.5 rounded-xl font-extrabold text-xs font-bangla">${dt.underMaintenance ? '🔧 মেইনটেনেন্সে আছে' : '⏳ স্টক শেষ'}</button>`
+                            : pricing.hasPrice
+                                ? `<button type="button" data-buy-dt="${origIdx}" class="glowing-orange-btn w-full py-2.5 rounded-xl font-extrabold text-xs sm:text-sm font-bangla">🛒 অর্ডার করুন</button>`
+                                : `<a href="${esc(askUrl)}" target="_blank" rel="noopener noreferrer" class="glowing-cyan-btn block w-full text-center py-2.5 rounded-xl font-extrabold text-xs sm:text-sm font-bangla">💬 আজকের দাম জানুন</a>`;
+
+                        return `
+                        <article class="studio-card prompt-card-glow ${isLocked ? 'maint-card-dim' : ''} tilt-card rounded-2xl p-4 flex flex-col reveal-3d">
+                            <div class="flex items-start justify-between gap-2 mb-2.5">
+                                <div class="flex items-center gap-2.5 min-w-0">
+                                    ${iconVisual}
+                                    <div class="min-w-0">
+                                        <h3 class="font-display text-sm sm:text-[15px] font-extrabold t-text leading-snug truncate">${esc(dt.title)}</h3>
+                                        <p class="text-[10.5px] font-bold brand-cyan truncate">${esc(dt.category || 'Digital Tool')}${dt.duration ? ' • ' + esc(dt.duration) : ''}</p>
+                                    </div>
+                                </div>
+                                ${dt.badge ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-gradient-to-r from-[#FF6A00] to-amber-400 text-black shrink-0">${esc(dt.badge)}</span>` : ''}
+                            </div>
+                            <p class="text-[11.5px] t-soft leading-relaxed mb-2.5">${esc(dt.shortDesc || '')}</p>
+                            <div class="flex flex-wrap gap-1.5 mb-2.5">${delBadge}</div>
+                            ${dt.requiredNote ? `<div class="t-subbox rounded-lg px-2.5 py-2 text-[11px] t-soft leading-snug mb-2">${esc(dt.requiredNote)}</div>` : ''}
+                            ${dt.warranty ? `<p class="text-[10.5px] font-semibold text-emerald-400 text-green-glow mb-2">🛡️ ${esc(dt.warranty)}</p>` : ''}
+                            ${rulesArr.length ? `<details class="studio-details mb-3 text-[11px] t-muted"><summary class="cursor-pointer font-bold brand-orange hover:underline">📋 শর্ত ও নিয়ম দেখুন</summary><ul class="list-disc list-inside mt-1 space-y-0.5 t-soft leading-snug">${rulesArr.map(r => `<li>${esc(r)}</li>`).join('')}</ul></details>` : ''}
+                            ${isLocked ? `<div class="maint-notice-box rounded-lg px-2.5 py-1.5 mb-2.5 text-[10.5px] font-bold">${esc(lockMsg)}</div>` : ''}
+                            <div class="mt-auto pt-2.5 border-t t-divider">
+                                <div class="flex items-baseline justify-between gap-2 mb-2.5">
+                                    <span class="font-display text-xl font-extrabold ${pricing.hasPrice ? 'text-emerald-400 text-green-glow' : 'brand-cyan text-base'}">${esc(pricing.displayPrice)}</span>
+                                    ${dt.duration ? `<span class="text-[10.5px] t-muted font-semibold">/ ${esc(dt.duration)}</span>` : ''}
+                                </div>
+                                ${ctaHtml}
+                            </div>
+                        </article>`;
+                    }).join('');
+
+                    dtGrid.querySelectorAll('[data-buy-dt]').forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const dt = dtList[parseInt(btn.getAttribute('data-buy-dt'), 10)];
+                            if (!dt) return;
+                            const pricing = TSA.calcDigitalToolPricing(dt, dtSettings);
+                            TSA.openCheckout({
+                                title: dt.title,
+                                price: pricing.displayPrice,
+                                type: 'Digital Tool / Subscription',
+                                duration: dt.duration || '',
+                                warranty: dt.warranty || '',
+                                deliveryType: dt.deliveryType || 'gmail_needed',
+                                requiredLabel: dt.requiredLabel || '',
+                                requiredPlaceholder: dt.requiredPlaceholder || '',
+                                requiredNote: dt.requiredNote || '',
+                                rules: dt.rules || []
+                            });
+                        });
+                    });
+                }
+
+                drawDigitalTools('সবগুলো');
+                dtFilterEl.querySelectorAll('[data-dt-cat]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        dtFilterEl.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+                        btn.classList.add('active');
+                        drawDigitalTools(btn.getAttribute('data-dt-cat'));
+                    });
+                });
+            }
+
+            // --- Render Free Courses Hub ---
+            const freeList = DATA.freeCourses || [];
+            const fcCats = ['সবগুলো', ...Array.from(new Set(freeList.map(f => f.category).filter(Boolean)))];
+            const fcFilterEl = document.getElementById('freeCourseFilters');
+            fcFilterEl.innerHTML = fcCats.map((cat, i) => `<button type="button" class="filter-pill ${i === 0 ? 'active' : ''}" data-fc-cat="${esc(cat)}">${esc(cat)}</button>`).join('');
+
+            function drawFreeCourses(cat) {
+                const items = cat === 'সবগুলো' ? freeList : freeList.filter(f => f.category === cat);
+                const grid = document.getElementById('freeCoursesGrid');
+                grid.innerHTML = items.map(fc => {
+                    const origIdx = freeList.indexOf(fc);
+                    const firstYt = fc.lessons && fc.lessons[0] ? TSA.extractYouTubeId(fc.lessons[0].youtubeId) : '';
+                    const thumb = firstYt ? `https://img.youtube.com/vi/${firstYt}/hqdefault.jpg` : '3d-animation-course.png';
+                    const lessonCount = (fc.lessons || []).length;
+                    return `
+                    <article class="studio-card prompt-card-glow tilt-card rounded-2xl flex flex-col">
+                        <div class="relative h-36 bg-black overflow-hidden cursor-pointer" data-open-fc="${origIdx}">
+                            <img src="${esc(thumb)}" alt="${esc(fc.title)}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-105" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex items-center justify-center">
+                                <span class="w-11 h-11 rounded-full bg-rose-600/95 text-white flex items-center justify-center shadow-xl text-lg pl-0.5">▶</span>
+                            </div>
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-slate-950">FREE</span>
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded text-[10px] font-bold bg-black/75 text-white border border-white/15">${lessonCount}টি লেসন</span>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col">
+                            <span class="text-[10px] font-bold uppercase tracking-wider brand-cyan mb-1">${esc(fc.category || 'Free Course')}</span>
+                            <h3 class="font-display text-sm sm:text-[15px] font-bold t-text leading-snug line-clamp-2 mb-1.5">${esc(fc.title)}</h3>
+                            <p class="text-[11px] t-soft line-clamp-2 mb-3">${esc(fc.description)}</p>
+                            <button type="button" data-open-fc="${origIdx}" class="mt-auto btn-outline-adapt w-full py-2 rounded-xl text-xs font-bold font-bangla">▶ এখনই ফ্রি দেখুন</button>
+                        </div>
+                    </article>`;
+                }).join('');
+                grid.querySelectorAll('[data-open-fc]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const fc = freeList[parseInt(btn.getAttribute('data-open-fc'), 10)];
+                        if (fc && fc.lessons && fc.lessons.length) {
+                            TSA.openVideo(fc.lessons[0].youtubeId, fc.title, fc.lessons);
+                        }
+                    });
+                });
+            }
+            drawFreeCourses('সবগুলো');
+            fcFilterEl.querySelectorAll('[data-fc-cat]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    fcFilterEl.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    drawFreeCourses(btn.getAttribute('data-fc-cat'));
+                });
+            });
+
+            // --- Render Skills & Prompts Store ---
+            const spList = DATA.skillsAndPrompts || [];
+            function drawSkills(filter) {
+                const items = spList.filter(it => {
+                    if (filter === 'all') return true;
+                    if (filter === 'free' || filter === 'paid') return it.tier === filter;
+                    return it.type === filter;
+                });
+                const grid = document.getElementById('skillsGrid');
+                grid.innerHTML = items.map(it => {
+                    const idx = spList.indexOf(it);
+                    const isFree = it.tier === 'free';
+                    const isMaint = !isFree && !!it.underMaintenance;
+                    const maintMsg = it.maintenanceMessage || '🔧 এই প্যাকটি বর্তমানে আপডেট ও মেইনটেনেন্সে আছে — শীঘ্রই আবার কেনা যাবে!';
+                    return `
+                    <article class="studio-card ${isFree ? 'prompt-card-glow' : 'prompt-paid-glow'} ${isMaint ? 'maint-card-dim' : ''} tilt-card rounded-2xl p-4 sm:p-5 flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${it.type === 'Skill File' ? 'bg-purple-500/15 border border-purple-400/45 text-purple-300 text-purple-adapt' : 'bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 text-cyan-adapt'}">${esc(it.type || 'Prompt')}</span>
+                            <div class="flex items-center gap-1.5">
+                                ${isMaint ? `<span class="maint-badge">🔧 LOCK</span>` : ''}
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isFree ? 'bg-emerald-500/15 border border-emerald-400/45 text-emerald-300 text-green-glow' : 'bg-orange-500/20 border border-orange-400/55 text-orange-300 text-orange-glow'}">${isFree ? 'FREE' : esc(it.price)}</span>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-base font-bold t-text leading-snug mb-1.5">${esc(it.title)}</h3>
+                        <p class="text-[11px] t-muted font-semibold mb-1.5">ক্যাটাগরি: ${esc(it.category || 'General')}</p>
+                        <p class="text-xs t-soft leading-relaxed line-clamp-3 mb-3">${esc(it.description)}</p>
+                        ${isMaint ? `<div class="maint-notice-box rounded-lg px-2.5 py-1.5 mb-3 text-[11px] font-bold">${esc(maintMsg)}</div>` : ''}
+                        <div class="mt-auto">
+                            ${isFree
+                                ? `<button type="button" data-open-prompt="${idx}" class="btn-outline-adapt w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold font-bangla">📋 প্রম্পট দেখুন ও কপি করুন</button>`
+                                : (isMaint
+                                    ? `<button type="button" disabled class="maint-locked-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-extrabold font-bangla">🔧 মেইনটেনেন্সে আছে (লক)</button>`
+                                    : `<button type="button" data-buy-sp="${idx}" class="glowing-orange-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-extrabold font-bangla">💳 কিনুন (${esc(it.price)})</button>`)
+                            }
+                        </div>
+                    </article>`;
+                }).join('');
+
+                grid.querySelectorAll('[data-open-prompt]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const it = spList[parseInt(btn.getAttribute('data-open-prompt'), 10)];
+                        if (it) TSA.openPrompt(it);
+                    });
+                });
+                grid.querySelectorAll('[data-buy-sp]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const it = spList[parseInt(btn.getAttribute('data-buy-sp'), 10)];
+                        if (!it) return;
+                        if (it.buyUrl) window.open(TSA.safeUrl(it.buyUrl, '#'), '_blank', 'noopener,noreferrer');
+                        else TSA.openCheckout({ title: it.title, price: it.price, type: it.type || 'Skill/Prompt' });
+                    });
+                });
+            }
+            drawSkills('all');
+            document.querySelectorAll('[data-sp-filter]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('[data-sp-filter]').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    drawSkills(btn.getAttribute('data-sp-filter'));
+                });
+            });
+
+            // --- Popular Videos ---
+            document.getElementById('popularVideosGrid').innerHTML = (DATA.popularVideos || [])
+                .map(v => ({ id: TSA.extractYouTubeId(v.id), title: v.title }))
+                .filter(v => v.id)
+                .map((v, i) => `
+                <div class="studio-card uaa-card-glow rounded-xl overflow-hidden ${i % 2 === 0 ? 'reveal-left' : 'reveal-right'}">
+                    <div class="aspect-w-16"><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${esc(v.id)}" title="${esc(v.title)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+                </div>
+            `).join('');
+
+            // --- Counters & Countdown ---
+            const countdown = () => {
+                const end = new Date(); end.setDate(end.getDate() + 2);
+                const el = document.getElementById('timer');
+                if (!el) return;
+                setInterval(() => {
+                    const dist = end - Date.now();
+                    if (dist < 0) { el.textContent = "অফারটি শেষ হয়ে গেছে"; return; }
+                    const d = Math.floor(dist / 86400000);
+                    const h = Math.floor((dist % 86400000) / 3600000);
+                    const m = Math.floor((dist % 3600000) / 60000);
+                    const s = Math.floor((dist % 60000) / 1000);
+                    el.textContent = `⏳ অফার শেষ হচ্ছে: ${d} দিন ${h} ঘন্টা ${m} মিনিট ${s} সেকেন্ড`;
                 }, 1000);
             };
             countdown();
 
-            // --- Purchase Counter ---
-            const purchaseCounter = () => {
-                const counterElement = document.getElementById('purchase-counter'); 
-                if (!counterElement) return;
-                
-                let purchaseCount = localStorage.getItem('purchaseCount');
-                if (purchaseCount === null) { 
-                    purchaseCount = 59;
-                } else { 
-                    purchaseCount = parseInt(purchaseCount); 
-                }
-                
-                const updateCounter = () => { 
-                    counterElement.innerHTML = `🔥 <strong>${purchaseCount}</strong> জন ইতিমধ্যে কোর্সটি কিনেছেন!`; 
-                    counterElement.classList.add('counter-pop'); 
-                    setTimeout(() => counterElement.classList.remove('counter-pop'), 600); 
-                };
-                
-                updateCounter();
-                
-                const lastIncrementTime = localStorage.getItem('lastIncrementTime'); 
-                const currentTime = new Date().getTime(); 
-                const fourHours = 14400000;
-                
-                if (!lastIncrementTime || (currentTime - lastIncrementTime > fourHours)) { 
-                    purchaseCount++; 
-                    localStorage.setItem('purchaseCount', purchaseCount); 
-                    localStorage.setItem('lastIncrementTime', currentTime); 
-                    updateCounter(); 
-                }
-                
-                setInterval(() => { 
-                    const newTime = new Date().getTime(); 
-                    if (newTime - localStorage.getItem('lastIncrementTime') > fourHours) { 
-                        let currentCount = parseInt(localStorage.getItem('purchaseCount')); 
-                        currentCount++; 
-                        localStorage.setItem('purchaseCount', currentCount); 
-                        localStorage.setItem('lastIncrementTime', newTime); 
-                        purchaseCount = currentCount; 
-                        updateCounter(); 
-                    } 
-                }, 60000);
-            };
-            purchaseCounter();
-
-            // --- Audio Logic ---
-            let isAudioReady = false;
-            let synth, gearSynth;
-            
-            try {
-                synth = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.005, decay: 0.1, sustain: 0.3, release: 1 } }).toDestination();
-                gearSynth = new Tone.PolySynth({
-                    voice: Tone.FMSynth,
-                    options: {
-                        harmonicity: 5.1,
-                        modulationIndex: 3.1,
-                        detune: 0,
-                        oscillator: { type: "sine" },
-                        envelope: { attack: 0.001, decay: 0.1, sustain: 0.01, release: 0.1 },
-                        modulation: { type: "square" },
-                        modulationEnvelope: { attack: 0.002, decay: 0.2, sustain: 0, release: 0.2 }
+            const bindCounter = (id, key, timeKey, base, fmt) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                const safeBase = Number.isFinite(Number(base)) ? Number(base) : 0;
+                let parsed = parseInt(localStorage.getItem(key) || '', 10);
+                let count = Number.isFinite(parsed) && parsed >= safeBase ? parsed : safeBase;
+                const draw = () => { el.innerHTML = fmt(count); el.classList.add('counter-pop'); setTimeout(() => el.classList.remove('counter-pop'), 450); };
+                draw();
+                const fourH = 14400000;
+                const tick = () => {
+                    const last = parseInt(localStorage.getItem(timeKey) || '0', 10);
+                    if (!last || Date.now() - last > fourH) {
+                        count++; localStorage.setItem(key, count); localStorage.setItem(timeKey, Date.now()); draw();
                     }
-                }).toDestination();
-            } catch (e) {
-                console.log("Audio initialization skipped");
+                };
+                tick(); setInterval(tick, 60000);
+            };
+            const shobdoSw = (DATA.software || []).find(s => s.id === 'shobdo-ai');
+            bindCounter('purchase-counter', 'purchaseCount', 'lastIncrementTime', (firstCourse && firstCourse.purchaseCounterBase) || 59, n => `🔥 <strong>${n}</strong> জন ইতিমধ্যে কোর্সটি কিনেছেন!`);
+            bindCounter('shobdo-trial-counter', 'shobdoTrialCount', 'shobdoLastInc', (shobdoSw && shobdoSw.trialCounterBase) || 128, n => `🚀 <strong>${n}+</strong> ক্রিয়েটর ফ্রি ট্রায়াল চালু করেছেন!`);
+
+            // --- Motivational Text Slider ---
+            const mt = document.getElementById('motivationalText');
+            const phrases = (hero.motivationalPhrases && hero.motivationalPhrases.length) ? hero.motivationalPhrases : ["আপনার স্কিল ডেভেলপমেন্টের সেরা ঠিকানা"];
+            let pIdx = 0;
+            if (mt) {
+                mt.textContent = phrases[0];
+                setInterval(() => {
+                    mt.classList.add('exiting'); mt.classList.remove('active');
+                    setTimeout(() => {
+                        pIdx = (pIdx + 1) % phrases.length;
+                        mt.textContent = phrases[pIdx];
+                        mt.classList.remove('exiting'); mt.classList.add('active');
+                    }, 400);
+                }, 4400);
             }
 
-            const initializeAudio = async () => { 
-                if (!isAudioReady) { 
-                    await Tone.start(); 
-                    isAudioReady = true; 
-                    console.log("Audio context started!"); 
-                } 
-            };
-            document.body.addEventListener('click', initializeAudio, { once: true });
-            document.body.addEventListener('touchstart', initializeAudio, { once: true });
-
-            const headerLetters = document.querySelectorAll('.header-title .letter');
-            headerLetters.forEach(letter => { 
-                letter.addEventListener('mouseenter', () => { 
-                    if (!isAudioReady || !gearSynth) return; 
-                    gearSynth.triggerAttackRelease("C4", "32n"); 
-                }); 
-            });
-
-            const clickableElements = document.querySelectorAll('.course-link, #askGptBtn, #closeModalBtn');
-            clickableElements.forEach(link => { 
-                link.addEventListener('click', (e) => { 
-                    if (isAudioReady && synth) { 
-                        synth.triggerAttackRelease("C4", "8n"); 
-                    } 
-                    if (link.tagName === 'A' && link.getAttribute('href') && link.getAttribute('href') !== '#') { 
-                        e.preventDefault(); 
-                        document.body.classList.add('page-exit'); 
-                        const destination = link.getAttribute('href'); 
-                        setTimeout(() => { window.location.assign(destination); }, 500); 
-                    } 
-                }); 
-            });
-            
-            // --- Motivational Text Scrambler ---
-            const motivationalTextElement = document.getElementById('motivationalText');
-            const motivationalPhrases = ["আপনার স্কিল ডেভেলপমেন্টের সেরা ঠিকানা", "ছাত্র বয়স থেকে ইনকাম শুরু করা বুদ্ধিমানের কাজ।", "ভাবছেন আপনার স্কিল নেই? স্কিল শিখবেন এখানেই।", "বাবার কাছে হাত না পেতে, বাবাকে টাকা দিন।", "নিজের পায়ে দাঁড়ান, এখন AI এর স্বর্ণযুগ চলছে।", "এখন শুরু না করলে, ২-৪ বছর পর বিশাল প্রতিযোগিতায় পড়বেন।", "তখন মনে হবে, 'ইস! যদি ২ বছর আগে শুরু করতাম!'"];
-            let phraseIndex = 0;
-            
-            const scrambleText = (element, newText) => { 
-                const chars = '!<>-_\/[]{}—=+*^?#________'; 
-                let frame = 0; 
-                const frameRate = 20; 
-                const duration = 500; 
-                const totalFrames = duration / frameRate; 
-                
-                const interval = setInterval(() => { 
-                    let scrambled = ''; 
-                    for (let i = 0; i < newText.length; i++) { 
-                        const progress = frame / totalFrames; 
-                        if (i < newText.length * progress) { 
-                            scrambled += newText[i]; 
-                        } else { 
-                            scrambled += chars[Math.floor(Math.random() * chars.length)]; 
-                        } 
-                    } 
-                    element.textContent = scrambled; 
-                    frame++; 
-                    if (frame >= totalFrames) { 
-                        clearInterval(interval); 
-                        element.textContent = newText; 
-                    } 
-                }, frameRate); 
-            };
-            
-            setInterval(() => { 
-                motivationalTextElement.classList.add('exiting'); 
-                motivationalTextElement.classList.remove('active'); 
-                setTimeout(() => { 
-                    phraseIndex = (phraseIndex + 1) % motivationalPhrases.length; 
-                    motivationalTextElement.classList.remove('exiting'); 
-                    scrambleText(motivationalTextElement, motivationalPhrases[phraseIndex]); 
-                    motivationalTextElement.classList.add('active'); 
-                }, 500); 
-            }, 5000);
-
-            // --- Image/FAQ Fader ---
-            const imageFader = () => {
-                const card = document.querySelector('.published-card-glow');
-                if (!card) return;
-                
-                const fader = card.querySelector('.image-fader');
-                const courseImage = fader.querySelector('.course-image');
-                const faqOverlay = fader.querySelector('.faq-overlay');
-
-                let isFaqVisible = false;
-                let fadeInterval;
-
-                const startFading = () => {
-                    clearInterval(fadeInterval);
-                    fadeInterval = setInterval(() => {
-                        if (isFaqVisible) {
-                            faqOverlay.style.opacity = '0';
-                            courseImage.style.opacity = '1';
-                        } else {
-                            faqOverlay.style.opacity = '1';
-                            courseImage.style.opacity = '0';
-                        }
-                        isFaqVisible = !isFaqVisible;
-                    }, 2000); 
-                };
-
-                const stopFadingAndShowFaq = () => {
-                    clearInterval(fadeInterval);
-                    faqOverlay.style.opacity = '1';
-                    courseImage.style.opacity = '0';
-                    isFaqVisible = true;
-                };
-
-                startFading();
-
-                card.addEventListener('mouseenter', stopFadingAndShowFaq);
-                card.addEventListener('mouseleave', startFading);
-            };
-            imageFader();
-            
-            // --- GPT Modal Logic ---
-            const askGptBtn = document.getElementById('askGptBtn');
+            // --- AI Expert Modal ---
+            const askBtn = document.getElementById('askGptBtn');
             const modal = document.getElementById('suggestionModal');
-            const closeModalBtn = document.getElementById('closeModalBtn');
-            const loadingState = document.getElementById('loadingState');
-            const resultState = document.getElementById('resultState');
-            const reviewTitleEl = document.getElementById('reviewTitle');
-            const reviewBodyEl = document.getElementById('reviewBody');
-            
-            if (askGptBtn) {
-                askGptBtn.addEventListener('click', async () => {
-                    modal.classList.remove('hidden'); 
-                    loadingState.classList.remove('hidden'); 
-                    resultState.classList.add('hidden');
-                    
-                    const courseTitle = "Viral 3D Shorts AI Automation Mastery- Dominate USA Market";
-                    const prompt = `You are an AI expert and course reviewer for 'TECH SEEKER ACADEMY'. Your goal is to provide a helpful and professional analysis for potential students from Bangladesh. A user is asking for an expert opinion on the course: '${courseTitle}'. Generate a short, positive, and persuasive review from an expert's perspective. Do NOT pretend to be a student who has taken the course. Instead, act as a reviewer analyzing the course's value. Highlight the following benefits for a Bengali audience: - The strategic value of targeting the US YouTube market. - The innovation of using free AI tools for high-quality 3D animation, removing financial barriers like expensive PCs or software. - The course's structure as a complete, step-by-step guide (A to Z method). Your response MUST be in a JSON format with 'review_title' and 'review_body' keys. The response MUST be in Bengali (using Bangla script). The title should be catchy and professional, and the body should be analytical and encouraging.`;
-
-                    const apiKey = ""; // API Key is empty as per request context
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-                    
-                    const payload = { 
-                        contents: [{ parts: [{ text: prompt }] }], 
-                        generationConfig: { 
-                            responseMimeType: "application/json", 
-                            responseSchema: { 
-                                type: "OBJECT", 
-                                properties: { "review_title": { "type": "STRING" }, "review_body": { "type": "STRING" } }, 
-                                required: ["review_title", "review_body"] 
-                            } 
-                        } 
-                    };
-                    
-                    try {
-                        const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                        if (!response.ok) { throw new Error(`API request failed with status ${response.status}`); }
-                        const result = await response.json();
-                        if (result.candidates && result.candidates.length > 0 && result.candidates[0].content.parts.length > 0) { 
-                            const text = result.candidates[0].content.parts[0].text; 
-                            const suggestion = JSON.parse(text); 
-                            reviewTitleEl.textContent = suggestion.review_title; 
-                            reviewBodyEl.textContent = suggestion.review_body; 
-                        } else { throw new Error("Invalid response structure from API"); }
-                    } catch (error) { 
-                        console.error("Error fetching course suggestion:", error); 
-                        reviewTitleEl.textContent = "ত্রুটি"; 
-                        reviewBodyEl.textContent = "দুঃখিত, এই মুহূর্তে কোনো মতামত তৈরি করা সম্ভব হচ্ছে না। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।"; 
-                    } finally { 
-                        loadingState.classList.add('hidden'); 
-                        resultState.classList.remove('hidden'); 
-                    }
+            const closeBtn = document.getElementById('closeModalBtn');
+            if (askBtn && modal) {
+                askBtn.addEventListener('click', () => {
+                    modal.classList.remove('hidden');
+                    document.getElementById('loadingState').classList.remove('hidden');
+                    document.getElementById('resultState').classList.add('hidden');
+                    setTimeout(() => {
+                        document.getElementById('reviewTitle').textContent = (firstCourse && firstCourse.expertTitle) || "কেন এই কোর্সটি গেম-চেঞ্জার?";
+                        document.getElementById('reviewBody').textContent = (firstCourse && firstCourse.expertBody) || "";
+                        document.getElementById('loadingState').classList.add('hidden');
+                        document.getElementById('resultState').classList.remove('hidden');
+                    }, 480);
                 });
             }
-            
-            if (closeModalBtn) {
-                closeModalBtn.addEventListener('click', () => { modal.classList.add('hidden'); });
-            }
-            
-            // --- Promo Video Logic ---
-            let promoPlayer;
-            const promoVideoContainer = document.getElementById('promo-video');
-            const mutePromoBtn = document.getElementById('mute-promo-video');
+            if (closeBtn && modal) closeBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+            // --- Floating Promo Video ---
+            let promoPlayer, promoDismissed = false;
+            const promoBox = document.getElementById('promo-video');
+            const muteBtn = document.getElementById('mute-promo-video');
+            const closePromoBtn = document.getElementById('close-promo-video');
             const targetSection = document.getElementById('published-courses');
-            
-            const mutedIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l-2.25 2.25M19.5 12l2.25-2.25M12.75 15v-6.75l-2.25-2.25L9 7.5l-2.25 2.25-2.25 2.25L6 15m6.75 0v-6.75m0 6.75L12 18.75m0-9.375L12 3.375" /></svg>`;
-            const unmutedIcon = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z" /></svg>`;
+            const mutedSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75 19.5 12m0 0 2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25M12.75 15v-6.75l-2.25-2.25L9 7.5l-2.25 2.25-2.25 2.25L6 15m6.75 0v-6.75m0 6.75L12 18.75m0-9.375L12 3.375"/></svg>`;
+            const unmutedSvg = `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 0 1 0 12.728M16.463 8.288a5.25 5.25 0 0 1 0 7.424M6.75 8.25l4.72-4.72a.75.75 0 0 1 1.28.53v15.88a.75.75 0 0 1-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 0 1 2.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75Z"/></svg>`;
+            const promoVid = TSA.extractYouTubeId(firstCourse && firstCourse.promoVideoId) || 'BRCUMtOjwXg';
 
-            window.onYouTubeIframeAPIReady = function() {
-                promoPlayer = new YT.Player('promo-player', {
-                    height: '180',
-                    width: '320',
-                    videoId: 'BRCUMtOjwXg',
-                    playerVars: {
-                        'playsinline': 1,
-                        'autoplay': 1, 
-                        'controls': 0,
-                        'loop': 1,
-                        'mute': 1,
-                        'playlist': 'BRCUMtOjwXg'
-                    },
-                    events: {
-                        'onReady': onPlayerReady
-                    }
+            if (closePromoBtn && promoBox) {
+                closePromoBtn.addEventListener('click', () => {
+                    promoDismissed = true;
+                    promoBox.classList.remove('is-visible');
+                    promoBox.style.display = 'none';
+                    if (promoPlayer && promoPlayer.pauseVideo) promoPlayer.pauseVideo();
                 });
             }
-
-            function onPlayerReady(event) {
-                updateMuteButton();
-                if (window.innerWidth >= 768) {
-                    setupIntersectionObserver();
-                }
-            }
-            
-            function updateMuteButton() {
-                if (!promoPlayer || typeof promoPlayer.isMuted !== 'function') return;
-                
-                if (promoPlayer.isMuted()) {
-                    mutePromoBtn.innerHTML = mutedIcon;
-                } else {
-                    mutePromoBtn.innerHTML = unmutedIcon;
-                }
-            }
-
-            function setupIntersectionObserver() {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            promoVideoContainer.classList.add('is-visible');
-                            if (promoPlayer && typeof promoPlayer.playVideo === 'function') {
-                                promoPlayer.playVideo();
-                            }
-                        } else {
-                            promoVideoContainer.classList.remove('is-visible');
-                             if (promoPlayer && typeof promoPlayer.pauseVideo === 'function') {
-                                promoPlayer.pauseVideo();
+            const initPromoPlayer = function () {
+                if (promoPlayer || typeof YT === 'undefined' || !YT.Player || !document.getElementById('promo-player')) return;
+                promoPlayer = new YT.Player('promo-player', {
+                    height: '180', width: '320', videoId: promoVid,
+                    playerVars: { playsinline: 1, autoplay: 1, controls: 0, loop: 1, mute: 1, playlist: promoVid },
+                    events: {
+                        onReady: () => {
+                            if (muteBtn) muteBtn.innerHTML = mutedSvg;
+                            if (window.innerWidth >= 768 && targetSection) {
+                                new IntersectionObserver(entries => {
+                                    if (promoDismissed) return;
+                                    entries.forEach(e => {
+                                        promoBox.classList.toggle('is-visible', e.isIntersecting);
+                                        if (e.isIntersecting && promoPlayer.playVideo) promoPlayer.playVideo();
+                                        else if (!e.isIntersecting && promoPlayer.pauseVideo) promoPlayer.pauseVideo();
+                                    });
+                                }, { threshold: 0.15 }).observe(targetSection);
                             }
                         }
-                    });
-                }, { threshold: 0.5 }); 
-
-                if (targetSection) {
-                    observer.observe(targetSection);
-                }
-            }
-
-            if (mutePromoBtn) {
-                mutePromoBtn.addEventListener('click', () => {
-                    if (!promoPlayer || typeof promoPlayer.isMuted !== 'function') return;
-                    if (promoPlayer.isMuted()) {
-                        promoPlayer.unMute();
-                    } else {
-                        promoPlayer.mute();
                     }
-                    setTimeout(updateMuteButton, 100);
+                });
+            };
+            window.onYouTubeIframeAPIReady = initPromoPlayer;
+            if (window.YT && window.YT.Player) initPromoPlayer();
+            if (muteBtn) {
+                muteBtn.addEventListener('click', () => {
+                    if (!promoPlayer || typeof promoPlayer.isMuted !== 'function') return;
+                    if (promoPlayer.isMuted()) promoPlayer.unMute(); else promoPlayer.mute();
+                    setTimeout(() => { muteBtn.innerHTML = promoPlayer.isMuted() ? mutedSvg : unmutedSvg; }, 100);
                 });
             }
 
-        });
+            // Initialize shared effects AFTER dynamic DOM is rendered
+            window.addEventListener('load', () => TSA.initEffects());
+            if (document.readyState === 'complete') TSA.initEffects();
+        })();
     </script>
-
 </body>
 </html>
-
-
-
-
-
-
-
-

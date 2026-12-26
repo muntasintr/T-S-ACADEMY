@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://techseekeracademy.com/</loc>
-    <priority>1.00</priority>
-  </url>
-  <url>
-    <loc>https://techseekeracademy.com/2payment.html</loc>
-    <priority>0.80</priority>
-  </url>
+  <url><loc>https://techseekeracademy.com/</loc><priority>1.00</priority></url>
+  <url><loc>https://techseekeracademy.com/course/viral-3d-shorts/</loc><priority>0.95</priority></url>
+  <url><loc>https://techseekeracademy.com/software/shobdo/</loc><priority>0.90</priority></url>
+  <url><loc>https://techseekeracademy.com/software/voice-script-studio/</loc><priority>0.85</priority></url>
+  <url><loc>https://techseekeracademy.com/software/ultimate-ai-automationer/</loc><priority>0.80</priority></url>
+  <url><loc>https://techseekeracademy.com/terms/</loc><priority>0.65</priority></url>
 </urlset>

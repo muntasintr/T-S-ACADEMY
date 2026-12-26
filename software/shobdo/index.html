@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shobdo AI Voice Studio — 7-Day Free Trial &amp; Buy | Tech Seeker Academy</title>
+  <meta name="description" content="Shobdo AI Voice Studio — বাংলা, ইংলিশ ও ১০+ ভাষার আনলিমিটেড AI ভয়েসওভার সমস্যার স্থায়ী সমাধান! ৭ দিন সম্পূর্ণ ফ্রি ট্রায়াল, ভয়েস ক্লোনিং ও ভিডিও-টু-SRT।" />
+  <link rel="icon" type="image/png" href="../../shobdo_logo.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tsa-theme.css" />
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1128526625555144');
+    fbq('track', 'PageView');
+    fbq('track', 'ViewContent');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1128526625555144&ev=PageView&noscript=1" /></noscript>
+
+  <script>
+    try {
+      var _t = localStorage.getItem('tsa_theme');
+      document.documentElement.setAttribute('data-theme', _t === 'light' ? 'light' : 'dark');
+    } catch (e) {}
+  </script>
+  <style>
+    .logo-halo { box-shadow: 0 0 26px rgba(255, 106, 0, 0.45), 0 0 40px rgba(0, 210, 255, 0.25); }
+    .plan-card {
+      cursor: pointer;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .plan-card:hover { border-color: #00D2FF; transform: translateY(-3px); box-shadow: 0 0 20px rgba(0, 210, 255, 0.24); }
+    .plan-card.active {
+      border-color: #FF6A00;
+      background: linear-gradient(180deg, rgba(255, 106, 0, 0.16), var(--surface));
+      box-shadow: 0 0 24px rgba(255, 106, 0, 0.28);
+    }
+    .sys-os-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(239, 68, 68, 0.14));
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      color: #FDE68A;
+    }
+    [data-theme="light"] .sys-os-banner {
+      background: #FEF3C7;
+      border-color: #D97706;
+      color: #92400E;
+    }
+    .sys-tier-rec {
+      border: 1.5px solid rgba(0, 210, 255, 0.58) !important;
+      background: linear-gradient(180deg, rgba(0, 210, 255, 0.12), var(--surface)) !important;
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.18);
+    }
+    [data-theme="light"] .sys-tier-rec {
+      border-color: #0284C7 !important;
+      background: linear-gradient(180deg, #E0F2FE, #FFFFFF) !important;
+      box-shadow: 0 10px 24px -12px rgba(2, 132, 199, 0.28);
+    }
+    .sys-spec-chip {
+      background: var(--surface-subtle);
+      border: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <div id="scrollProgress" aria-hidden="true"></div>
+  <div class="studio-backdrop" aria-hidden="true"></div>
+  <div class="studio-wave-texture" aria-hidden="true"></div>
+  <canvas id="combinedCanvas"></canvas>
+
+  <!-- Sticky Glass Nav -->
+  <header class="nav-bar sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-2">
+      <a href="../../index.html" class="inline-flex items-center gap-1.5 text-sm t-soft hover:text-cyan-400 transition font-bold shrink-0">
+        <span>←</span><span class="hidden sm:inline">হোমপেজে ফিরুন</span>
+      </a>
+      <a href="../../index.html" class="brand-logo-text font-display font-extrabold tracking-wide text-[14px] sm:text-xl whitespace-nowrap truncate header-title">
+        <span class="letter brand-orange" style="--i:0">T</span><span class="letter brand-orange" style="--i:1">E</span><span class="letter brand-orange" style="--i:2">C</span><span class="letter brand-orange" style="--i:3">H</span>
+        <span class="mx-0.5"></span>
+        <span class="letter brand-white" style="--i:4">S</span><span class="letter brand-white" style="--i:5">E</span><span class="letter brand-white" style="--i:6">E</span><span class="letter brand-white" style="--i:7">K</span><span class="letter brand-white" style="--i:8">E</span><span class="letter brand-white" style="--i:9">R</span>
+        <span class="mx-0.5"></span>
+        <span class="text-spark"><span class="letter brand-cyan" style="--i:10">A</span><span class="letter brand-cyan" style="--i:11">C</span><span class="letter brand-cyan" style="--i:12">A</span><span class="letter brand-cyan" style="--i:13">D</span><span class="letter brand-cyan" style="--i:14">E</span><span class="letter brand-cyan" style="--i:15">M</span><span class="letter brand-cyan" style="--i:16">Y</span></span>
+      </a>
+      <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel" class="hidden sm:inline">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Stage -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-10">
+    <div class="studio-card shobdo-card-glow tilt-card rounded-2xl p-5 sm:p-8 reveal-3d">
+      <div class="grid md:grid-cols-[170px_1fr] gap-6 items-center">
+        <div class="flex justify-center md:justify-start">
+          <img src="../../shobdo_logo.png" alt="Shobdo AI Voice Studio Logo" class="logo-halo w-36 h-36 sm:w-44 sm:h-44 rounded-2xl border-2 border-[#FF6A00] object-cover" />
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#FF6A00] to-amber-400 text-black shadow animate-pulse">
+              🎁 ৭ দিন সম্পূর্ণ ফ্রি ট্রায়াল
+            </span>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold t-subbox brand-cyan">Windows 10/11 (64-bit)</span>
+            <a href="#system-requirements" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 border border-amber-400/50 text-amber-300 text-amber-adapt hover:underline">💻 PC রিকোয়ারমেন্টস দেখুন ↓</a>
+          </div>
+          <h1 class="font-display text-2xl sm:text-4xl font-extrabold leading-tight t-text mb-1.5">
+            Shobdo <span class="brand-orange">AI</span> <span class="brand-cyan">Voice Studio</span>
+          </h1>
+          <p class="text-xs sm:text-sm font-bold brand-cyan mb-2">🎙️ বাংলা, ইংলিশ ও ১০+ ভাষার আনলিমিটেড ভয়েসওভার সমস্যার স্থায়ী সমাধান!</p>
+          <p class="t-soft text-xs sm:text-sm leading-relaxed mb-4">
+            ক্রেডিট কেনা ও জিমেইল বদলানোর ঝামেলা শেষ। নিজের পিসিতেই বাংলা-ইংলিশ ভয়েস, নিজের কণ্ঠ ক্লোনিং, ভিডিও-টু-SRT এবং AI এজেন্ট অটোমেশন।
+          </p>
+          <div class="trial-box rounded-xl px-3.5 py-2.5 mb-4 bg-gradient-to-r from-orange-500/15 to-cyan-500/15 border border-orange-400/45 text-xs t-text flex flex-wrap gap-x-5 gap-y-1 font-semibold">
+            <span>✅ কোনো কার্ড লাগবে না</span>
+            <span>✅ রেজিস্টার করলেই ৭ দিন অটো চালু</span>
+            <span>✅ পছন্দ হলে তবেই কিনবেন</span>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <a id="btn-download" href="https://dl.techseekeracademy.com/VoiceStudioSetup.exe" class="glowing-orange-btn inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl font-extrabold text-sm">
+              <span>⬇️</span><span>ফ্রি ডাউনলোড (412 MB)</span>
+            </a>
+            <a href="#pricing" class="glowing-cyan-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm">
+              <span>💳</span><span>প্রো প্ল্যান</span>
+            </a>
+            <a href="#tutorial" class="rose-pill-adapt inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm bg-rose-600/15 border border-rose-500/50 text-rose-400 hover:bg-rose-600 hover:text-white transition">
+              <span>▶</span><span>টিউটোরিয়াল</span>
+            </a>
+          </div>
+          <p class="text-[11px] t-muted mt-3">
+            💡 নীল <strong class="t-text">“Windows protected your PC”</strong> এলে <strong class="t-text">More info → Run anyway</strong> দিন। Python বা FFmpeg লাগবে না—সব ভেতরেই আছে।
+          </p>
+          <p class="text-[11px] font-semibold text-amber-300 text-amber-adapt mt-1.5">
+            ⚠️ ডাউনলোড বা ইনস্টল করার আগে <a href="#system-requirements" class="brand-cyan underline font-bold">সিস্টেম রিকোয়ারমেন্টস</a> দেখে নিন (শুধু Windows 10/11 64-bit — মোবাইল বা Mac-এ চলবে না)।
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tutorial Video -->
+  <section id="tutorial" class="max-w-4xl mx-auto px-4 sm:px-6 pb-10">
+    <div class="studio-card uaa-card-glow rounded-2xl p-4 sm:p-6 reveal-3d">
+      <div class="text-center mb-4">
+        <span class="rose-pill-adapt inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/15 border border-rose-400/50 text-rose-400 mb-1.5">▶ FULL TUTORIAL VIDEO</span>
+        <h2 class="font-display text-xl sm:text-2xl font-extrabold t-text">কীভাবে ব্যবহার করবেন? (সম্পূর্ণ গাইড)</h2>
+      </div>
+      <div class="aspect-w-16 rounded-xl border border-white/15 shadow-xl">
+        <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/4xqmvMG3EGs?rel=0&modestbranding=1" title="Shobdo AI Voice Studio Tutorial" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="text-center mt-3">
+        <a href="https://youtu.be/4xqmvMG3EGs?si=yr9pxIOuv89qIS2W" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold brand-cyan hover:underline">
+          <span>YouTube-এ সরাসরি খুলুন</span><span>↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Feature Cards -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-10 border-t t-divider">
+    <div class="text-center mb-6 reveal-3d">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— FEATURES</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">কেন <span class="brand-orange">Shobdo AI</span> <span class="brand-cyan">Voice Studio</span>?</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="studio-card prompt-card-glow tilt-card rounded-xl p-4 reveal-left"><div class="text-xl mb-1">♾️</div><h3 class="text-sm sm:text-base font-bold t-text mb-1">নিজের পিসিতে আনলিমিটেড (১০+ ভাষা)</h3><p class="text-xs t-soft leading-relaxed">বাংলা, US/UK ইংলিশ, হিন্দি, জার্মান, স্প্যানিশ, আরবিসহ ১০+ ভাষায় লিমিট ছাড়াই ভয়েস বানান।</p></div>
+      <div class="studio-card prompt-card-glow tilt-card rounded-xl p-4 reveal-3d"><div class="text-xl mb-1">🎙️</div><h3 class="text-sm sm:text-base font-bold t-text mb-1">১৩৩+ ভয়েস ও নিজের ভয়েস ক্লোন</h3><p class="text-xs t-soft leading-relaxed">১৩৩টির বেশি বিল্ট-ইন ভয়েস অথবা মাত্র ১০ সেকেন্ডের অডিও দিয়ে নিজের কণ্ঠ ক্লোন করুন।</p></div>
+      <div class="studio-card prompt-card-glow tilt-card rounded-xl p-4 reveal-right"><div class="text-xl mb-1">🎬</div><h3 class="text-sm sm:text-base font-bold t-text mb-1">ভিডিও-টু-SRT ও Gemini মিক্সড স্ক্রিপ্ট</h3><p class="text-xs t-soft leading-relaxed">MP4/MKV/MOV ভিডিও ড্র্যাগ-ড্রপ করলেই নিখুঁত SRT সাবটাইটেল তৈরি হবে।</p></div>
+      <div class="studio-card prompt-card-glow tilt-card rounded-xl p-4 reveal-left"><div class="text-xl mb-1">☁️</div><h3 class="text-sm sm:text-base font-bold t-text mb-1">ফ্রি Cloud GPU ও ৫-কী Gemini Vault</h3><p class="text-xs t-soft leading-relaxed">ভালো GPU না থাকলেও ফ্রি Colab/Kaggle T4 GPU ও ৫টি ফ্রি Gemini কী-তে কাজ করুন।</p></div>
+      <div class="studio-card prompt-card-glow tilt-card rounded-xl p-4 reveal-3d"><div class="text-xl mb-1">🤖</div><h3 class="text-sm sm:text-base font-bold t-text mb-1">AI MCP অটোমেশন (১০টি টুল)</h3><p class="text-xs t-soft leading-relaxed">১-ক্লিকে Antigravity, Claude Code, Claude Desktop ও ChatGPT Codex কানেক্ট করুন।</p></div>
+      <div class="studio-card prompt-card-glow tilt-card rounded-xl p-4 reveal-right"><div class="text-xl mb-1">💰</div><h3 class="text-sm sm:text-base font-bold t-text mb-1">রেফারেল করে আয় (প্রতি জন ৳৫০)</h3><p class="text-xs t-soft leading-relaxed">আপনার কুপনে কেউ কিনলে সাথে সাথে ৳৫০ কমিশন। ৳৫০০ জমলেই bKash/Nagad-এ ক্যাশআউট।</p></div>
+    </div>
+  </section>
+
+  <!-- System Requirements Section -->
+  <section id="system-requirements" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-10 border-t t-divider">
+    <div class="text-center mb-5 reveal-3d">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— SYSTEM REQUIREMENTS</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">💻 সিস্টেম রিকোয়ারমেন্টস <span class="brand-cyan">(System Requirements)</span></h2>
+      <p class="text-xs sm:text-sm t-muted mt-1">ডাউনলোড বা ইনস্টল করার আগে আপনার পিসির কনফিগারেশন মিলিয়ে নিন</p>
+    </div>
+
+    <!-- OS Warning Banner -->
+    <div class="sys-os-banner rounded-2xl px-4 sm:px-6 py-3.5 mb-5 flex flex-wrap items-center justify-center gap-2 text-center text-xs sm:text-sm font-bold reveal-3d">
+      <span>⚠️</span>
+      <span>অপারেটিং সিস্টেম: <strong class="underline">Windows 10 বা Windows 11 (64-bit)</strong></span>
+      <span class="opacity-80">(মোবাইল বা Mac-এ চলবে না)</span>
+    </div>
+
+    <!-- 3 Hardware Tiers -->
+    <div class="grid md:grid-cols-3 gap-4">
+      <!-- Tier 1: Basic / Cloud & Gemini -->
+      <article class="studio-card prompt-card-glow tilt-card rounded-2xl p-5 flex flex-col reveal-left">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 border border-emerald-400/50 text-emerald-400 uppercase tracking-wide">১ • বেসিক পিসি</span>
+          <span class="text-lg" aria-hidden="true">☁️</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold t-text mb-1">বেসিক / ৪ GB RAM পিসি</h3>
+        <p class="text-xs font-bold brand-cyan mb-3">(Cloud ও Gemini মোড)</p>
+        <div class="space-y-2 mb-4 text-xs sm:text-sm">
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold">RAM</span><span class="font-bold t-text">4 GB</span></div>
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold">ফ্রি স্পেস</span><span class="font-bold t-text">মাত্র 2 GB</span></div>
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold">GPU</span><span class="font-bold text-emerald-400">লাগবে না</span></div>
+        </div>
+        <p class="text-xs sm:text-[13px] t-soft leading-relaxed mt-auto">
+          অফলাইন মডেল না নামিয়েই ফ্রি Cloud GPU ও Gemini AI দিয়ে আনলিমিটেড কাজ করতে পারবেন।
+        </p>
+      </article>
+
+      <!-- Tier 2: Standard Offline CPU -->
+      <article class="studio-card prompt-card-glow tilt-card rounded-2xl p-5 flex flex-col reveal-3d">
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-orange-500/15 border border-orange-400/50 brand-orange uppercase tracking-wide">২ • স্ট্যান্ডার্ড</span>
+          <span class="text-lg" aria-hidden="true">⚙️</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold t-text mb-1">স্ট্যান্ডার্ড অফলাইন</h3>
+        <p class="text-xs font-bold brand-orange mb-3">(নিজের পিসিতেই CPU মোড)</p>
+        <div class="space-y-2 mb-4 text-xs sm:text-sm">
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold">RAM</span><span class="font-bold t-text">কমপক্ষে 8 GB</span></div>
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold">ফ্রি স্পেস</span><span class="font-bold t-text">10 GB</span></div>
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold shrink-0">CPU</span><span class="font-bold t-text text-right">Intel Core i5 / Ryzen 5 <span class="font-normal t-muted">(বা সমমানের)</span></span></div>
+        </div>
+        <p class="text-xs sm:text-[13px] t-soft leading-relaxed mt-auto">
+          বাংলা, ইংলিশ ও অটো-সাবটাইটেল—সব অফলাইন মডেল নিজের পিসিতেই চলবে।
+        </p>
+      </article>
+
+      <!-- Tier 3: Recommended GPU -->
+      <article class="studio-card sys-tier-rec tilt-card rounded-2xl p-5 flex flex-col relative reveal-right">
+        <span class="absolute -top-2.5 right-4 bg-gradient-to-r from-[#FF6A00] to-cyan-400 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow">BEST • সুপার-ফাস্ট</span>
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 border border-cyan-400/50 brand-cyan uppercase tracking-wide">৩ • রেকমেন্ডেড</span>
+          <span class="text-lg" aria-hidden="true">🚀</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold t-text mb-1">রেকমেন্ডেড</h3>
+        <p class="text-xs font-bold brand-cyan mb-3">(সুপার-ফাস্ট GPU মোড)</p>
+        <div class="space-y-2 mb-4 text-xs sm:text-sm">
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold">RAM</span><span class="font-bold t-text">16 GB</span></div>
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold">ফ্রি স্পেস</span><span class="font-bold t-text">15 GB <span class="font-normal t-muted">(SSD ভালো)</span></span></div>
+          <div class="sys-spec-chip rounded-xl px-3 py-2 flex items-center justify-between gap-2"><span class="t-muted font-semibold shrink-0">GPU</span><span class="font-bold brand-cyan text-right">NVIDIA GPU <span class="font-normal t-soft">(4 GB+ VRAM, সেরা 6–8 GB)</span></span></div>
+        </div>
+        <p class="text-xs sm:text-[13px] t-soft leading-relaxed mt-auto">
+          সবচেয়ে দ্রুত ভয়েস ও সাবটাইটেল তৈরি হবে।
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- System Requirements (3 Tiers) -->
+  <section id="requirements" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-10 border-t t-divider">
+    <div class="text-center mb-6 reveal-3d">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— SYSTEM REQUIREMENTS</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">আপনার পিসির জন্য কোন মোড সেরা?</h2>
+      <p class="text-xs sm:text-sm t-muted mt-0.5">Windows 10 বা Windows 11 (64-bit) — আলাদা Python বা FFmpeg লাগবে না</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-4 mb-4 reveal-3d">
+      <div class="studio-card rounded-2xl p-5">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-cyan-500/15 border border-cyan-400/45 brand-cyan mb-2">MINIMUM • CLOUD + GEMINI</span>
+        <h3 class="text-base font-extrabold t-text mb-1">সাধারণ অফিস / পুরোনো ল্যাপটপ</h3>
+        <p class="text-xs t-muted mb-3">কোনো অফলাইন মডেল ছাড়াই কাজ</p>
+        <ul class="text-xs t-soft space-y-1.5 font-semibold">
+          <li>🧠 <strong class="t-text">RAM:</strong> 4 GB</li>
+          <li>💾 <strong class="t-text">ফ্রি স্টোরেজ:</strong> 2 GB</li>
+          <li>⚙️ <strong class="t-text">CPU / GPU:</strong> যেকোনো 64-bit CPU (GPU লাগবে না)</li>
+        </ul>
+      </div>
+      <div class="studio-card shobdo-card-glow rounded-2xl p-5">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-gradient-to-r from-[#FF6A00] to-amber-400 text-black mb-2">OFFLINE STANDARD • CPU</span>
+        <h3 class="text-base font-extrabold t-text mb-1">নিজের পিসিতে অফলাইন ভয়েস ও SRT</h3>
+        <p class="text-xs t-muted mb-3">বাংলা, ইংলিশ ও অফলাইন সাবটাইটেল</p>
+        <ul class="text-xs t-soft space-y-1.5 font-semibold">
+          <li>🧠 <strong class="t-text">RAM:</strong> 8 GB (ন্যূনতম)</li>
+          <li>💾 <strong class="t-text">ফ্রি স্টোরেজ:</strong> ~10 GB (যেকোনো ড্রাইভ)</li>
+          <li>⚙️ <strong class="t-text">CPU / GPU:</strong> Intel Core i5 / Ryzen 5</li>
+        </ul>
+      </div>
+      <div class="studio-card uaa-card-glow rounded-2xl p-5">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 text-green-glow mb-2">RECOMMENDED • SUPER FAST</span>
+        <h3 class="text-base font-extrabold t-text mb-1">সুপার-ফাস্ট আনলিমিটেড প্রোডাকশন</h3>
+        <p class="text-xs t-muted mb-3">সবচেয়ে দ্রুত লোকাল ভয়েস জেনারেশন</p>
+        <ul class="text-xs t-soft space-y-1.5 font-semibold">
+          <li>🧠 <strong class="t-text">RAM:</strong> 16 GB</li>
+          <li>💾 <strong class="t-text">ফ্রি স্টোরেজ:</strong> 12–15 GB (SSD ভালো)</li>
+          <li>⚙️ <strong class="t-text">GPU:</strong> NVIDIA GPU (4 GB+ VRAM, সেরা 6–8 GB)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="t-subbox rounded-xl px-4 py-3 text-[11px] sm:text-xs t-soft leading-relaxed">
+      <strong class="t-text">জরুরি নোট:</strong> শুধুমাত্র Windows 10/11 (64-bit)। ৪ GB RAM পিসিতে অফলাইন মডেল চলবে না, তবে ফ্রি Cloud GPU ও Gemini AI দিয়ে আরামে কাজ করতে পারবেন। মডেলগুলো অ্যাপের ভেতর থেকে <strong>C: / D: / E:</strong> যেকোনো ড্রাইভে রাখতে পারবেন (মূল অ্যাপ ~1.5 GB + বাংলা ~3.1 GB + ইংলিশ ~3.0 GB + SRT ~1.5 GB)।
+    </div>
+  </section>
+
+  <!-- Interactive 5-Plan Pricing + Payment (wrapped for live Maintenance Lock) -->
+  <div id="paymentPanel" class="max-w-6xl mx-auto px-4 sm:px-6 pb-14 rounded-3xl">
+  <section id="pricing" class="pt-10 pb-10 border-t t-divider">
+    <div class="text-center mb-6 reveal-3d">
+      <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-cyan mb-1">— PRICING</p>
+      <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">পছন্দের প্ল্যান সিলেক্ট করুন</h2>
+      <p class="text-xs sm:text-sm t-muted mt-0.5">যেকোনো প্ল্যানে ক্লিক করলেই নিচের পেমেন্ট বক্সে অটো বসে যাবে</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 reveal-3d" id="plans-grid">
+      <div class="plan-card rounded-xl p-4 flex flex-col justify-between" data-plan="1 Month (১ মাস)" data-price="500"><div><p class="text-[11px] font-bold t-muted uppercase mb-0.5">Starter</p><h3 class="text-base font-bold t-text">১ মাস</h3><p class="font-display text-2xl font-extrabold brand-cyan mt-1.5">৳৫০০</p></div><p class="text-[11px] t-muted mt-3">সব ফিচার • ১ পিসি</p></div>
+      <div class="plan-card active rounded-xl p-4 flex flex-col justify-between relative" data-plan="3 Months (৩ মাস)" data-price="1250"><span class="absolute -top-2.5 right-3 bg-[#FF6A00] text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow">POPULAR</span><div><p class="text-[11px] font-bold brand-orange uppercase mb-0.5">Best Value</p><h3 class="text-base font-bold t-text">৩ মাস</h3><p class="font-display text-2xl font-extrabold t-text mt-1.5">৳১,২৫০</p></div><p class="text-[11px] t-soft mt-3">সাশ্রয় ৳২৫০ • ১ পিসি</p></div>
+      <div class="plan-card rounded-xl p-4 flex flex-col justify-between" data-plan="6 Months (৬ মাস)" data-price="2200"><div><p class="text-[11px] font-bold t-muted uppercase mb-0.5">Creator</p><h3 class="text-base font-bold t-text">৬ মাস</h3><p class="font-display text-2xl font-extrabold brand-cyan mt-1.5">৳২,২০০</p></div><p class="text-[11px] t-muted mt-3">সাশ্রয় ৳৮০০ • ১ পিসি</p></div>
+      <div class="plan-card rounded-xl p-4 flex flex-col justify-between" data-plan="1 Year (১ বছর)" data-price="4000"><div><p class="text-[11px] font-bold t-muted uppercase mb-0.5">Pro Annual</p><h3 class="text-base font-bold t-text">১ বছর</h3><p class="font-display text-2xl font-extrabold brand-cyan mt-1.5">৳৪,০০০</p></div><p class="text-[11px] t-muted mt-3">সাশ্রয় ৳২,০০০ • ১ পিসি</p></div>
+      <div class="plan-card rounded-xl p-4 flex flex-col justify-between relative" data-plan="Lifetime (লাইফটাইম)" data-price="5000"><span class="absolute -top-2.5 right-3 bg-cyan-400 text-slate-950 text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow">LIMITED</span><div><p class="text-[11px] font-bold brand-cyan uppercase mb-0.5">One-Time</p><h3 class="text-base font-bold t-text">লাইফটাইম</h3><p class="font-display text-2xl font-extrabold t-text mt-1.5">৳৫,০০০</p></div><p class="text-[11px] t-soft mt-3">লিমিটেড অফার • ১ পিসি</p></div>
+    </div>
+  </section>
+
+  <!-- Smart Payment Box -->
+  <section id="payment" class="max-w-3xl mx-auto">
+    <div class="studio-card shobdo-card-glow rounded-2xl p-5 sm:p-7 reveal-3d">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 mb-4 border-b t-divider">
+        <div>
+          <p class="text-[11px] t-muted">নির্বাচিত প্ল্যান</p>
+          <h3 id="selected-plan-name" class="text-lg font-bold t-text">3 Months (৩ মাস)</h3>
+        </div>
+        <div class="text-right">
+          <p class="text-[11px] t-muted">পেমেন্ট পরিমাণ</p>
+          <p id="selected-plan-price" class="font-display text-2xl sm:text-3xl font-extrabold brand-orange">৳1,250</p>
+        </div>
+      </div>
+
+      <div class="rounded-xl t-subbox border-cyan-500/40 p-3.5 mb-5">
+        <p class="text-xs sm:text-sm font-bold brand-cyan mb-1.5">ধাপ ১: নিচের নম্বরে Send Money (Personal) করুন</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] t-muted">bKash / Nagad / Rocket (Personal)</p>
+            <p class="font-display text-xl sm:text-2xl font-extrabold tracking-wider t-text">01774108214</p>
+          </div>
+          <button type="button" onclick="TSA.copyText('01774108214', '✓ নম্বর কপি হয়েছে: 01774108214')" class="glowing-cyan-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm">📋 নম্বর কপি করুন</button>
+        </div>
+      </div>
+
+      <p class="text-xs sm:text-sm font-bold brand-orange mb-2.5">ধাপ ২: আপনার তথ্য দিয়ে অর্ডার পাঠান</p>
+      <div class="grid sm:grid-cols-2 gap-3 mb-5">
+        <div><label class="block text-[11px] t-soft mb-1 font-medium">আপনার নাম *</label><input id="f-name" type="text" placeholder="যেমন: Tanvir Ahmed" class="t-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+        <div><label class="block text-[11px] t-soft mb-1 font-medium">অ্যাপে ব্যবহৃত জিমেইল *</label><input id="f-email" type="email" placeholder="example@gmail.com" class="t-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+        <div><label class="block text-[11px] t-soft mb-1 font-medium">মোবাইল নম্বর *</label><input id="f-phone" type="tel" placeholder="01XXXXXXXXX" class="t-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+        <div><label class="block text-[11px] t-soft mb-1 font-medium">পেমেন্ট মাধ্যম</label><select id="f-method" class="t-input w-full px-3 py-2 rounded-xl text-sm"><option value="bKash">bKash (বিকাশ)</option><option value="Nagad">Nagad (নগদ)</option><option value="Rocket">Rocket (রকেট)</option></select></div>
+        <div><label class="block text-[11px] t-soft mb-1 font-medium">Transaction ID (TrxID) *</label><input id="f-trx" type="text" placeholder="যেমন: BI74K92XYZ" class="t-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+        <div><label class="block text-[11px] t-soft mb-1 font-medium">রেফারেল / কুপন কোড (ঐচ্ছিক)</label><input id="f-coupon" type="text" placeholder="যদি কারো কোড থাকে" class="t-input w-full px-3 py-2 rounded-xl text-sm" /></div>
+      </div>
+
+      <p class="text-xs sm:text-sm font-bold text-emerald-400 mb-2.5">ধাপ ৩: যেকোনো একটি মাধ্যমে কনফার্ম করুন</p>
+      <div class="grid sm:grid-cols-2 gap-2.5 mb-2.5">
+        <button type="button" onclick="sendOrder('whatsapp')" class="glowing-green-btn w-full py-3 rounded-xl font-extrabold text-sm">💬 WhatsApp-এ অর্ডার পাঠান</button>
+        <button type="button" onclick="copyOrderOnly()" class="btn-outline-adapt w-full py-3 rounded-xl font-bold text-sm">📋 অর্ডার তথ্য কপি করুন</button>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2.5">
+        <a href="https://t.me/tasints" target="_blank" rel="noopener" onclick="copyOrderOnly(true)" class="btn-outline-adapt text-center py-2 rounded-xl text-xs sm:text-sm font-semibold">✈️ Telegram-এ মেসেজ দিন</a>
+        <a href="https://web.facebook.com/messages/t/106696837796420/" target="_blank" rel="noopener" onclick="copyOrderOnly(true)" class="btn-outline-adapt text-center py-2 rounded-xl text-xs sm:text-sm font-semibold">💙 Messenger-এ মেসেজ দিন</a>
+      </div>
+      <p class="text-[11px] t-muted text-center mt-4 leading-relaxed">
+        পেমেন্ট ভেরিফাই হওয়ার সাথে সাথেই জিমেইলে লাইসেন্স চালু হবে। সকল ডিজিটাল লাইসেন্স <strong class="t-text">নন-রিফান্ডেবল</strong> ও থার্ড-পার্টি API/Cloud GPU পলিসি পরিবর্তনশীল। কেনার আগে <a href="#system-requirements" class="brand-cyan underline">সিস্টেম রিকোয়ারমেন্টস</a>, <a href="../../software/shobdo/terms/" class="brand-cyan underline">EULA</a> ও <a href="../../terms/" class="brand-cyan underline">Terms &amp; Service</a> দেখে নিন।
+      </p>
+    </div>
+  </section>
+  </div>
+
+  <footer class="border-t t-divider py-7 text-center text-xs t-muted" style="background: var(--footer-bg);">
+    <p class="font-display font-extrabold text-sm mb-1">&copy; 2026 <span class="brand-orange">TECH</span> <span class="brand-white">SEEKER</span> <span class="brand-cyan">ACADEMY</span></p>
+    <p><a href="../../index.html" class="hover:text-cyan-400 mx-2 transition">Home</a> • <a href="../../software/shobdo/terms/" class="hover:text-cyan-400 mx-2 transition">Terms &amp; Service (EULA)</a> • <a href="https://www.youtube.com/@techseeker-tasin" target="_blank" rel="noopener" class="hover:text-cyan-400 mx-2 transition">YouTube</a></p>
+  </footer>
+
+  <script src="../../site-data.js"></script>
+  <script src="../../tsa-core.js"></script>
+  <script>
+    const DOWNLOAD_URL = "https://dl.techseekeracademy.com/VoiceStudioSetup.exe";
+    document.getElementById("btn-download").href = DOWNLOAD_URL;
+
+    let selectedPlan = "3 Months (৩ মাস)", selectedPrice = "1250";
+    const cards = document.querySelectorAll(".plan-card");
+    cards.forEach(card => card.addEventListener("click", () => {
+      cards.forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+      selectedPlan = card.dataset.plan; selectedPrice = card.dataset.price;
+      document.getElementById("selected-plan-name").textContent = selectedPlan;
+      document.getElementById("selected-plan-price").textContent = "৳" + Number(selectedPrice).toLocaleString("en-US");
+    }));
+    const buildOrderText = () => [
+      "=== Shobdo AI Studio Order ===",
+      "Plan: " + selectedPlan + " (৳" + Number(selectedPrice).toLocaleString("en-US") + ")",
+      "Name: " + (document.getElementById("f-name").value.trim() || "(not provided)"),
+      "App Gmail: " + (document.getElementById("f-email").value.trim() || "(not provided)"),
+      "Mobile: " + (document.getElementById("f-phone").value.trim() || "(not provided)"),
+      "Payment: " + document.getElementById("f-method").value,
+      "TrxID: " + (document.getElementById("f-trx").value.trim() || "(not provided)"),
+      "Coupon/Ref: " + (document.getElementById("f-coupon").value.trim() || "None"),
+    ].join("\n");
+    const copyOrderOnly = silent => TSA.copyText(buildOrderText(), silent ? '✓ অর্ডার তথ্য কপি হয়েছে' : '✓ অর্ডার তথ্য কপি হয়েছে!');
+    const sendOrder = ch => {
+      const n = document.getElementById("f-name").value.trim(), e = document.getElementById("f-email").value.trim(), p = document.getElementById("f-phone").value.trim(), x = document.getElementById("f-trx").value.trim();
+      if (!n || !e || !p || !x) { TSA.toast("⚠️ নাম, জিমেইল, মোবাইল ও TrxID পূরণ করুন!"); return; }
+      TSA.copyText(buildOrderText(), "✓ WhatsApp ওপেন হচ্ছে...");
+      if (ch === "whatsapp") window.open("https://wa.me/8801774108214?text=" + encodeURIComponent(buildOrderText()), "_blank", "noopener,noreferrer");
+    };
+    if (TSA.applyPageMaintenanceLock) TSA.applyPageMaintenanceLock('software', 'shobdo-ai', '#paymentPanel');
+    TSA.initEffects();
+  </script>
+</body>
+</html>
