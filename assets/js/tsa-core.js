@@ -723,8 +723,8 @@
             });
         }
 
-        // Subtle side-rail active section tracker
-        const railLinks = Array.from(document.querySelectorAll('.side-rail a[href^="#"]'));
+        // Subtle side-rail + top pill-nav active section tracker
+        const railLinks = Array.from(document.querySelectorAll('.side-rail a[href^="#"], .nav-pill-group a[href^="#"]'));
         if (railLinks.length && !railLinks[0]._bound) {
             railLinks[0]._bound = true;
             const updateRail = () => {

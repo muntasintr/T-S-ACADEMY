@@ -74,7 +74,7 @@
                 </span>
             </a>
 
-            <nav class="hidden lg:flex items-center gap-0.5 font-bangla">
+            <nav class="hidden lg:flex items-center gap-0.5 nav-pill-group font-bangla">
                 <a href="#published-courses" class="nav-link">কোর্স</a>
                 <a href="#ai-tools" class="nav-link">AI সফটওয়্যার</a>
                 <a href="#digital-tools" class="nav-link">ডিজিটাল টুলস</a>
@@ -83,12 +83,15 @@
                 <a href="#mentor" class="nav-link">মেন্টর</a>
             </nav>
 
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="themeToggleBtn" type="button" title="থিম পরিবর্তন করুন" class="theme-btn px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap flex items-center gap-1.5">
                     <span id="themeIcon">🌙</span>
-                    <span id="themeLabel" class="hidden sm:inline">Dark</span>
+                    <span id="themeLabel" class="hidden sm:inline">Night</span>
                 </button>
-                <button id="mobileMenuBtn" type="button" aria-label="Menu" class="lg:hidden theme-btn w-9 h-9 rounded-xl flex items-center justify-center text-base font-bold">☰</button>
+                <a href="#published-courses" class="hidden sm:inline-flex items-center gap-1 header-cta-pill font-bangla">
+                    <span>কোর্স দেখুন</span><span>→</span>
+                </a>
+                <button id="mobileMenuBtn" type="button" aria-label="Menu" class="lg:hidden theme-btn w-9 h-9 rounded-full flex items-center justify-center text-base font-bold">☰</button>
             </div>
         </div>
 
