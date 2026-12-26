@@ -387,11 +387,11 @@ body.page-exit { opacity: 0; transform: scale(0.99); }
 }
 .hero-purple-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -6px rgba(168, 85, 247, 0.85); }
 
-/* Right-side Niche Explorer Peek Tab & Drawer */
+/* Right-side Niche Explorer Flush Edge Tab & Ultra-Wide Peek Card (ZERO overlap at 100% zoom) */
 .niche-dock {
     position: fixed;
-    right: 12px;
-    top: 42%;
+    right: 0;
+    top: 26%;
     transform: translateY(-50%);
     z-index: 38;
     display: flex;
@@ -402,21 +402,23 @@ body.page-exit { opacity: 0; transform: scale(0.99); }
 .niche-tab-btn {
     writing-mode: vertical-rl;
     text-orientation: mixed;
-    background: linear-gradient(180deg, rgba(255, 106, 0, 0.94), rgba(0, 174, 219, 0.94));
+    background: linear-gradient(180deg, #FF6A00, #00A6D6);
     color: #FFFFFF;
     font-weight: 800;
-    font-size: 12px;
+    font-size: 11.5px;
     letter-spacing: 0.04em;
-    padding: 14px 8px;
-    border-radius: 12px;
+    padding: 13px 7px;
+    border-radius: 12px 0 0 12px;
     border: 1px solid rgba(255, 255, 255, 0.25);
-    box-shadow: 0 8px 24px -8px rgba(0, 210, 255, 0.55);
+    border-right: none;
+    box-shadow: -4px 8px 22px -8px rgba(0, 210, 255, 0.55);
     cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: padding-right 0.2s ease, box-shadow 0.2s ease;
 }
-.niche-tab-btn:hover { transform: translateX(-3px); box-shadow: 0 10px 28px -6px rgba(255, 106, 0, 0.7); }
+.niche-tab-btn:hover { padding-right: 12px; box-shadow: -6px 10px 26px -6px rgba(255, 106, 0, 0.7); }
 .niche-peek-card {
-    width: 176px;
+    width: 168px;
+    margin-right: 8px;
     border-radius: 14px;
     overflow: hidden;
     background: var(--surface-solid);
@@ -425,7 +427,7 @@ body.page-exit { opacity: 0; transform: scale(0.99); }
     cursor: pointer;
     transition: opacity 0.45s ease, transform 0.45s cubic-bezier(.22,1,.36,1);
 }
-@media (max-width: 1279px) { .niche-peek-card { display: none; } }
+@media (max-width: 1619px) { .niche-peek-card { display: none; } }
 .niche-drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -731,11 +733,11 @@ body.page-exit { opacity: 0; transform: scale(0.99); }
 @media (min-width: 768px) {
     .promo-video-container {
         position: fixed;
-        bottom: 18px;
-        right: 18px;
-        width: 300px;
+        bottom: 14px;
+        right: 14px;
+        width: 224px;
         margin: 0;
-        z-index: 45;
+        z-index: 44;
         transform: translateX(125%);
         transition: transform 0.45s cubic-bezier(.16,1,.3,1);
     }

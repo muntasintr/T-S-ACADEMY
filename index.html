@@ -130,7 +130,7 @@
                 <div class="reveal-left">
                     <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-subbox text-[10.5px] font-bold tracking-wide t-soft mb-3">
                         <span class="w-2 h-2 rounded-full bg-[#FF6A00] animate-pulse"></span>
-                        <span id="heroEyebrow">TECH SEEKER ACADEMY • CREATOR ECOSYSTEM</span>
+                        <span id="heroEyebrow"><span class="text-[#FF6A00]">TECH</span> <span class="brand-white">SEEKER</span> <span class="text-[#00D2FF]">ACADEMY</span> • CREATOR ECOSYSTEM</span>
                     </div>
 
                     <h1 id="heroHeadline" class="font-display text-2xl sm:text-3xl lg:text-[2.55rem] font-extrabold leading-[1.16] tracking-tight t-text mb-2">
@@ -174,7 +174,7 @@
                                     <p id="heroMentorName" class="font-display text-base sm:text-lg font-bold text-white leading-tight">Tasin</p>
                                     <p id="heroMentorRole" class="text-[11px] text-slate-300 font-medium">Founder &amp; Lead Mentor</p>
                                 </div>
-                                <span id="heroMentorTag" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-black/70 border border-cyan-400/50 text-cyan-300">Tech Seeker</span>
+                                <span id="heroMentorTag" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-black/75 border border-white/20"><span class="text-[#FF6A00]">Tech</span> <span class="text-white">Seeker</span></span>
                             </div>
                         </div>
 
@@ -423,7 +423,10 @@
             const hero = DATA.hero || {};
 
             // --- Hydrate Hero & Mentor ---
-            if (hero.eyebrow) document.getElementById('heroEyebrow').textContent = hero.eyebrow;
+            const colorBrandText = (txt) => esc(txt)
+                .replace(/\bTECH\s+SEEKER\s+ACADEMY\b/g, '<span class="text-[#FF6A00]">TECH</span> <span class="brand-white">SEEKER</span> <span class="text-[#00D2FF]">ACADEMY</span>')
+                .replace(/\bTech\s+Seeker\b/g, '<span class="text-[#FF6A00]">Tech</span> <span class="text-white">Seeker</span>');
+            if (hero.eyebrow) document.getElementById('heroEyebrow').innerHTML = colorBrandText(hero.eyebrow);
             if (hero.headlineOrange) {
                 document.getElementById('heroHeadline').innerHTML =
                     `${esc(hero.headlineBefore)}<span class="brand-orange">${esc(hero.headlineOrange)}</span>${esc(hero.headlineMiddle)}<span class="brand-cyan">${esc(hero.headlineCyan)}</span>${esc(hero.headlineAfter)}`;
@@ -439,7 +442,7 @@
                 document.getElementById('mentorSectionName').textContent = hero.mentorName;
             }
             if (hero.mentorRole) document.getElementById('heroMentorRole').textContent = hero.mentorRole;
-            if (hero.mentorTag) document.getElementById('heroMentorTag').textContent = hero.mentorTag;
+            if (hero.mentorTag) document.getElementById('heroMentorTag').innerHTML = colorBrandText(hero.mentorTag);
             if (hero.mentorBio) document.getElementById('mentorSectionBio').textContent = hero.mentorBio;
             if (meta.youtubeChannel) document.getElementById('mentorYtLink').href = TSA.safeUrl(meta.youtubeChannel, '#');
 
