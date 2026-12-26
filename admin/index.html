@@ -48,6 +48,34 @@
         .mini-btn.danger:hover { border-color: #EF4444; background: rgba(239,68,68,0.16); color: #FCA5A5; }
         [data-theme="light"] .mini-btn.danger:hover { color: #B91C1C; }
         .status-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
+        .tab-group-label {
+            font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--muted); padding: 8px 10px 3px;
+            opacity: 0.85;
+        }
+        /* Beginner-friendly floating hover tooltip */
+        .tsa-tip-pop {
+            position: fixed; z-index: 9999; pointer-events: none;
+            max-width: 270px; padding: 9px 12px; border-radius: 11px;
+            background: rgba(15, 23, 42, 0.96); color: #F8FAFC;
+            border: 1px solid rgba(0, 210, 255, 0.45);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            font-size: 0.74rem; line-height: 1.48; font-family: 'Hind Siliguri', 'Inter', sans-serif;
+            opacity: 0; transform: translateY(4px); transition: opacity 0.14s ease, transform 0.14s ease;
+        }
+        .tsa-tip-pop.show { opacity: 1; transform: translateY(0); }
+        [data-theme="light"] .tsa-tip-pop {
+            background: #0F172A; color: #F8FAFC; border-color: #0284C7;
+        }
+        .tab-guide-box {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 10px 13px; border-radius: 12px; margin-bottom: 16px;
+            background: rgba(0,210,255,0.08); border: 1px solid rgba(0,210,255,0.28);
+            font-size: 0.78rem; line-height: 1.5; color: var(--text-soft);
+        }
+        [data-theme="light"] .tab-guide-box {
+            background: rgba(2,132,199,0.08); border-color: rgba(2,132,199,0.28);
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -71,13 +99,19 @@
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <button id="previewBtn" type="button" class="btn-outline-adapt px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">
-                    👁️ <span class="hidden sm:inline">লাইভ প্রিভিউ</span>
+                <button id="undoBtn" type="button" disabled data-tip="শেষের ভুল ডিলিট বা পরিবর্তন ১ ক্লিকে ফিরিয়ে আনে (১০টি ধাপ পর্যন্ত মনে রাখে)।" class="btn-outline-adapt px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap opacity-50">
+                    ↩ <span class="hidden sm:inline">Undo</span>
                 </button>
-                <button id="quickPublishBtn" type="button" class="glowing-green-btn px-3 sm:px-4 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
+                <button id="quickBackupBtn" type="button" data-tip="এক ক্লিকে পুরো ওয়েবসাইটের ডেটা ব্যাকআপ ফাইল (JSON) হিসেবে পিসিতে সেভ করে। কাজ শুরুর আগে একটা ব্যাকআপ রেখে নিও!" class="btn-outline-adapt px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">
+                    💾 <span class="hidden md:inline">ব্যাকআপ</span>
+                </button>
+                <button id="previewBtn" type="button" data-tip="লাইভ পাবলিশ না করেই নতুন ট্যাবে দেখে নাও পরিবর্তনগুলো ওয়েবসাইটে কেমন দেখাচ্ছে।" class="btn-outline-adapt px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">
+                    👁️ <span class="hidden sm:inline">প্রিভিউ</span>
+                </button>
+                <button id="quickPublishBtn" type="button" data-tip="Save & Publish ট্যাবে নিয়ে যাবে। ওখানে Publish চাপলেই শুধু লাইভ ওয়েবসাইট আপডেট হবে।" class="glowing-green-btn px-3 sm:px-4 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
                     🚀 <span class="hidden sm:inline">Publish</span>
                 </button>
-                <button id="themeToggleBtn" type="button" title="থিম" class="theme-btn px-2.5 py-1.5 rounded-xl text-xs font-bold">
+                <button id="themeToggleBtn" type="button" data-tip="দিনের সাদা (Day) ও রাতের কালো (Night) থিম বদলায়।" class="theme-btn px-2.5 py-1.5 rounded-xl text-xs font-bold">
                     <span id="themeIcon">🌙</span>
                 </button>
             </div>
@@ -90,28 +124,37 @@
             <!-- Sidebar Tabs -->
             <aside class="studio-card rounded-2xl p-3 lg:sticky lg:top-20 min-w-0">
                 <div class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
-                    <button type="button" class="tab-btn active" data-tab="courses">🎓 Paid Courses</button>
-                    <button type="button" class="tab-btn" data-tab="software">⚡ AI Software</button>
-                    <button type="button" class="tab-btn" data-tab="digitalTools">💎 Digital Tools</button>
-                    <button type="button" class="tab-btn" data-tab="freeCourses">🎬 Free Courses</button>
-                    <button type="button" class="tab-btn" data-tab="skills">🧠 Skills &amp; Prompts</button>
-                    <button type="button" class="tab-btn" data-tab="niches">🔥 Niches</button>
-                    <button type="button" class="tab-btn" data-tab="roadmap">🚀 Roadmap</button>
-                    <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings &amp; Hero</button>
-                    <button type="button" class="tab-btn" data-tab="publish">🚀 Save &amp; Publish</button>
+                    <p class="hidden lg:block tab-group-label">মূল কনটেন্ট</p>
+                    <button type="button" class="tab-btn active" data-tab="courses" data-tip="হোমপেজের 'প্রকাশিত কোর্স' ও 'আসন্ন কোর্স' সেকশনের দাম, ছবি ও তথ্য বদলাবে।">🎓 Paid Courses</button>
+                    <button type="button" class="tab-btn" data-tab="software" data-tip="Shobdo, UAA, Voice & Script Studio-এর দাম, মেইনটেনেন্স লক, AI Studio অ্যাপ লিংক ও ভয়েস স্যাম্পল অডিও এখানে।">⚡ AI Software</button>
+                    <button type="button" class="tab-btn" data-tab="digitalTools" data-tip="Gemini Pro, ChatGPT, Canva ইত্যাদি সাবস্ক্রিপশনের USD→৳ দাম, লাভ হিসাব ও টেলিগ্রাম বট প্রাইস আপডেট।">💎 Digital Tools</button>
+                    <p class="hidden lg:block tab-group-label">স্টোর ও ভিডিও</p>
+                    <button type="button" class="tab-btn" data-tab="freeCourses" data-tip="হোমপেজের 'ফ্রি কোর্স টিউটোরিয়াল' YouTube প্লেলিস্ট ও পাঠগুলো যোগ বা বদলাবে।">🎬 Free Courses</button>
+                    <button type="button" class="tab-btn" data-tab="skills" data-tip="'স্কিল ও প্রম্পট স্টোর'-এর কার্ড, ডেমো ভিডিও (MP4 বা YouTube) এবং নির্দেশনা এখানে।">🧠 Skills &amp; Prompts</button>
+                    <button type="button" class="tab-btn" data-tab="niches" data-tip="ওয়েবসাইটের ডান পাশে ভাসা '🔥 নিস আইডিয়া' সাইডবারের ছবি ও ক্যাটাগরি এখানে যোগ করবে।">🔥 Niches</button>
+                    <button type="button" class="tab-btn" data-tab="roadmap" data-tip="সামনে আসছে (Coming Soon) টুলস ও কোর্সগুলোর লিস্ট বদলাবে।">🚀 Roadmap</button>
+                    <p class="hidden lg:block tab-group-label">সেটিংস ও লাইভ</p>
+                    <button type="button" class="tab-btn" data-tab="settings" data-tip="হোমপেজের শিরোনাম, মেন্টর পরিচিতি, বিকাশ/নগদ নম্বর, সোশ্যাল লিংক ও জনপ্রিয় ভিডিও।">⚙️ Settings &amp; Hero</button>
+                    <button type="button" class="tab-btn" data-tab="publish" data-tip="সব পরিবর্তন লাইভ ওয়েবসাইটে পাঠাবে, ব্যাকআপ JSON নেবে বা রিস্টোর করবে।">🚀 Save &amp; Publish</button>
                 </div>
 
                 <div class="hidden lg:block mt-4 pt-4 border-t t-divider space-y-2">
                     <div class="t-subbox rounded-xl p-2.5 text-[11px] t-muted">
-                        <p class="font-bold t-text mb-0.5">কিউ করা ছবি: <span id="pendingImgCount" class="brand-orange">0</span>টি</p>
-                        <p>Publish বা সেভ চাপলে ছবিগুলোও অটো আপলোড হবে।</p>
+                        <p class="font-bold t-text mb-0.5">আপলোডের অপেক্ষায়: <span id="pendingImgCount" class="brand-orange">0</span>টি ফাইল</p>
+                        <p>Publish চাপলে ছবি/অডিও/ভিডিওগুলোও অটো GitHub-এ যাবে।</p>
                     </div>
-                    <button id="resetDraftBtn" type="button" class="mini-btn danger w-full py-2">🔄 আসল ডেটায় রিসেট</button>
+                    <button id="resetDraftBtn" type="button" data-tip="এখানে করা আনসেভড সব পরিবর্তন বাদ দিয়ে এখন লাইভ থাকা আসল ডেটা ফিরিয়ে আনবে। এতে লাইভ সাইটের কোনো ক্ষতি হবে না।" class="mini-btn danger w-full py-2">🔄 আসল ডেটায় রিসেট</button>
                 </div>
             </aside>
 
             <!-- Tab Content Area -->
             <section class="studio-card rounded-2xl p-4 sm:p-6 min-w-0">
+                <!-- Reassuring Beginner Safety Banner -->
+                <div class="mb-4 rounded-xl px-3.5 py-2.5 border border-emerald-400/35 bg-emerald-500/10 flex flex-wrap items-center justify-between gap-2 text-xs font-bangla">
+                    <p class="t-soft leading-relaxed">
+                        <strong class="text-emerald-400">🛡️ নিশ্চিন্তে ব্যবহার করুন:</strong> এখানে যা-ই বদলান বা <strong class="t-text">ডিলিট</strong> করুন, <strong class="brand-cyan">Publish</strong> না চাপা পর্যন্ত লাইভ ওয়েবসাইটে কিছুই বদলাবে না। কোনো বাটনে মাউস ধরলেই তার কাজ বাংলায় দেখাবে!
+                    </p>
+                </div>
                 <div id="tabContent"></div>
             </section>
         </div>
@@ -201,7 +244,7 @@
                     dt.priceNumber = p.hasPrice ? p.sellPrice : 0;
                 });
             }
-            return `/**\n * Tech Seeker Academy V2 — Central Content & Store Database\n * Generated by admin.html (1-Click Free CMS)\n */\nwindow.TSA_DATA = ${JSON.stringify(clean, null, 2)};\n`;
+            return `/**\n * Tech Seeker Academy V2 — Central Content & Store Database\n * Generated by Admin Panel (1-Click Free CMS)\n */\nwindow.TSA_DATA = ${JSON.stringify(clean, null, 2)};\n`;
         }
 
         // Image picker helper (captures callback locally to prevent stale overwrite)
@@ -302,6 +345,118 @@
             markDirty(); renderTab();
         }
 
+        const TAB_GUIDES = {
+            courses: 'এখানে পেইড কোর্সের <strong>নাম, দাম, ছাড়, ছবি ও বিবরণ</strong> বদলালে হোমপেজের "প্রকাশিত কোর্স" সেকশনে আপডেট হবে। ডিলিট মানে শুধু ওই ১টি কার্ড সরবে — পুরো সাইট নয়।',
+            software: 'এখানে <strong>Shobdo, UAA ও Voice & Script Studio</strong>-এর সবকিছু কন্ট্রোল হয়: দাম, <strong>Maintenance লক</strong>, <strong>AI Studio অ্যাপ লিংক</strong> (Access পেজে অটো যায়) এবং <strong>বাংলা-ইংলিশ ভয়েস স্যাম্পল অডিও</strong>।',
+            digitalTools: 'এখানে <strong>Gemini Pro, ChatGPT, Canva, VPN</strong> ইত্যাদি সাবস্ক্রিপশনের <strong>USD→৳ দাম, লাভ ও বট সিঙ্ক</strong> হিসাব হয়। প্রতিদিন রেট বদলে Save & Publish দিলেই লাইভ হবে।',
+            freeCourses: 'এখানে হোমপেজের <strong>ফ্রি কোর্স টিউটোরিয়াল</strong> YouTube ভিডিও ও প্লেলিস্টের লেসনগুলো যোগ, এডিট বা সিরিয়াল সাজাতে পারবেন।',
+            skills: 'এখানে <strong>স্কিল ও প্রম্পট স্টোর</strong>-এর কার্ড, দাম (ফ্রি/পেইড), <strong>MP4/YouTube ডেমো ভিডিও</strong> এবং বিস্তারিত নির্দেশনা দিতে পারবেন।',
+            niches: 'এখানে ওয়েবসাইটের ডান পাশে ভাসা <strong>🔥 নিস আইডিয়া</strong> সাইডবারের নিসগুলো ও তার ছবি যোগ করতে পারবেন (ডকুমেন্টারি, ওয়ার, হিস্ট্রি ইত্যাদি)।',
+            roadmap: 'এখানে সামনে আসছে (Coming Soon) এমন সফটওয়্যার/কোর্সের নাম ও ছোট বিবরণ আপডেট করতে পারবেন।',
+            settings: 'এখানে হোমপেজের উপরের <strong>হিরো শিরোনাম, মেন্টর নাম/ছবি, বিকাশ/নগদ নম্বর, সোশ্যাল লিংক ও জনপ্রিয় ভিডিও</strong> বদলাতে পারবেন।',
+            publish: 'আপনার সব পরিবর্তন লাইভ <strong>techseekeracademy.com</strong>-এ পাঠাতে <strong>১-ক্লিকে লাইভ পাবলিশ</strong> চাপুন। কাজ শুরুর আগে <strong>Export JSON</strong> দিয়ে একটি ব্যাকআপ রেখে নিন।'
+        };
+
+        // Session Undo stack (last 10 destructive/reorder actions)
+        const undoStack = [];
+        function pushUndo(label) {
+            try {
+                undoStack.push({ label: label || 'আগের অবস্থা', snap: clone(state) });
+                if (undoStack.length > 10) undoStack.shift();
+                updateUndoBtn();
+            } catch (e) {}
+        }
+        function updateUndoBtn() {
+            const btn = document.getElementById('undoBtn');
+            if (!btn) return;
+            const has = undoStack.length > 0;
+            btn.disabled = !has;
+            btn.classList.toggle('opacity-50', !has);
+            btn.setAttribute('data-tip', has
+                ? `শেষ কাজ বাতিল করুন (${undoStack[undoStack.length - 1].label}) — ১ ক্লিকে আগের অবস্থায় ফিরবেন।`
+                : 'এখনো বাতিল করার মতো কোনো ডিলিট বা পরিবর্তন নেই।');
+        }
+
+        // Inject crisp Bengali guide bar at top of every tab + attach hover tooltips
+        function enhanceTabUX(host) {
+            const msg = TAB_GUIDES[currentTab];
+            if (msg && !host.querySelector('.tab-guide-box')) {
+                const div = document.createElement('div');
+                div.className = 'tab-guide-box font-bangla';
+                div.innerHTML = `<span class="text-base leading-none shrink-0">💡</span><p>${msg}</p>`;
+                host.prepend(div);
+            }
+            host.querySelectorAll('[data-del]').forEach(b => {
+                if (!b.getAttribute('data-tip')) b.setAttribute('data-tip', 'শুধু এই ১টি আইটেম লিস্ট থেকে সরাবে — পুরো ওয়েবসাইট ডিলিট হবে না! Publish না করা পর্যন্ত লাইভ সাইটেও কিছু বদলাবে না।');
+            });
+            host.querySelectorAll('[data-mv]').forEach(b => {
+                const isUp = (b.getAttribute('data-mv') || '').endsWith(':-1');
+                if (!b.getAttribute('data-tip')) b.setAttribute('data-tip', isUp ? 'এই আইটেমটি ১ ধাপ উপরে তুলবে (ওয়েবসাইটে আগে দেখাবে)।' : 'এই আইটেমটি ১ ধাপ নিচে নামাবে (ওয়েবসাইটে পরে দেখাবে)।');
+            });
+            host.querySelectorAll('[data-pick]').forEach(b => {
+                if (!b.getAttribute('data-tip')) b.setAttribute('data-tip', 'পিসি থেকে ছবি (PNG/JPG/WebP) সিলেক্ট করুন। Publish চাপলে assets/images/ ফোল্ডারে সেভ হবে।');
+            });
+            host.querySelectorAll('[data-pick-vid]').forEach(b => {
+                if (!b.getAttribute('data-tip')) b.setAttribute('data-tip', 'ছোট ডেমো ভিডিও (MP4, ≤15 MB) সিলেক্ট করুন। Publish চাপলে samples/ ফোল্ডারে সেভ হবে।');
+            });
+            host.querySelectorAll('[data-pick-aud]').forEach(b => {
+                if (!b.getAttribute('data-tip')) b.setAttribute('data-tip', 'বাংলা বা ইংলিশ অডিও স্যাম্পল (MP3/WAV/M4A, ≤10 MB) সিলেক্ট করুন। Publish চাপলে assets/audio/ ফোল্ডারে সেভ হবে।');
+            });
+            host.querySelectorAll('[data-bind$=".underMaintenance"]').forEach(c => {
+                const wrap = c.closest('label') || c;
+                wrap.setAttribute('data-tip', 'টিক দিলে ক্রেতারা এই সফটওয়্যারটি আপাতত কিনতে পারবে না — শুধু "মেইনটেনেন্সে আছে" দেখাবে।');
+            });
+            host.querySelectorAll('[data-bind^="appLinks."]').forEach(inp => {
+                inp.setAttribute('data-tip', 'Google AI Studio অ্যাপের লিংক বদলে Publish করলে ক্রেতাদের Access পেজের বাটন অটো নতুন লিংকে যাবে।');
+            });
+            host.querySelectorAll('#addCourseBtn,#addSwBtn,#addToolBtn,#addFreeCourseBtn,#addSkillBtn,#addNicheBtn,#addVoiceSampleBtn').forEach(b => {
+                if (!b.getAttribute('data-tip')) b.setAttribute('data-tip', 'একদম নতুন একটি আইটেম যোগ করবে — পূরণ করে প্রিভিউ দেখে Publish করবেন।');
+            });
+            const pubBtn = host.querySelector('#publishGhBtn');
+            if (pubBtn) pubBtn.setAttribute('data-tip', 'এই বাটনে চাপলেই এখনকার সব পরিবর্তন ও ফাইল ১–২ মিনিটে লাইভ techseekeracademy.com-এ চলে যাবে!');
+            const exBtn = host.querySelector('#exportJsonBtn');
+            if (exBtn) exBtn.setAttribute('data-tip', 'সব ডেটা ১টি ছোট ব্যাকআপ ফাইল হিসেবে পিসিতে নামাবে — সবসময় নিরাপদ রাখতে মাঝেমধ্যে নিন।');
+            const imBtn = host.querySelector('#importJsonBtn');
+            if (imBtn) imBtn.setAttribute('data-tip', 'আগে সেভ করা ব্যাকআপ JSON ফাইল আপলোড করে আগের ডেটায় ফিরে যান।');
+            const tkBtn = host.querySelector('#saveTokenBtn');
+            if (tkBtn) tkBtn.setAttribute('data-tip', 'GitHub Token শুধু আপনার নিজের ব্রাউজারে সেভ রাখে — ওয়েবসাইটের কোডে কোথাও যায় না।');
+            const locBtn = host.querySelector('#saveLocalDirBtn');
+            if (locBtn) locBtn.setAttribute('data-tip', 'কম্পিউটারের লোকাল ফোল্ডারে সরাসরি site-data.js সেভ করে।');
+        }
+
+        // Global floating tooltip handler
+        const tipPop = document.createElement('div');
+        tipPop.className = 'tsa-tip-pop';
+        document.body.appendChild(tipPop);
+        let tipTarget = null;
+        function showTip(el) {
+            const msg = el && el.getAttribute && el.getAttribute('data-tip');
+            if (!msg) return;
+            tipTarget = el;
+            tipPop.textContent = msg;
+            tipPop.classList.add('show');
+            const r = el.getBoundingClientRect();
+            const pw = tipPop.offsetWidth || 240;
+            const ph = tipPop.offsetHeight || 56;
+            let left = r.left + (r.width / 2) - (pw / 2);
+            left = Math.max(10, Math.min(left, window.innerWidth - pw - 10));
+            let top = r.top - ph - 9;
+            if (top < 10) top = r.bottom + 9;
+            tipPop.style.left = `${left}px`;
+            tipPop.style.top = `${top}px`;
+        }
+        function hideTip() {
+            tipTarget = null;
+            tipPop.classList.remove('show');
+        }
+        document.addEventListener('mouseover', (e) => {
+            const el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+            if (el) showTip(el);
+            else if (tipTarget) hideTip();
+        });
+        document.addEventListener('scroll', hideTip, true);
+        document.addEventListener('mousedown', hideTip, true);
+
         // --- TAB RENDERERS ---
         function renderTab() {
             const host = document.getElementById('tabContent');
@@ -314,6 +469,8 @@
             else if (currentTab === 'roadmap') renderRoadmap(host);
             else if (currentTab === 'settings') renderSettings(host);
             else if (currentTab === 'publish') renderPublish(host);
+            enhanceTabUX(host);
+            updateUndoBtn();
         }
 
         // 1. COURSES
@@ -343,11 +500,11 @@
                             <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
                                 <div class="sm:col-span-2"><label>কোর্সের নাম</label><input class="admin-input" data-bind="courses.${i}.title" value="${esc(c.title)}"></div>
                                 <div class="sm:col-span-2"><label>ছোট বিবরণ</label><textarea class="admin-input" rows="2" data-bind="courses.${i}.subtitle">${esc(c.subtitle)}</textarea></div>
-                                <div><label>বর্তমান দাম (যেমন: 3500৳)</label><input class="admin-input" data-bind="courses.${i}.price" value="${esc(c.price)}"></div>
+                                <div><label>বর্তমান দাম (যেমন: 1000৳)</label><input class="admin-input" data-bind="courses.${i}.price" value="${esc(c.price)}"></div>
                                 <div><label>আগের দাম (কাটা)</label><input class="admin-input" data-bind="courses.${i}.oldPrice" value="${esc(c.oldPrice)}"></div>
                                 <div><label>ছবির ওপরের ব্যাজ</label><input class="admin-input" data-bind="courses.${i}.badge" value="${esc(c.badge)}"></div>
                                 <div><label>অফার ট্যাগ</label><input class="admin-input" data-bind="courses.${i}.offerTag" value="${esc(c.offerTag)}"></div>
-                                <div><label>পেমেন্ট পেজ URL (ফাঁকা রাখলে Auto Checkout খুলবে)</label><input class="admin-input" data-bind="courses.${i}.buyUrl" value="${esc(c.buyUrl)}" placeholder="2payment.html বা ফাঁকা"></div>
+                                <div><label>পেমেন্ট পেজ URL (ফাঁকা রাখলে Auto Checkout খুলবে)</label><input class="admin-input" data-bind="courses.${i}.buyUrl" value="${esc(c.buyUrl)}" placeholder="course/viral-3d-shorts/ বা ফাঁকা"></div>
                                 <div><label>বাটনের লেখা</label><input class="admin-input" data-bind="courses.${i}.ctaText" value="${esc(c.ctaText)}"></div>
                                 <div>
                                     <label>কোর্স ব্যানার ছবি</label>
@@ -904,7 +1061,8 @@
 
             document.getElementById('clearHistBtn').onclick = () => {
                 if (!hist.length) return;
-                if (!confirm('নিশ্চিতভাবে সব প্রাইস হিস্ট্রি ডিলিট করবেন?')) return;
+                if (!confirm('শুধু প্রাইস হিস্ট্রির তালিকাটি খালি করতে চান?\n(কোনো টুল, কোর্স বা ওয়েবসাইট ডিলিট হবে না! ভুল হলে ↩ Undo চাপবেন।)')) return;
+                pushUndo('প্রাইস হিস্ট্রি ক্লিয়ার');
                 state.priceHistory = [];
                 markDirty('হিস্ট্রি ক্লিয়ার হয়েছে');
                 renderTab();
@@ -1315,7 +1473,7 @@
                         await putFile(fname, info.base64, `CMS upload image: ${fname}`);
                     }
                     log.textContent += `\n• site-data.js আপডেট হচ্ছে...`;
-                    await putFile('assets/js/site-data.js', utf8ToB64(generateSiteDataJs()), 'CMS update site-data.js via admin.html');
+                    await putFile('assets/js/site-data.js', utf8ToB64(generateSiteDataJs()), 'CMS update site-data.js via admin panel');
                     for (const [fname] of entries) delete pendingImages[fname];
                     setSavedStatus('লাইভ পাবলিশ সফল হয়েছে!');
                     log.textContent += `\n✅ সফল! ১–২ মিনিটে techseekeracademy.com আপডেট হয়ে যাবে।`;
@@ -1406,9 +1564,12 @@
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const [key, idx] = btn.getAttribute('data-del').split(':');
-                    if (confirm('নিশ্চিতভাবে ডিলিট করবেন?')) {
+                    const itemName = (state[key] && state[key][Number(idx)] && (state[key][Number(idx)].title || state[key][Number(idx)].name || state[key][Number(idx)].question)) || 'এই আইটেমটি';
+                    if (confirm(`শুধু "${itemName}" লিস্ট থেকে সরাতে চান?\n\n• এতে পুরো ওয়েবসাইট ডিলিট হবে না!\n• Publish না করা পর্যন্ত লাইভ সাইটেও কিছু বদলাবে না।\n• ভুল হলে উপরের "↩ Undo" বাটনে ১ ক্লিকেই ফিরে পাবেন।`)) {
+                        pushUndo(`"${itemName}" ডিলিট`);
                         state[key].splice(Number(idx), 1);
                         markDirty(); renderTab();
+                        TSA.toast('✓ আইটেম সরানো হয়েছে — ভুল হলে ↩ Undo চাপুন');
                     }
                 });
             });
@@ -1416,6 +1577,7 @@
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
                     const [key, idx, dir] = btn.getAttribute('data-mv').split(':');
+                    pushUndo('সিরিয়াল পরিবর্তন');
                     moveItem(state[key], Number(idx), Number(dir));
                 });
             });
@@ -1466,6 +1628,22 @@
         });
 
         // Top Bar Buttons
+        document.getElementById('undoBtn').onclick = () => {
+            if (!undoStack.length) return;
+            const prev = undoStack.pop();
+            state = normalizeState(prev.snap);
+            markDirty(`Undo সফল: ${prev.label}`);
+            TSA.toast(`↩ আগের অবস্থায় ফিরে এসেছে (${prev.label})`);
+            renderTab();
+        };
+        document.getElementById('quickBackupBtn').onclick = () => {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `tsa-backup-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            TSA.toast('💾 পুরো ব্যাকআপ (JSON) পিসিতে ডাউনলোড হয়েছে!');
+        };
         document.getElementById('previewBtn').onclick = () => {
             try {
                 const payload = clone(state);
@@ -1484,7 +1662,8 @@
             renderTab();
         };
         document.getElementById('resetDraftBtn').onclick = () => {
-            if (!confirm('সব আনসেভড ড্রাফট বাদ দিয়ে আসল site-data.js-এ ফিরবেন?')) return;
+            if (!confirm('এখানে করা আনসেভড সব পরিবর্তন বাদ দিয়ে লাইভ থাকা আসল ডেটায় ফিরতে চান?\n\n• এতে আপনার লাইভ ওয়েবসাইটের কোনো ক্ষতি হবে না!')) return;
+            pushUndo('আসল ডেটায় রিসেট');
             try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(PREVIEW_KEY); } catch (e) {}
             Object.keys(pendingImages).forEach(k => delete pendingImages[k]);
             state = normalizeState(clone(window.TSA_DATA || {}));
