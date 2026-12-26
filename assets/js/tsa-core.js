@@ -178,18 +178,28 @@
                         </div>
                         <div class="rounded-xl t-subbox p-3.5 mb-3 flex flex-wrap items-center justify-between gap-3">
                             <div>
-                                <p class="text-[11px] t-muted">Send Money (Personal) — <strong id="tsaCoPrice" class="brand-orange text-sm"></strong></p>
+                                <p class="text-[10.5px] font-bold uppercase tracking-wider brand-orange">ধাপ ১ • Send Money (Personal)</p>
+                                <p class="text-[11px] t-muted">পেমেন্ট পরিমাণ — <strong id="tsaCoPrice" class="brand-orange text-sm"></strong></p>
                                 <p id="tsaCoPhone" class="font-display text-2xl font-extrabold tracking-wider t-text">${TSA.esc(phone)}</p>
                             </div>
                             <button type="button" id="tsaCoCopyNum" class="glowing-cyan-btn px-4 py-2 rounded-xl font-bold text-xs">📋 নম্বর কপি</button>
                         </div>
                         <div id="tsaCoNotice" class="hidden rounded-xl p-3 mb-3 text-xs leading-relaxed border border-cyan-400/35 bg-cyan-500/10 t-soft"></div>
-                        <div class="grid sm:grid-cols-2 gap-3 mb-4">
+                        <p class="text-[11.5px] font-bold brand-cyan mb-2">ধাপ ২ • আপনার তথ্য পূরণ করুন (শুধু লিখলেই অর্ডার শেষ নয়!)</p>
+                        <div class="grid sm:grid-cols-2 gap-3 mb-3.5">
                             <div><label class="block text-[11px] t-soft mb-1 font-medium">আপনার নাম *</label><input id="tsaCoName" type="text" class="t-input w-full px-3 py-2 rounded-xl text-sm" placeholder="যেমন: Tanvir Ahmed" /></div>
                             <div id="tsaCoEmailWrap"><label id="tsaCoEmailLabel" class="block text-[11px] t-soft mb-1 font-medium">জিমেইল (ডেলিভারির জন্য) *</label><input id="tsaCoEmail" type="text" class="t-input w-full px-3 py-2 rounded-xl text-sm" placeholder="example@gmail.com" /></div>
                             <div><label class="block text-[11px] t-soft mb-1 font-medium">মোবাইল নম্বর *</label><input id="tsaCoMobile" type="tel" class="t-input w-full px-3 py-2 rounded-xl text-sm" placeholder="01XXXXXXXXX" /></div>
                             <div><label class="block text-[11px] t-soft mb-1 font-medium">পেমেন্ট মাধ্যম</label><select id="tsaCoMethod" class="t-input w-full px-3 py-2 rounded-xl text-sm"><option value="bKash">bKash (বিকাশ)</option><option value="Nagad">Nagad (নগদ)</option><option value="Rocket">Rocket (রকেট)</option></select></div>
                             <div class="sm:col-span-2"><label class="block text-[11px] t-soft mb-1 font-medium">Transaction ID (TrxID) *</label><input id="tsaCoTrx" type="text" class="t-input w-full px-3 py-2 rounded-xl text-sm" placeholder="যেমন: BI74K92XYZ" /></div>
+                        </div>
+                        <div class="rounded-xl border border-amber-400/45 bg-amber-500/10 p-3 mb-3 font-bangla text-[11.5px] leading-relaxed t-soft">
+                            <p class="font-extrabold brand-cyan mb-1">ধাপ ৩ • টাকা পাঠানোর পর অবশ্যই করণীয়:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>পেমেন্টের একটি স্পষ্ট <strong class="text-amber-300 text-amber-adapt">স্ক্রিনশট</strong> নিন।</li>
+                                <li>তথ্য পূরণ করে <strong class="text-amber-300 text-amber-adapt">"অর্ডার তথ্য কপি করুন"</strong> চাপুন (অথবা সরাসরি WhatsApp বাটন)।</li>
+                                <li class="text-emerald-400 text-green-glow font-bold">কপি করা তথ্য + স্ক্রিনশট একসাথে নিচের যেকোনো মাধ্যমে মেসেজ করে পাঠিয়ে দিন!</li>
+                            </ul>
                         </div>
                         <div class="grid sm:grid-cols-2 gap-2.5 mb-2.5">
                             <button type="button" id="tsaCoSendWa" class="glowing-green-btn w-full py-2.5 rounded-xl font-extrabold text-sm">💬 WhatsApp-এ অর্ডার পাঠান</button>
