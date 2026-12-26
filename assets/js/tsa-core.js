@@ -723,25 +723,43 @@
             });
         }
 
-        // 1.5 Clean 1-Click বাংলা / English Language Switcher (Google Translate hidden toolbar)
+        // 1.5 Clean 1-Click বাংলা / English Language Switcher (default = বাংলা)
         const langBtn = document.getElementById('langToggleBtn');
-        const isEnActive = () => /(?:^|;\s*)googtrans=\/bn\/en(?:;|$)/.test(document.cookie);
+        const getActiveLang = () => {
+            try {
+                if (localStorage.getItem('tsa_lang') === 'en') return 'en';
+            } catch (e) {}
+            return /(?:^|;\s*)googtrans=\/bn\/en(?:;|$)/.test(document.cookie) ? 'en' : 'bn';
+        };
         const setLangCookie = (lang) => {
-            const val = lang === 'en' ? '/bn/en' : '/bn/bn';
+            const val = lang === 'en' ? '/bn/en' : '';
             const host = location.hostname;
-            document.cookie = `googtrans=${val}; path=/`;
+            const exp = lang === 'en' ? '' : '; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+            document.cookie = `googtrans=${val}; path=/${exp}`;
             if (host && host.includes('.')) {
-                document.cookie = `googtrans=${val}; path=/; domain=.${host}`;
-                document.cookie = `googtrans=${val}; path=/; domain=${host}`;
+                document.cookie = `googtrans=${val}; path=/; domain=.${host}${exp}`;
+                document.cookie = `googtrans=${val}; path=/; domain=${host}${exp}`;
             }
         };
-        const loadGoogleTranslate = () => {
-            if (document.getElementById('tsa-gt-script')) return;
+        const triggerGtCombo = (tries) => {
+            const sel = document.querySelector('.goog-te-combo');
+            if (sel) {
+                sel.value = 'en';
+                sel.dispatchEvent(new Event('change'));
+                return;
+            }
+            if (tries > 0) setTimeout(() => triggerGtCombo(tries - 1), 350);
+        };
+        const loadGoogleTranslate = (autoSwitchEn) => {
             if (!document.getElementById('google_translate_element')) {
                 const holder = document.createElement('div');
                 holder.id = 'google_translate_element';
                 holder.style.display = 'none';
                 document.body.appendChild(holder);
+            }
+            if (document.getElementById('tsa-gt-script')) {
+                if (autoSwitchEn) triggerGtCombo(10);
+                return;
             }
             window.googleTranslateElementInit = function () {
                 if (window.google && window.google.translate) {
@@ -750,6 +768,11 @@
                         includedLanguages: 'en,bn',
                         autoDisplay: false
                     }, 'google_translate_element');
+                    if (autoSwitchEn) {
+                        setTimeout(() => triggerGtCombo(15), 400);
+                        // Re-trigger once more after dynamic JS cards render
+                        setTimeout(() => triggerGtCombo(5), 1800);
+                    }
                 }
             };
             const sc = document.createElement('script');
@@ -758,19 +781,24 @@
             sc.async = true;
             document.body.appendChild(sc);
         };
-        if (isEnActive()) loadGoogleTranslate();
+        if (getActiveLang() === 'en') {
+            setLangCookie('en');
+            loadGoogleTranslate(true);
+        }
         if (langBtn && !langBtn._bound) {
             langBtn._bound = true;
-            langBtn.textContent = isEnActive() ? 'বাং' : 'EN';
+            langBtn.textContent = getActiveLang() === 'en' ? 'বাং' : 'EN';
             langBtn.addEventListener('click', () => {
-                if (isEnActive()) {
+                if (getActiveLang() === 'en') {
                     setLangCookie('bn');
                     try { localStorage.setItem('tsa_lang', 'bn'); } catch (e) {}
+                    location.reload();
                 } else {
                     setLangCookie('en');
                     try { localStorage.setItem('tsa_lang', 'en'); } catch (e) {}
+                    langBtn.textContent = 'বাং';
+                    loadGoogleTranslate(true);
                 }
-                location.reload();
             });
         }
 

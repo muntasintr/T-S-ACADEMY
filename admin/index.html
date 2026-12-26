@@ -95,6 +95,7 @@
                     <button type="button" class="tab-btn" data-tab="digitalTools">💎 Digital Tools</button>
                     <button type="button" class="tab-btn" data-tab="freeCourses">🎬 Free Courses</button>
                     <button type="button" class="tab-btn" data-tab="skills">🧠 Skills &amp; Prompts</button>
+                    <button type="button" class="tab-btn" data-tab="niches">🔥 Niches</button>
                     <button type="button" class="tab-btn" data-tab="roadmap">🚀 Roadmap</button>
                     <button type="button" class="tab-btn" data-tab="settings">⚙️ Settings &amp; Hero</button>
                     <button type="button" class="tab-btn" data-tab="publish">🚀 Save &amp; Publish</button>
@@ -152,6 +153,7 @@
                 : { usdToBdtRate: 122, defaultProfitType: 'fixed', defaultProfitValue: 150, roundTo: 10, botName: '', botSyncNote: '', lastSyncAt: '' };
             s.digitalTools = Array.isArray(s.digitalTools) ? s.digitalTools : [];
             s.priceHistory = Array.isArray(s.priceHistory) ? s.priceHistory : [];
+            s.nicheItems = Array.isArray(s.nicheItems) ? s.nicheItems : [];
             s.appLinks = (s.appLinks && typeof s.appLinks === 'object') ? s.appLinks : {
                 mainAutomationer: 'https://ai.studio/apps/drive/1AgdYFaIn2ool83yQF4R_mhcndZDx3opB?fullscreenApplet=true',
                 voiceScriptStudio: 'https://ai.studio/apps/drive/10TVK5uB-V3-wJVT6KPn3gCD9LXjYVEuj?fullscreenApplet=true',
@@ -277,6 +279,7 @@
             else if (currentTab === 'digitalTools') renderDigitalToolsTab(host);
             else if (currentTab === 'freeCourses') renderFreeCourses(host);
             else if (currentTab === 'skills') renderSkills(host);
+            else if (currentTab === 'niches') renderNiches(host);
             else if (currentTab === 'roadmap') renderRoadmap(host);
             else if (currentTab === 'settings') renderSettings(host);
             else if (currentTab === 'publish') renderPublish(host);
@@ -979,6 +982,69 @@
                     promptText: 'এখানে আপনার রেডি প্রম্পট লিখুন...', instructions: '', sampleVideoUrl: '', downloadUrl: '', buyUrl: ''
                 });
                 markDirty(); renderTab();
+            };
+            bindCommonControls(host);
+        }
+
+        // 4.5 NICHES EXPLORER (Right-Side Sidebar Showcase)
+        function renderNiches(host) {
+            const list = state.nicheItems;
+            host.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b t-divider">
+                    <div>
+                        <h2 class="font-display text-xl font-extrabold t-text">🔥 Niche Explorer (${list.length})</h2>
+                        <p class="text-xs t-muted">Documentary, War, Animal, History ইত্যাদি YouTube/Facebook নিস ছবি ও ক্যাটাগরিসহ যোগ করুন—ওয়েবসাইটের ডান পাশের সাইডবারে দেখাবে।</p>
+                    </div>
+                    <button type="button" id="addNicheBtn" class="glowing-orange-btn px-4 py-2 rounded-xl text-xs font-extrabold">+ নতুন নিস যোগ করুন</button>
+                </div>
+                <div class="space-y-3">
+                    ${list.map((ni, i) => `
+                        <details class="studio-details t-subbox rounded-2xl overflow-hidden">
+                            <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
+                                <div class="min-w-0 flex items-center gap-2.5">
+                                    ${ni.image ? `<img src="${esc(resolvePreviewSrc(ni.image))}" class="w-10 h-8 object-cover rounded-lg border border-white/15 shrink-0">` : `<span class="text-xl">${esc(ni.icon || '🔥')}</span>`}
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold t-text truncate">${esc(ni.title || 'Untitled Niche')}</p>
+                                        <p class="text-[11px] t-muted">${esc(ni.category || '')} • ${esc(ni.platform || 'YouTube & FB')}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" class="mini-btn" data-mv="nicheItems:${i}:-1">↑</button>
+                                    <button type="button" class="mini-btn" data-mv="nicheItems:${i}:1">↓</button>
+                                    <button type="button" class="mini-btn danger" data-del="nicheItems:${i}">ডিলিট</button>
+                                </div>
+                            </summary>
+                            <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
+                                <div><label>নিসের নাম</label><input class="admin-input" data-bind="nicheItems.${i}.title" value="${esc(ni.title)}"></div>
+                                <div><label>ক্যাটাগরি (যেমন: Documentary, War, Animal, History)</label><input class="admin-input" data-bind="nicheItems.${i}.category" value="${esc(ni.category)}"></div>
+                                <div><label>প্ল্যাটফর্ম</label><select class="admin-input" data-bind="nicheItems.${i}.platform">
+                                    <option value="YouTube" ${ni.platform==='YouTube'?'selected':''}>YouTube</option>
+                                    <option value="Facebook" ${ni.platform==='Facebook'?'selected':''}>Facebook</option>
+                                    <option value="YouTube & FB" ${ni.platform==='YouTube & FB'?'selected':''}>YouTube &amp; Facebook</option>
+                                </select></div>
+                                <div><label>আইকন ইমোজি (ছবি না দিলে দেখাবে)</label><input class="admin-input" data-bind="nicheItems.${i}.icon" value="${esc(ni.icon || '🔥')}"></div>
+                                <div class="sm:col-span-2">
+                                    <label>নিসের ছবি (আপলোড করুন বা URL দিন)</label>
+                                    <div class="flex gap-2">
+                                        <input class="admin-input" data-bind="nicheItems.${i}.image" value="${esc(ni.image || '')}" placeholder="assets/images/...">
+                                        <button type="button" class="mini-btn shrink-0" data-pick="nicheItems.${i}.image">📁 আপলোড</button>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-2"><label>সংক্ষিপ্ত বিবরণ</label><textarea class="admin-input" rows="2" data-bind="nicheItems.${i}.description">${esc(ni.description || '')}</textarea></div>
+                                <div class="sm:col-span-2"><label>ডেমো ভিডিও লিংক (ঐচ্ছিক — YouTube/Shorts/Drive/.mp4)</label><input class="admin-input" data-bind="nicheItems.${i}.sampleVideoUrl" value="${esc(ni.sampleVideoUrl || '')}"></div>
+                            </div>
+                        </details>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('addNicheBtn').onclick = () => {
+                state.nicheItems.unshift({
+                    id: 'niche-' + Date.now(), title: 'New Viral Niche',
+                    category: 'Documentary', platform: 'YouTube & FB', icon: '🔥',
+                    image: '', description: 'এই নিসে কী ধরনের ভিডিও ভাইরাল হয় লিখুন।', sampleVideoUrl: ''
+                });
+                markDirty('নতুন নিস যোগ হয়েছে');
+                renderTab();
             };
             bindCommonControls(host);
         }

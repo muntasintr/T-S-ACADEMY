@@ -635,5 +635,47 @@ window.TSA_DATA = {
       "maintenanceMessage": ""
     }
   ],
-  "priceHistory": []
+  "priceHistory": [],
+  "nicheItems": [
+    {
+      "id": "niche-documentary",
+      "title": "VOX Style Documentary",
+      "category": "Documentary",
+      "platform": "YouTube",
+      "icon": "🌍",
+      "image": "",
+      "description": "USA ও গ্লোবাল দর্শকদের জন্য ম্যাপ, ডাটা ও স্টোরিটেলিং ভিত্তিক হাই-RPM ডকুমেন্টারি নিস।",
+      "sampleVideoUrl": ""
+    },
+    {
+      "id": "niche-war",
+      "title": "Modern & Ancient War History",
+      "category": "War",
+      "platform": "YouTube & FB",
+      "icon": "⚔️",
+      "image": "",
+      "description": "ঐতিহাসিক যুদ্ধ, মিলিটারি স্ট্র্যাটেজি ও আনটোল্ড ব্যাটারি স্টোরি — দারুণ ওয়াচটাইম পায়।",
+      "sampleVideoUrl": ""
+    },
+    {
+      "id": "niche-animal",
+      "title": "Wild Animal Facts & Survival",
+      "category": "Animal",
+      "platform": "YouTube & FB",
+      "icon": "🦁",
+      "image": "",
+      "description": "শর্টস ও রিলসের জন্য অবিশ্বাস্য প্রাণী জগৎ ও সারভাইভাল স্টোরি — দ্রুত ভাইরাল হয়।",
+      "sampleVideoUrl": ""
+    },
+    {
+      "id": "niche-history",
+      "title": "Forgotten Empires & Mystery",
+      "category": "History",
+      "platform": "YouTube",
+      "icon": "🏛️",
+      "image": "",
+      "description": "প্রাচীন সভ্যতা, রহস্যময় ইতিহাস ও হারিয়ে যাওয়া শহরের সিনেমাটিক গল্প।",
+      "sampleVideoUrl": ""
+    }
+  ]
 };

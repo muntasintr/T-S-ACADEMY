@@ -152,10 +152,10 @@
                         <a href="#ai-tools" class="glowing-orange-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
                             <span>⚡</span><span>AI সফটওয়্যার</span>
                         </a>
-                        <a href="#skills-store" class="btn-outline-adapt inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
+                        <a href="#skills-store" class="glowing-cyan-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
                             <span>🧠</span><span>স্কিল ও প্রম্পট</span>
                         </a>
-                        <a href="#free-courses" class="btn-outline-adapt inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
+                        <a href="#free-courses" class="hero-purple-btn inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg font-bold text-xs sm:text-sm font-bangla">
                             <span>🎬</span><span>ফ্রি কোর্স</span>
                         </a>
                     </div>
@@ -320,6 +320,31 @@
             <button id="mute-promo-video" aria-label="Mute or Unmute promo video"></button>
         </div>
     </div>
+
+    <!-- Right-Edge Floating Niche Explorer Peek Card + Slide-Out Drawer -->
+    <div id="nicheDock" class="niche-dock hidden" aria-label="Niche Ideas">
+        <button id="nicheOpenBtn" type="button" class="niche-tab-btn font-bangla">🔥 নিস আইডিয়া</button>
+        <div id="nichePeekCard" class="niche-peek-card" title="সব নিস দেখতে ক্লিক করুন">
+            <div id="nichePeekMedia" class="h-24 bg-slate-900 flex items-center justify-center text-3xl overflow-hidden"></div>
+            <div class="p-2.5">
+                <p id="nichePeekCat" class="text-[9.5px] font-extrabold uppercase tracking-wider brand-cyan truncate"></p>
+                <p id="nichePeekTitle" class="text-[11.5px] font-bold t-text truncate"></p>
+                <p class="text-[9.5px] t-muted mt-0.5">ক্লিক করে সব নিস দেখুন →</p>
+            </div>
+        </div>
+    </div>
+    <div id="nicheDrawerBackdrop" class="niche-drawer-backdrop"></div>
+    <aside id="nicheDrawer" class="niche-drawer font-bangla" aria-label="Niche Explorer">
+        <div class="p-4 border-b t-divider flex items-center justify-between gap-2">
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] brand-orange">YOUTUBE &amp; FACEBOOK</p>
+                <h2 class="font-display text-lg font-extrabold t-text">🔥 ভাইরাল <span class="brand-cyan">নিস এক্সপ্লোরার</span></h2>
+            </div>
+            <button id="nicheCloseBtn" type="button" class="btn-outline-adapt w-8 h-8 rounded-full font-bold text-lg leading-none">&times;</button>
+        </div>
+        <div id="nicheFilters" class="px-4 py-3 border-b t-divider flex flex-wrap gap-1.5"></div>
+        <div id="nicheListGrid" class="p-4 overflow-y-auto flex-1 space-y-3"></div>
+    </aside>
 
     <!-- Footer -->
     <footer class="border-t t-divider py-7" style="background: var(--footer-bg);">
@@ -978,6 +1003,87 @@
                     if (promoPlayer.isMuted()) promoPlayer.unMute(); else promoPlayer.mute();
                     setTimeout(() => { muteBtn.innerHTML = promoPlayer.isMuted() ? mutedSvg : unmutedSvg; }, 100);
                 });
+            }
+
+            // --- Niche Explorer Right Sidebar & Idle Auto-Rotation ---
+            const nicheList = DATA.nicheItems || [];
+            const nDock = document.getElementById('nicheDock');
+            const nDrawer = document.getElementById('nicheDrawer');
+            const nBackdrop = document.getElementById('nicheDrawerBackdrop');
+            const nFilters = document.getElementById('nicheFilters');
+            const nGrid = document.getElementById('nicheListGrid');
+            if (nDock && nDrawer && nicheList.length) {
+                nDock.classList.remove('hidden');
+                const openNiches = () => { nDrawer.classList.add('open'); nBackdrop.classList.add('open'); };
+                const closeNiches = () => { nDrawer.classList.remove('open'); nBackdrop.classList.remove('open'); };
+                document.getElementById('nicheOpenBtn').addEventListener('click', openNiches);
+                document.getElementById('nichePeekCard').addEventListener('click', openNiches);
+                document.getElementById('nicheCloseBtn').addEventListener('click', closeNiches);
+                nBackdrop.addEventListener('click', closeNiches);
+
+                const nCats = ['সবগুলো', ...Array.from(new Set(nicheList.map(x => x.category).filter(Boolean)))];
+                nFilters.innerHTML = nCats.map((c, i) => `<button type="button" class="filter-pill ${i===0?'active':''}" data-ncat="${esc(c)}">${esc(c)}</button>`).join('');
+                const drawNiches = (cat) => {
+                    const arr = cat === 'সবগুলো' ? nicheList : nicheList.filter(x => x.category === cat);
+                    nGrid.innerHTML = arr.map(ni => {
+                        const imgHtml = ni.image
+                            ? `<img src="${esc(resolveImg(ni.image, 'assets/images/logo-tsa.png'))}" alt="${esc(ni.title)}" class="w-full h-32 object-cover">`
+                            : `<div class="w-full h-24 bg-gradient-to-br from-orange-500/20 to-cyan-500/20 flex items-center justify-center text-4xl">${esc(ni.icon || '🔥')}</div>`;
+                        const vidBtn = ni.sampleVideoUrl
+                            ? `<button type="button" data-nvid="${esc(ni.sampleVideoUrl)}" data-ntitle="${esc(ni.title)}" class="mt-2 btn-outline-adapt w-full py-1.5 rounded-lg text-[11px] font-bold">▶ ডেমো ভিডিও দেখুন</button>`
+                            : '';
+                        return `<article class="studio-card rounded-2xl overflow-hidden">
+                            ${imgHtml}
+                            <div class="p-3">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] font-extrabold uppercase tracking-wider brand-cyan">${esc(ni.category || 'Niche')}</span>
+                                    <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full t-subbox brand-orange">${esc(ni.platform || 'YouTube & FB')}</span>
+                                </div>
+                                <h3 class="text-sm font-bold t-text mb-1">${esc(ni.title)}</h3>
+                                <p class="text-[11.5px] t-soft leading-relaxed">${esc(ni.description || '')}</p>
+                                ${vidBtn}
+                            </div>
+                        </article>`;
+                    }).join('');
+                    nGrid.querySelectorAll('[data-nvid]').forEach(b => {
+                        b.addEventListener('click', () => {
+                            closeNiches();
+                            TSA.openVideo(b.getAttribute('data-nvid'), b.getAttribute('data-ntitle'));
+                        });
+                    });
+                };
+                drawNiches('সবগুলো');
+                nFilters.querySelectorAll('[data-ncat]').forEach(b => {
+                    b.addEventListener('click', () => {
+                        nFilters.querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active'));
+                        b.classList.add('active');
+                        drawNiches(b.getAttribute('data-ncat'));
+                    });
+                });
+
+                // Idle auto-rotating mini peek card preview
+                let niIdx = 0;
+                const pMedia = document.getElementById('nichePeekMedia');
+                const pCat = document.getElementById('nichePeekCat');
+                const pTitle = document.getElementById('nichePeekTitle');
+                const pCard = document.getElementById('nichePeekCard');
+                const showPeek = () => {
+                    const ni = nicheList[niIdx % nicheList.length];
+                    niIdx++;
+                    pCard.style.opacity = '0.35';
+                    pCard.style.transform = 'translateX(6px)';
+                    setTimeout(() => {
+                        pMedia.innerHTML = ni.image
+                            ? `<img src="${esc(resolveImg(ni.image, 'assets/images/logo-tsa.png'))}" alt="${esc(ni.title)}" class="w-full h-full object-cover">`
+                            : `<div class="w-full h-full bg-gradient-to-br from-orange-500/20 to-cyan-500/20 flex items-center justify-center text-4xl">${esc(ni.icon || '🔥')}</div>`;
+                        pCat.textContent = `${ni.category || 'Niche'} • ${ni.platform || ''}`;
+                        pTitle.textContent = ni.title || '';
+                        pCard.style.opacity = '1';
+                        pCard.style.transform = 'translateX(0)';
+                    }, 220);
+                };
+                showPeek();
+                setInterval(showPeek, 4800);
             }
 
             // Initialize shared effects AFTER dynamic DOM is rendered
