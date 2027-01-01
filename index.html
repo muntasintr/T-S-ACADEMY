@@ -183,7 +183,7 @@
                 <div class="reveal-right">
                     <div class="studio-card portrait-card-glow tilt-card rounded-2xl p-2.5">
                         <div class="relative aspect-[3/2] rounded-xl overflow-hidden bg-[#06070B]">
-                            <img id="heroMentorImg" src="assets/images/mentor-tasin.png" alt="Tasin — Founder & Lead Mentor, Tech Seeker Academy" class="w-full h-full object-cover object-top" />
+                            <img id="heroMentorImg" src="assets/images/mentor-tasin.webp" alt="Tasin — Founder & Lead Mentor, Tech Seeker Academy" fetchpriority="high" decoding="async" class="w-full h-full object-cover object-top" />
                             <div class="portrait-scrim absolute inset-0"></div>
                             <div class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-2">
                                 <div>
@@ -298,7 +298,7 @@
             <div class="studio-card portrait-card-glow tilt-card rounded-2xl p-5 sm:p-7 reveal-3d">
                 <div class="grid md:grid-cols-[0.75fr_1.25fr] gap-6 items-center">
                     <div class="aspect-[3/2] rounded-xl overflow-hidden border border-cyan-400/35 bg-[#06070B] shadow-xl">
-                        <img id="mentorSectionImg" src="assets/images/mentor-tasin.png" alt="Mentor Tasin" class="w-full h-full object-cover object-top" />
+                        <img id="mentorSectionImg" src="assets/images/mentor-tasin.webp" alt="Mentor Tasin" loading="lazy" decoding="async" class="w-full h-full object-cover object-top" />
                     </div>
                     <div class="text-center md:text-left">
                         <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— আপনার মেন্টরের সাথে পরিচিত হন</p>
@@ -449,7 +449,7 @@
             }
             if (hero.intro) document.getElementById('heroIntro').textContent = hero.intro;
             if (hero.mentorImage) {
-                const mSrc = resolveImg(hero.mentorImage, 'assets/images/mentor-tasin.png');
+                const mSrc = resolveImg(hero.mentorImage, 'assets/images/mentor-tasin.webp');
                 document.getElementById('heroMentorImg').src = mSrc;
                 document.getElementById('mentorSectionImg').src = mSrc;
             }
