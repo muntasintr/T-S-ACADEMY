@@ -402,8 +402,16 @@
   <script src="../../assets/js/site-data.js?v=20261227"></script>
   <script src="../../assets/js/tsa-core.js"></script>
   <script>
-    const DOWNLOAD_URL = "https://huggingface.co/datasets/tasintr/shobdo-ai-studio/resolve/main/VoiceStudioSetup.exe?download=true";
-    document.getElementById("btn-download").href = DOWNLOAD_URL;
+    const shobdoData = (window.TSA_DATA && Array.isArray(window.TSA_DATA.software))
+      ? window.TSA_DATA.software.find(s => s.id === "shobdo-ai")
+      : null;
+    const DOWNLOAD_URL = (shobdoData && shobdoData.downloadUrl) || "https://huggingface.co/datasets/tasintr/shobdo-ai-studio/resolve/main/VoiceStudioSetup.exe?download=true";
+    const DOWNLOAD_SIZE = (shobdoData && shobdoData.downloadSize) || "423 MB";
+    const dlBtn = document.getElementById("btn-download");
+    if (dlBtn) {
+      dlBtn.href = DOWNLOAD_URL;
+      dlBtn.innerHTML = `<span>⬇️</span><span>ফ্রি ডাউনলোড (${DOWNLOAD_SIZE})</span>`;
+    }
 
     let selectedPlan = "3 Months (৩ মাস)", selectedPrice = "1250";
     const cards = document.querySelectorAll(".plan-card");
