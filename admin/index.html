@@ -709,22 +709,25 @@
                                 <div><label>কার্ড গ্লো থিম</label><select class="admin-input" data-bind="software.${i}.accent"><option value="shobdo" ${s.accent==='shobdo'?'selected':''}>Shobdo (Orange+Cyan)</option><option value="uaa" ${s.accent==='uaa'?'selected':''}>Cyan Glow</option><option value="voice" ${s.accent==='voice'?'selected':''}>Orange Glow</option></select></div>
                                 <div class="sm:col-span-2"><label>ট্যাগলাইন (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.tagline" value="${esc(s.tagline)}"></div>
                                 <div class="sm:col-span-2"><label>সংক্ষিপ্ত বিবরণ</label><textarea class="admin-input" rows="2" data-bind="software.${i}.description">${esc(s.description)}</textarea></div>
-                                <div><label>মিডিয়া টাইপ</label><select class="admin-input" data-bind="software.${i}.mediaType"><option value="image" ${s.mediaType==='image'?'selected':''}>ছবি (Banner)</option><option value="youtube" ${s.mediaType==='youtube'?'selected':''}>YouTube ভিডিও</option></select></div>
+                                <div><label>কার্ডে কী দেখাবে?</label><select class="admin-input" data-bind="software.${i}.mediaType" data-rerender="1"><option value="image" ${s.mediaType==='image'?'selected':''}>🖼️ ছবি (Banner)</option><option value="youtube" ${s.mediaType==='youtube'?'selected':''}>🎬 YouTube ভিডিও</option></select></div>
+                                ${s.mediaType === 'youtube' ? `
+                                <div><label>🎬 কার্ডের YouTube ভিডিও লিংক</label><input class="admin-input" data-bind="software.${i}.youtubeId" value="${esc(s.youtubeId)}" placeholder="https://youtu.be/..."></div>
+                                ` : `
                                 <div>
-                                    <label>ছবি ফাইলনাম (অথবা আপলোড করুন)</label>
+                                    <label>🖼️ কার্ডের ব্যানার ছবি (আপলোড করুন)</label>
                                     <div class="flex gap-2">
                                         <input class="admin-input" data-bind="software.${i}.image" value="${esc(s.image)}">
                                         <button type="button" class="mini-btn shrink-0" data-pick="software.${i}.image">📁 আপলোড</button>
                                     </div>
                                 </div>
-                                <div><label>YouTube URL বা ID (ভিডিও হলে)</label><input class="admin-input" data-bind="software.${i}.youtubeId" value="${esc(s.youtubeId)}" placeholder="https://youtu.be/..."></div>
+                                `}
                                 <div><label>ওপরের ব্যাজ (যেমন: BEST VALUE)</label><input class="admin-input" data-bind="software.${i}.topBadge" value="${esc(s.topBadge)}"></div>
                                 <div><label>দাম</label><input class="admin-input" data-bind="software.${i}.price" value="${esc(s.price)}"></div>
                                 <div><label>দামের পাশে লেখা (/ লাইফটাইম)</label><input class="admin-input" data-bind="software.${i}.priceSuffix" value="${esc(s.priceSuffix)}"></div>
                                 <div><label>পেমেন্ট/প্রোডাক্ট URL (ফাঁকা = Auto Checkout)</label><input class="admin-input" data-bind="software.${i}.buyUrl" value="${esc(s.buyUrl)}"></div>
                                 <div><label>বাটনের লেখা</label><input class="admin-input" data-bind="software.${i}.ctaText" value="${esc(s.ctaText)}"></div>
                                 <div><label>বাটন কালার</label><select class="admin-input" data-bind="software.${i}.ctaStyle"><option value="orange" ${s.ctaStyle==='orange'?'selected':''}>Orange Glow</option><option value="cyan" ${s.ctaStyle==='cyan'?'selected':''}>Cyan Glow</option><option value="green" ${s.ctaStyle==='green'?'selected':''}>Green Glow</option></select></div>
-                                <div><label>টিউটোরিয়াল ভিডিও লিংক (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.tutorialUrl" value="${esc(s.tutorialUrl)}"></div>
+                                <div><label>▶ কার্ডের নিচে "টিউটোরিয়াল দেখুন" বাটনের লিংক (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.tutorialUrl" value="${esc(s.tutorialUrl)}"></div>
                                 <div><label>সেকেন্ডারি প্রাইস ব্যাজ (যেমন: লাইফটাইম ৳৫,০০০)</label><input class="admin-input" data-bind="software.${i}.secondaryPriceBadge" value="${esc(s.secondaryPriceBadge || '')}"></div>
                                 <div><label>ফ্রি ট্রায়াল নোট (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.trialNote" value="${esc(s.trialNote || '')}"></div>
                                 <div class="sm:col-span-2"><label>ফিচার বুলেট লিস্ট (প্রতি লাইনে ১টি পয়েন্ট)</label><textarea class="admin-input" rows="3" data-bind-lines="software.${i}.bullets" placeholder="✅ ফিচার ১&#10;✅ ফিচার ২">${esc((s.bullets || []).join('\n'))}</textarea></div>
@@ -1175,15 +1178,27 @@
                                         <label class="!mb-0">ভিডিও লেসনসমূহ (YouTube URL / ID)</label>
                                         <button type="button" class="mini-btn" data-add-lesson="${i}">+ লেসন যোগ করুন</button>
                                     </div>
-                                    <div class="space-y-2">
-                                        ${(fc.lessons || []).map((ls, li) => `
-                                            <div class="grid sm:grid-cols-[1.2fr_1fr_80px_auto] gap-2 items-center">
-                                                <input class="admin-input" placeholder="লেসন টাইটেল" data-bind="freeCourses.${i}.lessons.${li}.title" value="${esc(ls.title)}">
-                                                <input class="admin-input" placeholder="YouTube URL বা ID" data-bind="freeCourses.${i}.lessons.${li}.youtubeId" value="${esc(ls.youtubeId)}">
-                                                <input class="admin-input" placeholder="সময়" data-bind="freeCourses.${i}.lessons.${li}.duration" value="${esc(ls.duration || '')}">
-                                                <button type="button" class="mini-btn danger" data-del-lesson="${i}:${li}">×</button>
-                                            </div>
-                                        `).join('')}
+                                    <div class="space-y-2.5">
+                                        ${(fc.lessons || []).map((ls, li) => {
+                                            const yid = TSA.extractYouTubeId(ls.youtubeId || '');
+                                            return `
+                                            <div class="rounded-xl p-2.5 border t-divider bg-black/15 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                                                <div class="flex items-center gap-2 shrink-0">
+                                                    <span class="text-[11px] font-extrabold brand-cyan w-5 text-center">#${li + 1}</span>
+                                                    ${yid ? `<img src="https://img.youtube.com/vi/${esc(yid)}/mqdefault.jpg" class="w-16 h-9 object-cover rounded-md border border-white/15 shrink-0" alt="">` : `<div class="w-16 h-9 rounded-md border border-white/10 bg-white/5 flex items-center justify-center text-[10px] t-muted shrink-0">No Vid</div>`}
+                                                </div>
+                                                <div class="grid sm:grid-cols-[1.3fr_1fr_75px] gap-2 flex-1 min-w-[200px]">
+                                                    <input class="admin-input" placeholder="লেসন টাইটেল" data-bind="freeCourses.${i}.lessons.${li}.title" value="${esc(ls.title)}">
+                                                    <input class="admin-input" placeholder="YouTube URL বা ID" data-bind="freeCourses.${i}.lessons.${li}.youtubeId" value="${esc(ls.youtubeId)}">
+                                                    <input class="admin-input" placeholder="সময়" data-bind="freeCourses.${i}.lessons.${li}.duration" value="${esc(ls.duration || '')}">
+                                                </div>
+                                                <div class="flex items-center gap-1 shrink-0">
+                                                    <button type="button" class="mini-btn" title="উপরে তুলুন" data-mv-lesson="${i}:${li}:-1" ${li === 0 ? 'disabled style="opacity:.35"' : ''}>↑</button>
+                                                    <button type="button" class="mini-btn" title="নিচে নামান" data-mv-lesson="${i}:${li}:1" ${li === (fc.lessons.length - 1) ? 'disabled style="opacity:.35"' : ''}>↓</button>
+                                                    <button type="button" class="mini-btn danger" title="মুছুন" data-del-lesson="${i}:${li}">×</button>
+                                                </div>
+                                            </div>`;
+                                        }).join('')}
                                     </div>
                                 </div>
                             </div>
@@ -1205,6 +1220,15 @@
                 state.freeCourses[ci].lessons = state.freeCourses[ci].lessons || [];
                 state.freeCourses[ci].lessons.push({ title: 'নতুন লেসন', youtubeId: '', duration: 'Watch' });
                 markDirty(); renderTab();
+            });
+            host.querySelectorAll('[data-mv-lesson]').forEach(b => b.onclick = () => {
+                const [ci, li, dir] = b.getAttribute('data-mv-lesson').split(':').map(Number);
+                const arr = state.freeCourses[ci].lessons;
+                const ni = li + dir;
+                if (ni < 0 || ni >= arr.length) return;
+                [arr[li], arr[ni]] = [arr[ni], arr[li]];
+                markDirty('লেসনের সিরিয়াল বদলানো হয়েছে');
+                renderTab();
             });
             host.querySelectorAll('[data-del-lesson]').forEach(b => b.onclick = () => {
                 const [ci, li] = b.getAttribute('data-del-lesson').split(':').map(Number);
