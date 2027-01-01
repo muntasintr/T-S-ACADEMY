@@ -245,7 +245,32 @@
             <div id="comingSoonToolsGrid" class="grid sm:grid-cols-2 gap-3 mt-4 reveal-3d"></div>
         </section>
 
-        <!-- Section 3.5: Digital Tools & Subscriptions Store (Dynamic + Auto USD->BDT Pricing) -->
+        <!-- Section 3.5: Free & Paid Skills + Prompts Store (Horizontal Slider, Paid/Free Alternating) -->
+        <section id="skills-store" class="max-w-[1220px] mx-auto px-4 sm:px-6 pt-8 pb-9 border-t t-divider">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 reveal-3d">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— PROMPTS &amp; SKILL VAULT</p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">স্কিল ফাইল ও <span class="brand-cyan">AI প্রম্পট</span> স্টোর</h2>
+                    <p class="text-xs sm:text-sm t-muted mt-0.5">বামে-ডানে স্লাইড করে দেখুন — ফ্রি প্রম্পট ১-ক্লিকে কপি, প্রো প্যাক bKash/Nagad-এ নিন</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="skillsFilters" class="flex flex-wrap gap-2">
+                        <button type="button" class="filter-pill active" data-sp-filter="all">সবগুলো</button>
+                        <button type="button" class="filter-pill" data-sp-filter="free">ফ্রি</button>
+                        <button type="button" class="filter-pill" data-sp-filter="paid">পেইড</button>
+                        <button type="button" class="filter-pill" data-sp-filter="Prompt">Prompts</button>
+                        <button type="button" class="filter-pill" data-sp-filter="Skill File">Skill Files</button>
+                    </div>
+                    <div class="flex items-center gap-1.5 ml-1">
+                        <button type="button" id="skillsPrevBtn" aria-label="Previous" class="btn-outline-adapt w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">←</button>
+                        <button type="button" id="skillsNextBtn" aria-label="Next" class="btn-outline-adapt w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">→</button>
+                    </div>
+                </div>
+            </div>
+            <div id="skillsGrid" class="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 scroll-smooth" style="scrollbar-width:thin;"></div>
+        </section>
+
+        <!-- Section 4: Digital Tools & Subscriptions Store (First 4 + Show More) -->
         <section id="digital-tools" class="max-w-[1220px] mx-auto px-4 sm:px-6 pt-8 pb-9 border-t t-divider">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
                 <div>
@@ -256,28 +281,10 @@
                 <div id="digitalToolsFilters" class="flex flex-wrap gap-2"></div>
             </div>
             <div id="digitalToolsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-            <p class="text-[11px] t-muted text-center mt-5">
+            <div id="digitalToolsMoreWrap" class="text-center mt-5"></div>
+            <p class="text-[11px] t-muted text-center mt-4">
                 ℹ️ প্রতিটি টুলের ডেলিভারি পদ্ধতি, ওয়ারেন্টি ও নিয়ম আলাদা। অর্ডারের আগে আমাদের <a href="terms/" class="brand-cyan underline">Terms &amp; Service</a> দেখে নিন।
             </p>
-        </section>
-
-        <!-- Section 4: Free & Paid Skills + Prompts Store (placed right after Digital Tools) -->
-        <section id="skills-store" class="max-w-[1220px] mx-auto px-4 sm:px-6 pt-8 pb-9 border-t t-divider">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 reveal-3d">
-                <div>
-                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] brand-orange mb-1">— PROMPTS &amp; SKILL VAULT</p>
-                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold t-text">স্কিল ফাইল ও <span class="brand-cyan">AI প্রম্পট</span> স্টোর</h2>
-                    <p class="text-xs sm:text-sm t-muted mt-0.5">ফ্রি প্রম্পট ১-ক্লিকে কপি করুন, আর প্রো প্যাক ম্যানুয়ালি bKash/Nagad-এ নিন</p>
-                </div>
-                <div id="skillsFilters" class="flex flex-wrap gap-2">
-                    <button type="button" class="filter-pill active" data-sp-filter="all">সবগুলো</button>
-                    <button type="button" class="filter-pill" data-sp-filter="free">ফ্রি</button>
-                    <button type="button" class="filter-pill" data-sp-filter="paid">পেইড</button>
-                    <button type="button" class="filter-pill" data-sp-filter="Prompt">Prompts</button>
-                    <button type="button" class="filter-pill" data-sp-filter="Skill File">Skill Files</button>
-                </div>
-            </div>
-            <div id="skillsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
         </section>
 
         <!-- Section 5: Free Courses Hub (Real @techseeker-tasin YouTube Library) -->
@@ -659,11 +666,28 @@
                 const dtCats = ['সবগুলো', ...Array.from(new Set(dtList.map(d => d.category).filter(Boolean)))];
                 dtFilterEl.innerHTML = dtCats.map((cat, i) => `<button type="button" class="filter-pill ${i === 0 ? 'active' : ''}" data-dt-cat="${esc(cat)}">${esc(cat)}</button>`).join('');
 
+                let dtShowAll = false;
+                let dtCurrentCat = 'সবগুলো';
+                const dtMoreWrap = document.getElementById('digitalToolsMoreWrap');
+
                 function drawDigitalTools(cat) {
-                    const items = cat === 'সবগুলো' ? dtList : dtList.filter(d => d.category === cat);
-                    if (!items.length) {
+                    if (cat !== dtCurrentCat) { dtCurrentCat = cat; dtShowAll = false; }
+                    const allItems = cat === 'সবগুলো' ? dtList : dtList.filter(d => d.category === cat);
+                    const items = dtShowAll ? allItems : allItems.slice(0, 4);
+                    if (!allItems.length) {
                         dtGrid.innerHTML = `<div class="sm:col-span-2 lg:col-span-4 studio-card rounded-2xl p-6 text-center text-sm t-muted">এই ক্যাটাগরিতে বর্তমানে কোনো টুলস নেই।</div>`;
+                        if (dtMoreWrap) dtMoreWrap.innerHTML = '';
                         return;
+                    }
+                    if (dtMoreWrap) {
+                        if (allItems.length > 4) {
+                            const rem = allItems.length - 4;
+                            dtMoreWrap.innerHTML = `<button type="button" id="dtToggleMoreBtn" class="btn-outline-adapt px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold font-bangla hover:border-cyan-400 transition">${dtShowAll ? '↑ কম দেখুন' : `↓ আরও দেখুন (আরও ${rem}টি টুলস)`}</button>`;
+                            const btn = document.getElementById('dtToggleMoreBtn');
+                            if (btn) btn.onclick = () => { dtShowAll = !dtShowAll; drawDigitalTools(dtCurrentCat); };
+                        } else {
+                            dtMoreWrap.innerHTML = '';
+                        }
                     }
                     dtGrid.innerHTML = items.map(dt => {
                         const origIdx = dtList.indexOf(dt);
@@ -801,19 +825,41 @@
             // --- Render Skills & Prompts Store ---
             const spList = DATA.skillsAndPrompts || [];
             function drawSkills(filter) {
-                const items = spList.filter(it => {
+                let items = spList.filter(it => {
                     if (filter === 'all') return true;
                     if (filter === 'free' || filter === 'paid') return it.tier === filter;
                     return it.type === filter;
                 });
+                if (filter === 'all') {
+                    const paidArr = items.filter(it => it.tier !== 'free');
+                    const freeArr = items.filter(it => it.tier === 'free');
+                    const interleaved = [];
+                    const maxLen = Math.max(paidArr.length, freeArr.length);
+                    for (let k = 0; k < maxLen; k++) {
+                        if (paidArr[k]) interleaved.push(paidArr[k]);
+                        if (freeArr[k]) interleaved.push(freeArr[k]);
+                    }
+                    items = interleaved;
+                }
                 const grid = document.getElementById('skillsGrid');
+                const prevBtn = document.getElementById('skillsPrevBtn');
+                const nextBtn = document.getElementById('skillsNextBtn');
+                if (prevBtn && !prevBtn._bound) {
+                    prevBtn._bound = true;
+                    prevBtn.onclick = () => grid.scrollBy({ left: -340, behavior: 'smooth' });
+                }
+                if (nextBtn && !nextBtn._bound) {
+                    nextBtn._bound = true;
+                    nextBtn.onclick = () => grid.scrollBy({ left: 340, behavior: 'smooth' });
+                }
                 grid.innerHTML = items.map(it => {
                     const idx = spList.indexOf(it);
                     const isFree = it.tier === 'free';
                     const isMaint = !isFree && !!it.underMaintenance;
                     const maintMsg = it.maintenanceMessage || '🔧 এই প্যাকটি বর্তমানে আপডেট ও মেইনটেনেন্সে আছে — শীঘ্রই আবার কেনা যাবে!';
                     return `
-                    <article class="studio-card ${isFree ? 'prompt-card-glow' : 'prompt-paid-glow'} ${isMaint ? 'maint-card-dim' : ''} tilt-card rounded-2xl p-4 sm:p-5 flex flex-col">
+                    <article class="studio-card ${isFree ? 'prompt-card-glow' : 'prompt-paid-glow'} ${isMaint ? 'maint-card-dim' : ''} tilt-card rounded-2xl p-4 sm:p-5 flex flex-col shrink-0 w-[84vw] sm:w-[320px] lg:w-[340px] snap-start">
+                        ${it.image ? `<div class="w-full h-32 rounded-xl overflow-hidden bg-black/30 border border-white/10 mb-3"><img src="${esc(resolveImg(it.image, ''))}" alt="${esc(it.title)}" loading="lazy" class="w-full h-full object-cover" /></div>` : ''}
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${it.type === 'Skill File' ? 'bg-purple-500/15 border border-purple-400/45 text-purple-300 text-purple-adapt' : 'bg-cyan-500/15 border border-cyan-400/45 text-cyan-300 text-cyan-adapt'}">${esc(it.type || 'Prompt')}</span>
                             <div class="flex items-center gap-1.5">
