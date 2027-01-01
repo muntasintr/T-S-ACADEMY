@@ -629,18 +629,49 @@
                     <button type="button" id="addSwBtn" class="glowing-orange-btn px-4 py-2 rounded-xl text-xs font-extrabold">+ নতুন সফটওয়্যার যোগ করুন</button>
                 </div>
 
-                <!-- Live Google AI Studio App Links Manager -->
-                <div class="t-subbox rounded-2xl p-4 mb-5 border border-cyan-400/35 admin-field">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <h3 class="text-sm font-extrabold brand-cyan">🔗 Google AI Studio অ্যাপের লাইভ লিংক (Access পেজ অটো আপডেট)</h3>
-                        <span class="text-[10.5px] t-muted">Publish করলেই সব Access পেজের লিংক বদলে যাবে</span>
-                    </div>
-                    <div class="space-y-2.5">
-                        <div><label>🚀 Main Automationer App Link (UAA Access)</label><input class="admin-input font-mono text-xs" data-bind="appLinks.mainAutomationer" value="${esc(state.appLinks.mainAutomationer || '')}" placeholder="https://ai.studio/apps/drive/..."></div>
-                        <div><label>🎙️ Voice &amp; Script Studio App Link (Voice Access)</label><input class="admin-input font-mono text-xs" data-bind="appLinks.voiceScriptStudio" value="${esc(state.appLinks.voiceScriptStudio || '')}" placeholder="https://ai.studio/apps/drive/..."></div>
-                    </div>
-                    <p class="text-[11px] t-muted mt-2">💡 প্রতিটি সফটওয়্যারের নিচে <strong>🔧 Maintenance লক</strong> চেক/আনচেক করে যেকোনো সময় কেনা বন্ধ বা চালু করতে পারবেন।</p>
-                </div>
+                <!-- Unified Live Links & 1-Click ON/OFF Maintenance Control (Shobdo + Google AI Studio) -->
+                ${(() => {
+                    const shobdoIdx = state.software.findIndex(x => x.id === 'shobdo-ai');
+                    const uaaIdx = state.software.findIndex(x => x.id === 'ultimate-ai-automationer');
+                    const voiceIdx = state.software.findIndex(x => x.id === 'voice-script-studio');
+                    const mkSwitch = (idx) => idx < 0 ? '' : `
+                        <label class="!mb-0 shrink-0 inline-flex items-center gap-2 px-3 py-2 rounded-xl border cursor-pointer text-xs font-extrabold select-none ${state.software[idx].underMaintenance ? 'border-amber-400/60 bg-amber-500/15 text-amber-300' : 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'}">
+                            <input type="checkbox" class="w-4 h-4 accent-amber-500" data-bind="software.${idx}.underMaintenance" data-rerender="1" ${state.software[idx].underMaintenance ? 'checked' : ''}>
+                            <span>${state.software[idx].underMaintenance ? '🔧 বন্ধ (Maintenance)' : '🟢 চালু আছে'}</span>
+                        </label>`;
+                    return `
+                    <div class="t-subbox rounded-2xl p-4 mb-5 border border-cyan-400/35 admin-field">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="text-sm font-extrabold brand-cyan">🔗 সফটওয়্যার লাইভ লিংক ও চালু/বন্ধ সুইচ (Shobdo AI + Google AI Studio)</h3>
+                            <span class="text-[10.5px] t-muted">Publish করলেই সব পেজে অটো আপডেট হবে</span>
+                        </div>
+                        <div class="space-y-3">
+                            ${shobdoIdx >= 0 ? `
+                            <div>
+                                <label>⬇️ Shobdo AI Voice Studio ডাউনলোড লিংক (Hugging Face .exe)</label>
+                                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                                    <input class="admin-input font-mono text-xs flex-1" data-bind="software.${shobdoIdx}.downloadUrl" value="${esc(state.software[shobdoIdx].downloadUrl || '')}" placeholder="https://huggingface.co/datasets/.../VoiceStudioSetup.exe?download=true">
+                                    ${mkSwitch(shobdoIdx)}
+                                </div>
+                            </div>` : ''}
+                            <div>
+                                <label>🚀 Ultimate AI Automationer — Google AI Studio লিংক (UAA Access)</label>
+                                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                                    <input class="admin-input font-mono text-xs flex-1" data-bind="appLinks.mainAutomationer" value="${esc(state.appLinks.mainAutomationer || '')}" placeholder="https://ai.studio/apps/drive/...">
+                                    ${mkSwitch(uaaIdx)}
+                                </div>
+                            </div>
+                            <div>
+                                <label>🎙️ Voice &amp; Script Studio — Google AI Studio লিংক (Voice Access)</label>
+                                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                                    <input class="admin-input font-mono text-xs flex-1" data-bind="appLinks.voiceScriptStudio" value="${esc(state.appLinks.voiceScriptStudio || '')}" placeholder="https://ai.studio/apps/drive/...">
+                                    ${mkSwitch(voiceIdx)}
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-[11px] t-muted mt-2.5">💡 ডান পাশের সুইচে ক্লিক করলেই ওই সফটওয়্যারটির <strong>Maintenance মোড</strong> অন/অফ হয়ে যাবে — কার্ডের ভেতরে ঢুকতে হবে না!</p>
+                    </div>`;
+                })()}
 
                 <div class="space-y-4">
                     ${state.software.map((s, i) => {
