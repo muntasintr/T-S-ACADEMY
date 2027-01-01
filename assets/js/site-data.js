@@ -55,7 +55,7 @@ window.TSA_DATA = {
     "mentorName": "Tasin",
     "mentorRole": "Founder & Lead Mentor",
     "mentorTag": "Tech Seeker",
-    "mentorImage": "assets/images/mentor-tasin.png",
+    "mentorImage": "assets/images/mentor-tasin.webp",
     "mentorBio": "YouTuber | Creative Strategist | AI-Driven Content Creator | Prompt Engineer | Tech Reviewer & Educator | Automation Enthusiast"
   },
   "courses": [
