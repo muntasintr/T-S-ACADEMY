@@ -387,6 +387,52 @@
                 div.innerHTML = `<span class="text-base leading-none shrink-0">💡</span><p>${msg}</p>`;
                 host.prepend(div);
             }
+            // Quick Section/Item Jump Bar for easy navigation when a tab has 2+ cards
+            const detailCards = Array.from(host.querySelectorAll('details.studio-details'));
+            if (detailCards.length >= 2 && !host.querySelector('.quick-jump-bar')) {
+                const nav = document.createElement('div');
+                nav.className = 'quick-jump-bar t-subbox rounded-2xl p-3 mb-4 border t-divider flex flex-wrap items-center gap-2';
+                const lbl = document.createElement('span');
+                lbl.className = 'text-[11px] font-extrabold brand-cyan mr-1';
+                lbl.textContent = '⚡ দ্রুত যান:';
+                nav.appendChild(lbl);
+                detailCards.forEach((card, idx) => {
+                    const titleEl = card.querySelector('summary p');
+                    const rawTitle = titleEl ? titleEl.textContent.replace(/🔧\s*MAINTENANCE/g, '').trim() : ('আইটেম ' + (idx + 1));
+                    const shortTitle = rawTitle.length > 26 ? rawTitle.slice(0, 26) + '…' : rawTitle;
+                    const pill = document.createElement('button');
+                    pill.type = 'button';
+                    pill.className = 'mini-btn text-[11px] font-bold ' + (card.open ? '!border-orange-400 !text-orange-300' : '');
+                    pill.textContent = `${idx + 1}. ${shortTitle}`;
+                    pill.onclick = () => {
+                        detailCards.forEach((c, ci) => { c.open = (ci === idx); });
+                        nav.querySelectorAll('button[data-jump-pill]').forEach((p, pi) => {
+                            p.classList.toggle('!border-orange-400', pi === idx);
+                            p.classList.toggle('!text-orange-300', pi === idx);
+                        });
+                        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    };
+                    pill.setAttribute('data-jump-pill', '1');
+                    nav.appendChild(pill);
+                });
+                const toggleWrap = document.createElement('div');
+                toggleWrap.className = 'ml-auto flex items-center gap-1.5';
+                const openAll = document.createElement('button');
+                openAll.type = 'button';
+                openAll.className = 'mini-btn text-[10.5px]';
+                openAll.textContent = 'সব খুলুন';
+                openAll.onclick = () => detailCards.forEach(c => { c.open = true; });
+                const closeAll = document.createElement('button');
+                closeAll.type = 'button';
+                closeAll.className = 'mini-btn text-[10.5px]';
+                closeAll.textContent = 'সব বন্ধ';
+                closeAll.onclick = () => detailCards.forEach(c => { c.open = false; });
+                toggleWrap.appendChild(openAll);
+                toggleWrap.appendChild(closeAll);
+                nav.appendChild(toggleWrap);
+                const firstCard = detailCards[0];
+                if (firstCard && firstCard.parentNode) firstCard.parentNode.insertBefore(nav, firstCard);
+            }
             host.querySelectorAll('[data-del]').forEach(b => {
                 if (!b.getAttribute('data-tip')) b.setAttribute('data-tip', 'শুধু এই ১টি আইটেম লিস্ট থেকে সরাবে — পুরো ওয়েবসাইট ডিলিট হবে না! Publish না করা পর্যন্ত লাইভ সাইটেও কিছু বদলাবে না।');
             });
@@ -649,6 +695,16 @@
                             </summary>
                             <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
                                 ${sampleBoxHtml}
+                                <div class="sm:col-span-2 rounded-2xl p-3.5 border border-orange-400/45 bg-orange-500/5 grid sm:grid-cols-3 gap-2.5">
+                                    <div class="sm:col-span-2">
+                                        <label>⬇️ সফটওয়্যার ডাউনলোড লিংক (Hugging Face / Direct .exe URL)</label>
+                                        <input class="admin-input font-mono text-xs" data-bind="software.${i}.downloadUrl" value="${esc(s.downloadUrl || '')}" placeholder="https://huggingface.co/datasets/.../VoiceStudioSetup.exe?download=true">
+                                    </div>
+                                    <div>
+                                        <label>📦 ফাইল সাইজ (যেমন: 423 MB)</label>
+                                        <input class="admin-input" data-bind="software.${i}.downloadSize" value="${esc(s.downloadSize || '')}" placeholder="423 MB">
+                                    </div>
+                                </div>
                                 <div><label>সফটওয়্যারের নাম</label><input class="admin-input" data-bind="software.${i}.title" value="${esc(s.title)}"></div>
                                 <div><label>কার্ড গ্লো থিম</label><select class="admin-input" data-bind="software.${i}.accent"><option value="shobdo" ${s.accent==='shobdo'?'selected':''}>Shobdo (Orange+Cyan)</option><option value="uaa" ${s.accent==='uaa'?'selected':''}>Cyan Glow</option><option value="voice" ${s.accent==='voice'?'selected':''}>Orange Glow</option></select></div>
                                 <div class="sm:col-span-2"><label>ট্যাগলাইন (ঐচ্ছিক)</label><input class="admin-input" data-bind="software.${i}.tagline" value="${esc(s.tagline)}"></div>
