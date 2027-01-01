@@ -152,6 +152,8 @@ window.TSA_DATA = {
       "secondaryPriceBadge": "লাইফটাইম ৳৫,০০০",
       "priceNumber": 500,
       "buyUrl": "software/shobdo/",
+      "downloadUrl": "https://huggingface.co/datasets/tasintr/shobdo-ai-studio/resolve/main/VoiceStudioSetup.exe?download=true",
+      "downloadSize": "423 MB",
       "ctaText": "🎁 ফ্রি ট্রায়াল ও বিস্তারিত দেখুন",
       "ctaStyle": "orange",
       "tutorialUrl": "https://youtu.be/4xqmvMG3EGs?si=yr9pxIOuv89qIS2W",
