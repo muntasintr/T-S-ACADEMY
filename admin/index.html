@@ -102,14 +102,14 @@
                 <button id="undoBtn" type="button" disabled data-tip="শেষের ভুল ডিলিট বা পরিবর্তন ১ ক্লিকে ফিরিয়ে আনে (১০টি ধাপ পর্যন্ত মনে রাখে)।" class="btn-outline-adapt px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap opacity-50">
                     ↩ <span class="hidden sm:inline">Undo</span>
                 </button>
-                <button id="quickBackupBtn" type="button" data-tip="এক ক্লিকে পুরো ওয়েবসাইটের ডেটা ব্যাকআপ ফাইল (JSON) হিসেবে পিসিতে সেভ করে। কাজ শুরুর আগে একটা ব্যাকআপ রেখে নিও!" class="btn-outline-adapt px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">
-                    💾 <span class="hidden md:inline">ব্যাকআপ</span>
+                <button id="quickBackupBtn" type="button" data-tip="শুধু পিসিতে ১টি ব্যাকআপ ফাইল সেভ করবে — লাইভ ওয়েবসাইটে কিছু বদলাবে না।" class="btn-outline-adapt px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">
+                    💾 <span class="hidden md:inline">ব্যাকআপ রাখুন</span>
                 </button>
-                <button id="previewBtn" type="button" data-tip="লাইভ পাবলিশ না করেই নতুন ট্যাবে দেখে নাও পরিবর্তনগুলো ওয়েবসাইটে কেমন দেখাচ্ছে।" class="btn-outline-adapt px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">
-                    👁️ <span class="hidden sm:inline">প্রিভিউ</span>
+                <button id="previewBtn" type="button" data-tip="লাইভ পাবলিশ না করেই নতুন ট্যাবে দেখে নিন পরিবর্তনগুলো ওয়েবসাইটে কেমন দেখাচ্ছে।" class="btn-outline-adapt px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap">
+                    👁️ <span class="hidden sm:inline">আগে দেখুন</span>
                 </button>
-                <button id="quickPublishBtn" type="button" data-tip="Save & Publish ট্যাবে নিয়ে যাবে। ওখানে Publish চাপলেই শুধু লাইভ ওয়েবসাইট আপডেট হবে।" class="glowing-green-btn px-3 sm:px-4 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
-                    🚀 <span class="hidden sm:inline">Publish</span>
+                <button id="quickPublishBtn" type="button" data-tip="এটা চাপলেই আপনার সব পরিবর্তন লাইভ techseekeracademy.com-এ সেভ হয়ে যাবে!" class="glowing-green-btn px-3 sm:px-4 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap">
+                    🚀 <span class="hidden sm:inline">লাইভে Publish</span>
                 </button>
                 <button id="themeToggleBtn" type="button" data-tip="দিনের সাদা (Day) ও রাতের কালো (Night) থিম বদলায়।" class="theme-btn px-2.5 py-1.5 rounded-xl text-xs font-bold">
                     <span id="themeIcon">🌙</span>
@@ -1252,9 +1252,12 @@
                     ${state.skillsAndPrompts.map((it, i) => `
                         <details ${i === 0 ? 'open' : ''} class="studio-details t-subbox rounded-2xl overflow-hidden">
                             <summary class="px-4 py-3 flex items-center justify-between gap-3 cursor-pointer">
-                                <div class="min-w-0">
-                                    <p class="text-sm font-bold t-text truncate flex items-center gap-2">${esc(it.title)} ${it.tier === 'paid' && it.underMaintenance ? '<span class="maint-badge">🔧 LOCK</span>' : ''}</p>
-                                    <p class="text-[11px] t-muted">${esc(it.type)} • ${it.tier === 'free' ? 'FREE' : esc(it.price)} • ${esc(it.category)}</p>
+                                <div class="flex items-center gap-3 min-w-0">
+                                    ${it.image ? `<img src="../${esc(it.image.replace(/^\/+/, ''))}" class="w-12 h-9 object-cover rounded-md border border-white/15 shrink-0" onerror="this.style.display='none'" alt="">` : ''}
+                                    <div class="min-w-0">
+                                        <p class="text-sm font-bold t-text truncate flex items-center gap-2">${esc(it.title)} ${it.tier === 'paid' && it.underMaintenance ? '<span class="maint-badge">🔧 LOCK</span>' : ''}</p>
+                                        <p class="text-[11px] t-muted">${esc(it.type)} • ${it.tier === 'free' ? '🆓 ফ্রি' : '💳 ' + esc(it.price)} • ${esc(it.category)}</p>
+                                    </div>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <button type="button" class="mini-btn" data-mv="skillsAndPrompts:${i}:-1">↑</button>
@@ -1263,31 +1266,50 @@
                                 </div>
                             </summary>
                             <div class="p-4 border-t t-divider grid sm:grid-cols-2 gap-3 admin-field">
-                                <div class="sm:col-span-2"><label>শিরোনাম (Title)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.title" value="${esc(it.title)}"></div>
-                                <div><label>ধরন (Type)</label><select class="admin-input" data-bind="skillsAndPrompts.${i}.type"><option value="Prompt" ${it.type==='Prompt'?'selected':''}>Prompt</option><option value="Skill File" ${it.type==='Skill File'?'selected':''}>Skill File</option></select></div>
-                                <div><label>ফ্রি নাকি পেইড?</label><select class="admin-input" data-bind="skillsAndPrompts.${i}.tier"><option value="free" ${it.tier==='free'?'selected':''}>ফ্রি (১-ক্লিক কপি)</option><option value="paid" ${it.tier==='paid'?'selected':''}>পেইড (bKash/Nagad অর্ডার)</option></select></div>
-                                <div><label>দাম (পেইড হলে, যেমন: ৳১০০ / ৳১৫০ / ৳২০০)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.price" value="${esc(it.price)}" placeholder="৳১০০ / ৳১৫০ / ৳২০০"></div>
+                                <div class="sm:col-span-2"><label>১. স্কিল / প্রম্পটের নাম</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.title" value="${esc(it.title)}"></div>
+                                <div><label>ধরন</label><select class="admin-input" data-bind="skillsAndPrompts.${i}.type" data-rerender="1"><option value="Prompt" ${it.type==='Prompt'?'selected':''}>📝 Prompt (টেক্সট)</option><option value="Skill File" ${it.type==='Skill File'?'selected':''}>📦 Skill File (ডাউনলোড ফাইল)</option></select></div>
+                                <div><label>ফ্রি নাকি পেইড?</label><select class="admin-input" data-bind="skillsAndPrompts.${i}.tier" data-rerender="1"><option value="free" ${it.tier==='free'?'selected':''}>🆓 ফ্রি (সবাই ফ্রি পাবে)</option><option value="paid" ${it.tier==='paid'?'selected':''}>💳 পেইড (bKash/Nagad অর্ডার)</option></select></div>
+                                ${it.tier === 'paid' ? `
+                                <div><label>💰 দাম (যেমন: ৳১০০ / ৳১৫০ / ৳২০০)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.price" value="${esc(it.price)}" placeholder="৳১৫০"></div>
+                                ` : ''}
                                 <div><label>ক্যাটাগরি</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.category" value="${esc(it.category)}"></div>
-                                <div class="sm:col-span-2"><label>সংক্ষিপ্ত বিবরণ</label><textarea class="admin-input" rows="2" data-bind="skillsAndPrompts.${i}.description">${esc(it.description)}</textarea></div>
-                                <div class="sm:col-span-2"><label>প্রম্পট টেক্সট (ফ্রি প্রম্পট হলে — ইউজার ১-ক্লিকে কপি করবে)</label><textarea class="admin-input font-mono" rows="4" data-bind="skillsAndPrompts.${i}.promptText">${esc(it.promptText || '')}</textarea></div>
-                                <div class="sm:col-span-2 p-3 rounded-xl t-subbox border border-cyan-400/35 space-y-2">
-                                    <label class="!mb-0 text-xs font-extrabold brand-cyan">🎬 ডেমো ভিডিও (এই স্কিল দিয়ে কী ধরনের ভিডিও হয়)</label>
-                                    <div class="flex gap-2">
-                                        <input class="admin-input" placeholder="YouTube / Shorts / Drive / .mp4 লিংক পেস্ট করুন অথবা আপলোড করুন" data-bind="skillsAndPrompts.${i}.sampleVideoUrl" value="${esc(it.sampleVideoUrl || '')}">
-                                        <button type="button" class="mini-btn shrink-0" data-pick-vid="skillsAndPrompts.${i}.sampleVideoUrl">🎥 MP4 আপলোড</button>
+                                <div class="sm:col-span-2"><label>সংক্ষিপ্ত বিবরণ (কার্ডে দেখাবে)</label><textarea class="admin-input" rows="2" data-bind="skillsAndPrompts.${i}.description">${esc(it.description)}</textarea></div>
+
+                                <div class="sm:col-span-2 p-3.5 rounded-xl t-subbox border border-orange-400/35 space-y-2.5">
+                                    <p class="text-xs font-extrabold brand-orange">২. 🖼️ ছবি ও 🎬 ডেমো ভিডিও</p>
+                                    <div>
+                                        <label>🖼️ স্কিলের থাম্বনেইল ছবি (PNG/JPG/WebP)</label>
+                                        <div class="flex gap-2">
+                                            <input class="admin-input" placeholder="assets/images/... অথবা আপলোড করুন" data-bind="skillsAndPrompts.${i}.image" value="${esc(it.image || '')}">
+                                            <button type="button" class="mini-btn shrink-0" data-pick="skillsAndPrompts.${i}.image">📁 ছবি আপলোড</button>
+                                        </div>
                                     </div>
-                                    <p class="text-[10.5px] t-muted">YouTube/Shorts লিংক দিলে কার্ডেই থাম্বনেইলসহ প্লে হবে। ছোট MP4 (১৫ MB এর নিচে) সরাসরি আপলোড করতে পারবেন।</p>
+                                    <div>
+                                        <label>🎬 ডেমো ভিডিও (YouTube লিংক অথবা ছোট MP4 ≤ 25 MB)</label>
+                                        <div class="flex gap-2">
+                                            <input class="admin-input" placeholder="YouTube / Shorts / Drive / Hugging Face লিংক দিন" data-bind="skillsAndPrompts.${i}.sampleVideoUrl" value="${esc(it.sampleVideoUrl || '')}">
+                                            <button type="button" class="mini-btn shrink-0" data-pick-vid="skillsAndPrompts.${i}.sampleVideoUrl">🎥 MP4 আপলোড</button>
+                                        </div>
+                                        <p class="text-[10.5px] t-muted mt-1">💡 25 MB-এর বড় ভিডিও বা 100 MB ফাইল হলে Hugging Face / Google Drive-এ আপলোড করে শুধু লিংকটা এখানে পেস্ট করুন।</p>
+                                    </div>
                                 </div>
-                                <div class="sm:col-span-2"><label>📋 বিস্তারিত নির্দেশনা ও কী কী থাকছে (Preview Popup-এ দেখাবে)</label><textarea class="admin-input" rows="4" placeholder="• এই স্কিল দিয়ে কী ধরনের ভিডিও হবে&#10;• কীভাবে ব্যবহার করবেন&#10;• কেনার পর কী কী ফাইল পাবেন" data-bind="skillsAndPrompts.${i}.instructions">${esc(it.instructions || '')}</textarea></div>
-                                <div><label>ফ্রি ফাইল ডাউনলোড URL (Drive/Mega, ঐচ্ছিক)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.downloadUrl" value="${esc(it.downloadUrl || '')}"></div>
-                                <div><label>আলাদা Buy URL (ফাঁকা = Auto Checkout Modal)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.buyUrl" value="${esc(it.buyUrl || '')}"></div>
+
+                                ${it.tier === 'free' && it.type === 'Prompt' ? `
+                                <div class="sm:col-span-2"><label>৩. 📝 প্রম্পট টেক্সট (ইউজার ১ ক্লিকে কপি করবে)</label><textarea class="admin-input font-mono" rows="4" data-bind="skillsAndPrompts.${i}.promptText">${esc(it.promptText || '')}</textarea></div>
+                                ` : ''}
+                                ${it.tier === 'free' ? `
+                                <div class="sm:col-span-2"><label>⬇️ ফ্রি ফাইল ডাউনলোড লিংক (Hugging Face / Google Drive, ঐচ্ছিক)</label><input class="admin-input" data-bind="skillsAndPrompts.${i}.downloadUrl" value="${esc(it.downloadUrl || '')}" placeholder="https://huggingface.co/... বা https://drive.google.com/..."></div>
+                                ` : ''}
+                                <div class="sm:col-span-2"><label>📋 বিস্তারিত নির্দেশনা (কার্ডে ক্লিক করলে পপআপে দেখাবে)</label><textarea class="admin-input" rows="3" placeholder="• এই স্কিল দিয়ে কী হবে&#10;• কীভাবে ব্যবহার করবেন" data-bind="skillsAndPrompts.${i}.instructions">${esc(it.instructions || '')}</textarea></div>
+                                ${it.tier === 'paid' ? `
                                 <div class="sm:col-span-2 p-3 rounded-xl maint-notice-box flex flex-col gap-2">
                                     <label class="!mb-0 flex items-center gap-2.5 cursor-pointer font-bold text-xs sm:text-sm !text-inherit">
                                         <input type="checkbox" class="w-4 h-4 accent-amber-500" data-bind="skillsAndPrompts.${i}.underMaintenance" data-rerender="1" ${it.underMaintenance ? 'checked' : ''}>
-                                        <span>🔧 Under Maintenance (পেইড কেনা লক করুন)</span>
+                                        <span>🔧 সাময়িকভাবে কেনা বন্ধ রাখুন (Under Maintenance)</span>
                                     </label>
                                     <input class="admin-input" placeholder="মেইনটেনেন্স মেসেজ (যেমন: আপডেট চলছে — শীঘ্রই কেনা যাবে)" data-bind="skillsAndPrompts.${i}.maintenanceMessage" value="${esc(it.maintenanceMessage || '')}">
                                 </div>
+                                ` : ''}
                             </div>
                         </details>
                     `).join('')}
